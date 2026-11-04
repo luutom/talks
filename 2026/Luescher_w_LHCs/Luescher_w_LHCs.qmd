@@ -17,6 +17,13 @@ format:
     height: 800
 ---
 
+## Status (2026-11-03)
+
++ **Prior work.**  The exact relation is Sato & Bedaque's eq. (24) (PRD **76**, 034502 (2007)).  Bubna *et al.* (JHEP **05** (2024) 168; JHEP **10** (2025) 197) derive a modified Lüscher equation with the long-range force split off: a modified zeta function independent of the short-range interaction, and phase shifts level by level.  Their non-derivative case has the structure of the contact elimination used here.  This work is to be read as an independent development of that line.
++ **Spin 1 and the tensor force.**  For $D^*D$ in the rest-frame $T_1^+$ irrep with the tensor one-pion exchange, the closed forms ($O(g^2)$, and an exact $O(g^4)$ truncation) fail at every volume tested, $L=2.1$–5.5 fm.  With the central part alone they remove 95–99.9% of Lüscher's error.  The all-orders elimination is unaffected.
++ **Where the files are.**  Since 2026-11-04 the code, the notes and the companion decks are in the private repository `luescher-lhc` (`github.com/luutom/luescher-lhc`), at its root.  Paths such as `code/...`, `notes/...` and the decks `eq4_derivation`, `og2_closed_form`, etc. cited elsewhere in this notebook refer to that repository.
++ Details: `luescher-lhc/coupled_channels.qmd`, sections "Relation to existing work" and "Closed-form corrections in $T_1^+$"; notes `luescher-lhc/notes/2026-11-03_gonogo_A.md`, `luescher-lhc/notes/2026-11-03_gonogo_B.md`.
+
 # Derivation of Lüscher's formula
 
 ## $\delta$-function interaction
@@ -704,8 +711,8 @@ $$
 =&
 \frac{m}{4\pi^2 L}
 \begin{pmatrix}
-S_0(\epsilon)+4\pi\Lambda-\frac{4\pi\epsilon}{\Lambda} & (\frac{\mu m}{4\pi})^2S_1(\epsilon) \\
-(\frac{\mu m}{4\pi})^2S_1(\epsilon) & (\frac{\mu m}{4\pi})^4S_2(\epsilon)
+S_0(\epsilon)+4\pi\Lambda-\frac{4\pi\epsilon}{\Lambda} & (\frac{\mu L}{4\pi})^2S_1(\epsilon) \\
+(\frac{\mu L}{4\pi})^2S_1(\epsilon) & (\frac{\mu L}{4\pi})^4S_2(\epsilon)
 \end{pmatrix}
 \equiv {\color{red}-}\mathcal{G}(\epsilon)\nonumber
 \end{align}
@@ -728,24 +735,17 @@ I obtain the quantization condition (QC) by demanding
 
 :::{style='font-size:80%'}
 $$
-\det(\mathbb{1}_2-\lambda\mathcal{G}(\epsilon))=
-\det
-\begin{pmatrix}
-1+\frac{4 \Lambda  a(\Lambda )}{L}+\frac{a(\Lambda ) S_0(\epsilon )}{\pi  L}-\frac{4 \epsilon  a(\Lambda )}{\Lambda  L}-\frac{g^2 m^3 S_1(\epsilon )}{128 \pi ^4
-   L} & \frac{\mu ^2 m^2 a(\Lambda ) S_1(\epsilon )}{16 \pi ^3 L}-\frac{g^2 \mu ^2 m^5 S_2(\epsilon )}{2048 \pi ^6 L} \\
- -\frac{g^2 \Lambda  m}{2 \pi  \mu ^2 L}-\frac{g^2 m S_0(\epsilon )}{8 \pi ^2 \mu ^2 L}+\frac{g^2 m \epsilon }{2 \pi  \Lambda  \mu ^2 L} & 1-\frac{g^2 m^3
-   S_1(\epsilon )}{128 \pi ^4 L} 
-\end{pmatrix}=0
+\det(\mathbb{1}_2-\lambda\mathcal{G}(\epsilon))=0
 $$
 :::
 
-The QC then gives
+which is equivalent to
 
 :::{style='font-size:70%'}
 $$
-1+\frac{4 \Lambda  a(\Lambda )}{L}+\frac{a(\Lambda ) S_0(\epsilon )}{\pi  L}-\frac{4 \epsilon  a(\Lambda )}{\Lambda  L}-\frac{g^4 m^6 S_0(\epsilon )
-   S_2(\epsilon )}{16384 \pi ^8 L^2}+\frac{g^4 m^6 S_1(\epsilon )^2}{16384 \pi ^8 L^2}-\frac{g^4 \Lambda  m^6 S_2(\epsilon )}{4096 \pi ^7 L^2}+\frac{g^4
-   m^6 \epsilon  S_2(\epsilon )}{4096 \pi ^7 \Lambda  L^2}-\frac{g^2 m^3 S_1(\epsilon )}{64 \pi ^4 L}=0
+1+\frac{4 \Lambda  a(\Lambda )}{L}+\frac{a(\Lambda ) S_0(\epsilon )}{\pi  L}-\frac{4 \epsilon  a(\Lambda )}{\Lambda  L}-\frac{g^4 L^2 m^2 S_0(\epsilon )
+   S_2(\epsilon )}{16384 \pi ^8}+\frac{g^4 L^2 m^2 S_1(\epsilon )^2}{16384 \pi ^8}-\frac{g^4 \Lambda  L^2 m^2 S_2(\epsilon )}{4096 \pi ^7}+\frac{g^4
+   L^2 m^2 \epsilon  S_2(\epsilon )}{4096 \pi ^7 \Lambda }-\frac{g^2 L m S_1(\epsilon )}{64 \pi ^4}=0
 $$
 :::
 
@@ -768,7 +768,7 @@ $$
 + **No $\lambda^{-1}$** --- essential here, since $\det\lambda = -B^2$ *vanishes* at $g=0$ when $\lambda_{22}=0$.  Writing the QC as $\det(\lambda^{-1}-\mathcal{G})$ would be singular in precisely the limit I use as a check.
 :::
 
-Matching term by term against the QC above: $-A\mathcal{G}_{11}$ gives the three $a(\Lambda)$ terms, $-2B\mathcal{G}_{12}$ gives $-\frac{g^2m^3S_1}{64\pi^4L}$, and $B^2(\mathcal{G}_{12}^2-\mathcal{G}_{11}\mathcal{G}_{22})$ gives all four $g^4$ terms :heavy_check_mark:
+Matching term by term against the QC above: $-A\mathcal{G}_{11}$ gives the three $a(\Lambda)$ terms, $-2B\mathcal{G}_{12}$ gives $-\frac{g^2 m L S_1}{64\pi^4}$, and $B^2(\mathcal{G}_{12}^2-\mathcal{G}_{11}\mathcal{G}_{22})$ gives all four $g^4$ terms :heavy_check_mark:
 
 :::{.callout-note}
 ## Is it inconsistent to keep the $\mathcal{O}(\epsilon/\Lambda)$ term only in $\mathcal{G}_{11}$?
@@ -792,8 +792,8 @@ I can solve for $a_0$, and this gives a very complicated expression which I won'
 :::{style='font-size:90%'}
 $$
 \begin{align}
--\frac{1}{a_0}+\frac{4 \epsilon }{\Lambda  L}&=\frac{S_0(\epsilon )}{\pi  L}+g^2 \left(\frac{\Lambda  m^3 S_1(\epsilon )}{16 \pi ^4 L^2}-\frac{m^3 \epsilon  S_1(\epsilon )}{16 \pi ^4 \Lambda  L^2}+\frac{m^3 S_0(\epsilon ) S_1(\epsilon )}{64 \pi ^5
-   L^2}\right)+\mathcal{O}(g^4)\nonumber
+-\frac{1}{a_0}+\frac{4 \epsilon }{\Lambda  L}&=\frac{S_0(\epsilon )}{\pi  L}+g^2 m \left(\frac{\Lambda  S_1(\epsilon )}{16 \pi ^4}-\frac{\epsilon  S_1(\epsilon )}{16 \pi ^4 \Lambda }+\frac{S_0(\epsilon ) S_1(\epsilon )}{64 \pi
+   ^5}\right)+\mathcal{O}(g^4)\nonumber
 \end{align}
 $$
 :::
@@ -804,8 +804,8 @@ If I now substitute^[This is the dimensionless analog of $\Lambda=\frac{4}{\pi r
 
 :::{style='font-size:90%'}
 $$
--\frac{1}{a_0}+\frac{2 \pi ^2 r_0 \epsilon }{L^2}=\frac{S_0(\epsilon )}{\pi  L}+g^2 \left(-\frac{m^3 r_0 \epsilon  S_1(\epsilon )}{32 \pi ^2 L^3}+\frac{m^3 S_0(\epsilon ) S_1(\epsilon )}{64 \pi ^5 L^2}+\frac{m^3 S_1(\epsilon )}{8 \pi ^6 L
-   r_0}\right)+\mathcal{O}(g^4)
+-\frac{1}{a_0}+\frac{2 \pi ^2 r_0 \epsilon }{L^2}=\frac{S_0(\epsilon )}{\pi  L}+g^2 m \left(-\frac{r_0 \epsilon  S_1(\epsilon )}{32 \pi ^2 L}+\frac{L S_1(\epsilon )}{8 \pi ^6 r_0}+\frac{S_0(\epsilon ) S_1(\epsilon )}{64 \pi
+   ^5}\right)+\mathcal{O}(g^4)
 $$
 :::
 
@@ -814,8 +814,8 @@ Recall that $\epsilon=\frac{EmL^2}{4\pi^2}=\frac{p^2L^2}{4 \pi^2}$.  Plugging th
 $$
 \boxed{
 p\cot\delta=
-\frac{S_0(\epsilon )}{\pi  L}+g^2m^3 \left(-\frac{r_0 \epsilon  S_1(\epsilon )}{32 \pi ^2 L^3}+\frac{S_0(\epsilon ) S_1(\epsilon )}{64 \pi ^5 L^2}+\frac{S_1(\epsilon )}{8 \pi ^6 L
-   r_0}\right)+\mathcal{O}(g^4)
+\frac{S_0(\epsilon )}{\pi  L}+g^2 m \left(-\frac{r_0 \epsilon  S_1(\epsilon )}{32 \pi ^2 L}+\frac{L S_1(\epsilon )}{8 \pi ^6 r_0}+\frac{S_0(\epsilon ) S_1(\epsilon )}{64 \pi
+   ^5}\right)+\mathcal{O}(g^4)
 }
 $${#eq-QC1}
 
@@ -888,12 +888,48 @@ $$
 a statement purely in **physical** quantities --- the cutoff has been eliminated, so there is no plateau to hunt for.
 
 :::{.callout-warning}
+## :rotating_light: These two conditions need re-deriving
+Both $g^2m\Lambda\lesssim1$ and $g^2m/r_0\lesssim\pi/4$ are **dimensionally inconsistent**: $g^2$ is dimensionless, $[m]=1/{\rm length}$, and $\Lambda$ is dimensionless here, so $g^2m\Lambda\sim1/{\rm length}$ and $g^2m/r_0\sim1/{\rm length}^2$.  Neither can be $\lesssim1$.  This is independent of the prefactor fix --- it was already true --- but the fix is the occasion to redo it.
+
+After the fix, the two dimensionless small parameters in the QC are
+$$
+\frac{g^2\,(mL)\,S_1}{64\pi^4}\qquad\text{and}\qquad\frac{g^4(mL)^2\Lambda\,S_2}{4096\pi^7},
+$$
+both of which involve $mL$, not $m$ alone, so substituting $\Lambda=4/(\pi r_0)$ no longer eliminates the volume.  At $T_{cc}$ with $\Lambda=1.27$ fm$^{-1}$ the first runs $0.07\to0.16$ for $L=3\to20$ fm and the second stays below $3\times10^{-3}$ --- i.e. **the $g^2$ expansion in @eq-QC1 is comfortable**.  With the old coefficients the same quantity read $0.73$ at $L=3$ fm, which would have looked like a breakdown :warning:
+:::
+
+:::{.callout-warning}
 Small $r_0$ is *dangerous*, not safe.  The $\mathcal{O}(g^2)$ error coefficient grows like $m\Lambda$: for $m=2$, $r_0=0.1$ ($\Lambda=12.7$) it reaches $-5.25$, and by $g=0.15$ the predicted $r$ has gone **negative** :warning:
 :::
 
 :::
 
-## Why the natural cutoff is *inevitable*
+## :x: Verdict on #1a: it fails at physical $T_{cc}$ parameters
+
+:::{style='font-size:70%'}
+
+Plugging in $\mu=126$ MeV, $m\approx1900$ MeV, $g=g_A\mu/2f_\pi\approx0.39$ ($g^2\approx0.15$):
+
+| case | $\Lambda$ | $\Lambda/\mu$ | $r$ predicted | Wigner bound | |
+|---|---|---|---|---|---|
+| $a_0=+7.16$ fm, $r_0=1.0$ fm | 1.27 fm$^{-1}$ | 2.0 | 1.330 | 1.000 | **violates** |
+| $a_0=+7.16$ fm, $r_0=0.85$ fm | 1.50 fm$^{-1}$ | 2.35 | 1.273 | 0.850 | **violates** |
+| $a_0=-7.16$ fm, $r_0=1.0$ fm | 1.27 fm$^{-1}$ | 2.0 | 2.190 | 1.000 | **violates** |
+
+:::{.callout-important}
+## Three independent failures, one common cause
++ **Causality**: breaches the Wigner bound by 30--120%, for *either* sign of $a_0$ --- so the scattering-length convention does not rescue it
++ **$\Lambda\gg\mu$ fails**: $\Lambda/\mu\approx2$, so the $h$-integrals in $\mathcal{G}$ are nowhere near saturated and the expansion itself is shaky
++ **$g^2\approx0.15$** is not small either
+
+Common cause: pinning $\Lambda = 4/(\pi r_0)$ with a physical $r_0\sim1$ fm forces the cutoff *too low* --- only twice the exchange mass, and exactly on the LO causality bound with no margin.
+:::
+
+$\Longrightarrow$ #1a is instructive (it shows where the effective range comes from, and it collapses correctly onto the contact theory) but it is **not usable for $T_{cc}$**.
+
+:::
+
+## Why the natural cutoff is *inevitable* (within #1a)
 
 :::{style='font-size:70%'}
 
@@ -936,7 +972,68 @@ i.e. the *model-independent* Lüscher formula --- now **derived** rather than as
 
 :::
 
-## Strategy #2: Remove the $g^4\Lambda$ divergence
+## Strategy #2: remove the $g^4\Lambda$ divergence
+
+:::{.callout-caution}
+## :warning: Read with the later slides
+The argument below is kept as written, but its conclusion has since been **revisited**: the $\log^2$ term turns out not to be a small contamination, and on the criterion that matters for this project #1 is now the better starting point.  See *"Re-examining the preference"* near the end.
+:::
+
+:::{style='font-size:70%'}
+
+:::{.callout-tip}
+## Why this looked like the main line
+The decisive point is **not** the extra counterterm --- it is that $\Lambda$ becomes **free again**.
+
+In #1a, $\Lambda = 4/(\pi r_0)$ is *forced*, which pins me to the LO causality bound with zero margin, and then the pion pushes me over.  Tuning both $a(\Lambda)$ and $r(\Lambda)$ lets me *choose* $\Lambda$, and the NLO bound permits
+
+$$
+\Lambda \le \frac{16}{\pi r_0} \approx 5.1\ {\rm fm}^{-1} \quad (r_0\approx1\ {\rm fm})
+$$
+
+One change, both problems solved:
+
++ **margin** against the Wigner bound (factor $\sim4$, since $W: 4/\pi\to16/\pi$) :heavy_check_mark:
++ **$\Lambda/\mu\approx8$** instead of $2$ --- back inside the regime where the $\mathcal{G}$ expansion is valid :heavy_check_mark:
+
+Both failures of #1a had the *same* cause --- a cutoff pinned too low --- and so they have the same cure.
+:::
+
+:::{.callout-warning}
+## The price, and the thing to check first
++ $\lambda_{22}h(p')h(p)$ contaminates the on-shell cut with $\log^2$ at $\mathcal{O}(g^4)$ --- the exact OPE discontinuity was the whole point of the additive construction
++ **Is there a usable $\Lambda$-window?**  Need $\Lambda\gg\mu$ *and* the $h$-integrals saturated *and* $g^4\Lambda$ controlled.  That window existing is what makes #2 work rather than merely better-posed --- check it before building on it :warning:
+:::
+
+:::
+
+## The numerical evidence: cutoff dependence decides
+
+![](assets/fig-lambda-convergence.png){fig-align="center" width="92%"}
+
+:::{style='font-size:65%'}
+
+Both schemes fitted to the **same** $a_0$, $r_0$ at $T_{cc}$ parameters, using exact-$\mathcal{G}$ quadrature (not the $\Lambda\to\infty$ forms --- $\mathcal{G}_{12}=\pi\mu/2$ is off by 18--22% at these cutoffs).
+
+| spread of $p\cot\delta$ over $\Lambda\in[3,5]$ | $p^2=0.05$ | $p^2=0.10$ | $p^2=0.20$ |
+|---|---|---|---|
+| **rank 2** ($\lambda_{22}h^2$) | **0.15%** | **0.73%** | **4.5%** |
+| rank 3 ($C_2\,p^2$) | 12.4% | 45.6% | 116% |
+
+Successive differences at $p^2=0.20$: rank 2 gives $-0.0029,-0.0016,-0.0008,-0.0004,-0.00005$ (**halving --- converging**); rank 3 gives $-0.018,-0.026,-0.041,-0.063,-0.095$ (**growing --- diverging**).
+
+:::{.callout-important}
+## Why: $h$ is UV-soft, $p^2$ is not
+$h\sim\log p^2/p^2$ **decays**, so its loops converge and two counterterms suffice.  $p^2$ **grows**, dragging in $\Lambda^3$ and $\Lambda^5$ loops that two counterterms cannot absorb.
+
+So the $C_2$ route gives an *exact* branch cut (both extra terms are entire $\Rightarrow$ zero contamination, verified to 10 digits) but an **unrenormalized** theory.  A perfect cut is worthless if predictions run away with $\Lambda$ :x:
+:::
+
++ The usable window $3\lesssim\Lambda\lesssim5.09$ is real: the plateau has not formed below $\Lambda\approx3$, and Wigner caps it at $5.09$.
+
+:::
+
+## Strategy #2 details
 
 To do this, I introduce another coefficient
 
@@ -1098,6 +1195,1031 @@ $$
 + **Both coefficients are exactly linear in $m$** --- the $m=1,2,3$ rows give identical $a_1/m$ and $r_1/m$ to six figures :heavy_check_mark:
 + The $\mu$-dependence is *not* pure $1/\mu^2$: at fixed $\Lambda$ there is genuine residual dependence on $\Lambda/\mu$, as expected since both enter the $h$-integrals.
 + **Requires $\Lambda\gg\mu$**, i.e. $r_0 \ll 4/(\pi\mu)$.  The matching degenerates (singular Jacobian) once $\Lambda\lesssim\mu$ :warning:
+
+:::
+
+## The analog of @eq-QC1: the quantization condition for Strategy #2
+
+:::{style='font-size:68%'}
+
+With $\lambda_{22}\neq0$ write $\lambda=\begin{pmatrix}A & B\\ B& C\end{pmatrix}$, $A\equiv\frac{4\pi a(\Lambda)}{m}$, $B\equiv-\frac{g^2}{2\mu^2}$, $C\equiv\frac{4\pi r(\Lambda)}{m}$.  The determinant still collapses, now through $\det(\mathbb{1}-M)=1-{\rm tr}\,M+\det M$:
+
+$$
+\boxed{\ \det(\mathbb{1}_2-\lambda\mathcal{G}) = 1-{\rm tr}(\lambda\mathcal{G})+\det\lambda\,\det\mathcal{G}
+= 1 - A\,\mathcal{G}_{11} - 2B\,\mathcal{G}_{12} - C\,\mathcal{G}_{22} + (AC-B^2)\left(\mathcal{G}_{11}\mathcal{G}_{22}-\mathcal{G}_{12}^2\right)\ }
+$$
+
++ Setting $C=0$ gives $\det\lambda=-B^2$ and returns the $\lambda_{22}=0$ box exactly :heavy_check_mark:
++ Still **linear in $a(\Lambda)$**, but no longer in $a(\Lambda)$ *alone* --- the $AC$ cross term is new.
++ Still no $\lambda^{-1}$, which matters because $\det\lambda=\frac{16\pi^2ar}{m^2}-\frac{g^4}{4\mu^4}$ can vanish.
+
+Writing $\mathcal{S}(\epsilon)\equiv S_0(\epsilon)+4\pi\Lambda-\frac{4\pi\epsilon}{\Lambda}$ for the $\{1,1\}$ entry, the QC reads
+
+$$
+1+\frac{a\,\mathcal{S}}{\pi L}
+-\frac{g^2 m L\,S_1}{64\pi^4}
++\frac{r\,\mu^4L^3S_2}{256\pi^5}
++\frac{a\,r\,\mu^4L^2\left(S_2\mathcal{S}-S_1^2\right)}{256\pi^6}
+-\frac{g^4m^2L^2\left(S_2\mathcal{S}-S_1^2\right)}{16384\pi^8}=0
+$$
+
++ Expanding $\mathcal{S}$ in the last term reproduces **all four** $g^4$ terms of the $\lambda_{22}=0$ QC :heavy_check_mark:  The two $r(\Lambda)$ terms are the only new ones.
++ Both the boxed identity and this expansion were checked against a direct $2\times2$ determinant to machine precision over randomised $m,\mu,L,\Lambda,\epsilon,g,a,r$.
+
+:::
+
+---
+
+Solving for $a(\Lambda)$ is still one step, since the QC is linear in $a$:
+
+$$
+-\frac{1}{a(\Lambda)}=
+\frac{\dfrac{\mathcal{S}}{\pi L}+\dfrac{r\,\mu^4L^2\left(S_2\mathcal{S}-S_1^2\right)}{256\pi^6}}
+{1-\dfrac{g^2 m L\,S_1}{64\pi^4}+\dfrac{r\,\mu^4L^3S_2}{256\pi^5}-\dfrac{g^4m^2L^2\left(S_2\mathcal{S}-S_1^2\right)}{16384\pi^8}}
+$$
+
+At $r=0$ this is the Strategy #1 expression; at $g=0$ it is $\ -\frac{1}{a(\Lambda)}=\frac{\mathcal{S}}{\pi L}-\frac{r\mu^4L^2S_1^2}{256\pi^6\left(1+\frac{r\mu^4L^3S_2}{256\pi^5}\right)}$.
+
+:::{.callout-warning}
+## This is where the parallel with @eq-QC1 stops
+@eq-QC1 came out clean because $r_0$ was carried by the **cutoff residue** $-4\pi\epsilon/\Lambda$ --- a single kinematic term --- so substituting $\Lambda=2L/(\pi^2r_0)$ promoted the left-hand side to $p\cot\delta$ by itself.
+
+In #2, $r_0$ sits in $\lambda_{22}$, which mixes with the contact channel through $\mathcal{G}_{12}$.  The infinite-volume match is then a **ratio of quadratics** in $a(\Lambda)$ and $r(\Lambda)$ *even at $g=0$* --- I checked with a CAS, there is no usable closed form in $(a_0,r_0)$.  Nor can $r(\Lambda)$ be expanded away: at $T_{cc}$ parameters it runs $0.31\to0.64$ fm across $\Lambda\in[3,5.09]$, i.e. $\mathcal{O}(1)$, **not** $\mathcal{O}(g^2)$.
+:::
+
+## The analog that *does* survive: subtract the infinite volume
+
+:::{style='font-size:66%'}
+
+Write $\Delta\equiv\mathcal{G}^{\rm FV}(\epsilon)-\mathcal{G}^{\rm IV}(E)$ and $\tau\equiv(\mathbb{1}-\lambda\mathcal{G}^{\rm IV})^{-1}\lambda$.  Then, identically,
+
+$$
+\mathbb{1}-\lambda\mathcal{G}^{\rm FV}=\left(\mathbb{1}-\lambda\mathcal{G}^{\rm IV}\right)\left(\mathbb{1}-\tau\Delta\right)
+\qquad\Longrightarrow\qquad
+\text{QC}\iff\det\left(\mathbb{1}_2-\tau(E)\,\Delta(\epsilon)\right)=0
+$$
+
+Both $\lambda$ and $\Lambda$ have disappeared.  The entries of $\Delta$ are cutoff-free:
+
+$$
+\Delta_{11}=-\frac{m\,S_0(\epsilon)}{4\pi^2L}\ ,\qquad
+\Delta_{12}=\frac{m\mu}{4\pi}-\frac{\mu^2 m L\,S_1}{64\pi^4}-\frac{4\pi m\epsilon}{3\mu L^2}\ ,
+$$
+$$
+\Delta_{22}=\frac{m\mu(1-\log2)}{3\pi}-\frac{\mu^4 m L^3 S_2}{1024\pi^6}-\frac{16\pi(4-3\log2)\,m\epsilon}{15\mu L^2}
+$$
+
+:::{.callout-note}
+## :heavy_check_mark: Prefactor: resolved
+The $\mathcal{G}$ slide originally carried $(\frac{\mu m}{4\pi})^{2k}$; it should be $(\frac{\mu L}{4\pi})^{2k}$, since with $p=2\pi|n|/L$
+$$
+h\left(\frac{2\pi |n|}{L}\right)=\left(\frac{\mu L}{4\pi}\right)^2\frac{1}{n^2}\log\left(1+\left(\frac{4\pi n}{\mu L}\right)^2\right),
+$$
+which pairs with the $(\frac{4\pi}{\mu L})^2$ already inside the logs of $S_1,S_2$.  **Now fixed throughout**, and every expression on this slide and the two before it has been checked against a direct $2\times2$ determinant to machine precision.  Net effect: $m^{2k}\to L^{2k}$ in each $g^2$ and $g^4$ coefficient.
+:::
+
++ In $\Delta_{11}$ the $4\pi\Lambda$ **and** the $-4\pi\epsilon/\Lambda$ residue cancel against $\mathcal{G}^{\rm IV}_{11}$ identically --- Lüscher's subtraction performed by the matching rather than by hand.
+
+Split off the on-shell projection, $\delta_{12}\equiv\Delta_{12}-h(p)\Delta_{11}$ and $\delta_{22}\equiv\Delta_{22}-h^2(p)\Delta_{11}$, and use $p\cot\delta=-\frac{4\pi}{mK}$ with $K={\bf f}\,\tau\,{\bf f}^T$.  The determinant then rearranges into
+
+$$
+\boxed{\ p\cot\delta=\frac{1}{\pi L}\,\frac{S_0(\epsilon)}{1-R(\epsilon)}\ ,
+\qquad
+R\equiv2\,\tau_{12}\,\delta_{12}+\tau_{22}\,\delta_{22}-\det\tau\,\det\Delta\ }
+$${#eq-QC2}
+
++ $R=0$ returns the model-independent Lüscher formula **exactly**, for either strategy.
++ $R$ is built *only* from second-channel quantities --- the left-hand cut enters nowhere else.
++ Verified to $10^{-14}$ against direct evaluation of $-4\pi/(mK)$ at QC solutions, over randomised $m,\mu,L,\Lambda,a,r,g,\epsilon$.
++ :books: **Not new.**  @eq-QC2 is the exact relation of Sato & Bedaque, PRD **76**, 034502 (2007), eqs. (19)--(24), specialised to rank 2.  For any $V$, $1-R=K/\widetilde K$ with $\widetilde K=\langle p|(1-\tau\Delta_{\rm reg})^{-1}\tau|p\rangle$, their finite-volume $K$-matrix $\mathcal K(k,k)$; the bracket above equals $1-K/\widetilde K$ at QC solutions only.  Operator-form re-derivation: `eq4_derivation.qmd`.
+
+:::
+
+## What $R$ contains --- and the uncomfortable part
+
+:::{style='font-size:70%'}
+
+Order counting for the three pieces of $R$ (verified numerically by scaling $g$ and $r$):
+
+| | $\tau_{12}$ | $\tau_{22}$ | $\det\tau$ |
+|---|---|---|---|
+| $r=0$ (Strategy #1a) | $\mathcal{O}(g^2)$ | $\mathcal{O}(g^4)$ | $\mathcal{O}(g^4)$ |
+| $g=0$ (pion switched off) | $\mathcal{O}(r)$ | $\mathcal{O}(r)$ | $\mathcal{O}(r)$ |
+
++ **Strategy #1a** gives $R=\mathcal{O}(g^2)+\mathcal{O}(g^4)$ --- the structure of @eq-QC1.  The $g^2$ piece $2\lambda_{12}\delta_{12}$ reproduces the $\frac{g^2 m\,S_0S_1}{64\pi^5}$ term of @eq-QC1 with the right sign and coefficient, and $-\det\tau\det\Delta$ supplies the $g^4$ terms $\propto S_0S_2$ and $S_1^2$ :heavy_check_mark:
+
+:::{.callout-important}
+## Strategy #2 perturbs Lüscher already at $\mathcal{O}(g^0)$
+At $g=0$ with $r\neq0$ we still have $R\neq0$: the second counterterm shifts the Lüscher relation **by itself**, with no pion involved.
+
+This is not a mistake, it is the price of the construction.  A genuine NLO contact term $C_2p^2$ is local, and Lüscher's formula survives it exactly.  But $\lambda_{22}h(p')h(p)$ is **separable and nonlocal**, and $h$ carries the branch cut --- so it has range $\sim1/\mu\approx1.6$ fm.  A finite-range interaction does not obey the contact-theory Lüscher formula, and the $\mathcal{O}(r)$ part of $R$ is exactly that violation.
+:::
+
++ This is the "nonlocal long-range forces may not renormalize" objection, now made quantitative and localised in a single number.
++ It does **not** contradict the convergence figure: that showed $p\cot\delta$ is cutoff-stable, which is renormalization.  $R$ is a different question --- whether the *finite-volume* relation is still the standard one.
++ **This check has now been done** --- see the next two slides.  Short version: the $\mathcal{O}(r)$ piece *is* individually comparable to the pion piece, but the two carry opposite-sign cross terms and only the cutoff-stable total is physical.  Strategy #2 survives :heavy_check_mark:
+
+:::
+
+## The $\Delta$-subtraction is strategy-independent
+
+:::{style='font-size:68%'}
+
+$\Delta\equiv\mathcal{G}^{\rm FV}-\mathcal{G}^{\rm IV}$ is built from the **loop alone** --- it never sees $\lambda$.  So it is literally the same matrix in Strategy #1 and Strategy #2, and the factorization
+$$
+\mathbb{1}-\lambda\mathcal{G}^{\rm FV}=\left(\mathbb{1}-\lambda\mathcal{G}^{\rm IV}\right)\left(\mathbb{1}-\tau\Delta\right)
+$$
+is pure linear algebra, valid for **any** $\lambda$.  @eq-QC2 therefore holds unchanged at $\lambda_{22}=0$ --- checked at genuine Strategy #1 levels to $10^{-14}$.
+
+| $\epsilon$ (QC root) | $L\,p\cot\delta$ | $S_0/(\pi(1-R))$ | rel. diff | $R$ |
+|---|---|---|---|---|
+| $-0.188217$ | $-2.183995$ | $-2.183995$ | $4\times10^{-16}$ | $0.0593$ |
+| $0.440858$ | $-0.434386$ | $-0.434386$ | $4\times10^{-15}$ | $0.0916$ |
+| $1.475644$ | $0.876746$ | $0.876746$ | $5\times10^{-15}$ | $-0.0234$ |
+
++ **$\Lambda$ cancels the same way**: the $4\pi\Lambda$ *and* $-4\pi\epsilon/\Lambda$ in $\mathcal{G}^{\rm FV}_{11}$ cancel against $\mathcal{G}^{\rm IV}_{11}$ independently of $\lambda$, and the $\{1,2\},\{2,2\}$ channels are untruncated.  $\Lambda$ survives only inside $\tau=(\mathbb{1}-\lambda\mathcal{G}^{\rm IV})^{-1}\lambda$, where only the on-shell projection ${\bf f}\tau{\bf f}^T$ is $\Lambda$-independent.
+
+:::{.callout-note}
+## But #1 is the cleaner case
+At $g=0$ with $\lambda_{22}=0$ we have $\lambda={\rm diag}(A,0)$, and then $\tau={\rm diag}\!\left(\frac{A}{1-A\mathcal{G}_{11}},0\right)$ exactly: $\tau_{12}=\tau_{22}=\det\tau=0$, so $R\equiv0$ and Lüscher is **exact**.  In #2 this fails --- $R$ keeps an $\mathcal{O}(r)$ piece with no pion in sight.
+
+So in #1 the entire correction is organised by powers of $g$: $\det\lambda=-g^4/4\mu^4$ forces $\det\tau\propto g^4$, and $R=\mathcal{O}(g^2)+\mathcal{O}(g^4)$.  Verified by scaling $g$ at fixed $\Lambda$: $R=9.2\times10^{-2}\to1.0\times10^{-2}\to2.1\times10^{-3}\to5.1\times10^{-4}$, ratio $\to4.16$, i.e. $R\propto g^2$ :heavy_check_mark:
+:::
+
++ **Where did the cutoff-induced $r_0$ go?**  In #1a it comes from the residue $-4\pi\epsilon/\Lambda$ --- which *cancels* in $\Delta$.  It reappears inside $\tau$, through the $-mE/\Lambda$ term of $\mathcal{G}^{\rm IV}_{11}$.  That is correct: the LHS of @eq-QC2 is $p\cot\delta$, which already contains $r_0$.  The $\Delta$-form says the cutoff-induced effective range was never a finite-volume effect at all.
+
+:::
+
+## :white_check_mark: The check: $R$ at $T_{cc}$ parameters
+
+![](assets/fig-R-viability.png){fig-align="center" width="93%"}
+
+:::{style='font-size:60%'}
+
+Deck scheme throughout: exact Lüscher $\zeta$ in $\{1,1\}$ (validated --- $S_0+1/\epsilon\to-8.913633$, and $\alpha$-independent to 10 digits), convergent lattice sums with analytic tails in $\{1,2\},\{2,2\}$, matched-cutoff $\mathcal{G}^{\rm IV}$ by quadrature.  $a(\Lambda),r(\Lambda)$ refitted to $a_0=7.16$ fm, $r_0=1.0$ fm at each $\Lambda$.  Evaluated on the **finite-volume bound state**.
+
+| $L$ [fm] | 7.7 | 8 | 10 | 12 | 14 | 16 | 20 |
+|---|---|---|---|---|---|---|---|
+| $R$ | $0.149$ | $0.109$ | $0.029$ | $0.0102$ | $0.0039$ | $0.0016$ | $0.0003$ |
+| naive-Lüscher error | $-14.9\%$ | $-10.9\%$ | $-2.9\%$ | $-1.0\%$ | $-0.39\%$ | $-0.16\%$ | $-0.03\%$ |
+
++ **$R$ is cutoff-independent.**  Fitting the naive-Lüscher output back to an ERE gives $a_0=7.100/7.098/7.101$ fm for $\Lambda=3/4/5.09$ --- a spread of **0.04%** --- and $r_0=1.000/0.996/0.990$ fm.  The three curves in the left panel lie on top of one another :heavy_check_mark:
++ **Control:** $R\equiv0$ to machine zero for the rank-1 contact theory, so $R$ measures the left-hand cut and nothing else :heavy_check_mark:
++ $R\to0$ like $e^{-\mu L/2}$: $d\ln R/dL = -0.66,-0.53,-0.48,-0.45,-0.42$ fm$^{-1}$ at $L=10\ldots20$, drifting towards $\mu/2=0.32$ fm$^{-1}$ as the power-law prefactors die.  The violation is an ordinary finite-range effect, not a pathology.
++ @eq-QC2 was reproduced to $10^{-15}$ at **every** solved level.
+
+:::
+
+## What @eq-QC2 actually looks like
+
+![](assets/fig-eq4-vs-luescher.png){fig-align="center" width="96%"}
+
+:::{style='font-size:60%'}
+
+The analogue of the $-L/a_0$ intersection plot, now with the left-hand cut.  Levels are where $L\,p\cot\delta$ meets the curve: open circles are what Lüscher gives, filled are the true levels.  Both sets were cross-checked against the direct roots of $\det(\mathbb{1}_2-\lambda\mathcal{G}^{\rm FV}(\epsilon))=0$, and @eq-QC2 holds at each of them to $10^{-14}$.
+
+| level | $\epsilon$ (Lüscher) | $\epsilon$ (@eq-QC2) | shift |
+|---|---|---|---|
+| bound | $-0.17219$ | $-0.16784$ | $2.5\%$ |
+| 1st | $0.40885$ | $0.41112$ | $0.55\%$ |
+| 2nd | $1.45278$ | $1.45330$ | $0.04\%$ |
+| 3rd | $2.66327$ | $2.66352$ | $0.01\%$ |
+
++ At $L=10$ fm the cut is a **small** effect on the spectrum: only the near-threshold bound state moves appreciably, by $2.5\%$ --- consistent with the $-2.9\%$ error in $p\cot\delta$ found earlier.  The two curves are otherwise on top of one another.
++ The eq. 4 curve **and** $L\,p\cot\delta$ both stop dead at $\epsilon=-0.258$, i.e. $p^2=-\mu^2/4$.  Only the bare $S_0$ continues into the shaded region --- where it has nothing left to be equal to.
+
+:::{.callout-warning}
+## Two artefacts of the rearranged form, worth knowing about
++ @eq-QC2 is **finite** at $\epsilon=n^2$: the poles of $S_0$ and of $R$ cancel in the ratio.  Instead it has poles where $R=1$ --- here at $\epsilon\approx0.974,\ 1.130,\ 1.138,\ 2.006,\ 3.002,\ 4.001$.  Those are **not** energy levels, they are an artefact of dividing by $1-R$.  The unrearranged form
+$$
+\frac{S_0(\epsilon)}{\pi L\,p\cot\delta}+R(\epsilon)=1
+$$
+has no such feature and is the safer one to solve numerically.
++ Near $\epsilon=n^2$ both $S_0$ and $R$ diverge, so the split into "Lüscher $+$ correction" degenerates even though the quantization condition stays exact.  $R$ is a useful small parameter only *away* from the free levels :warning:
+:::
+
+:::
+
+## Shrinking the box: $L=8$ and $L=7$ fm
+
+![](assets/fig-eq4-L8-L7.png){fig-align="center" width="97%"}
+
+:::{style='font-size:58%'}
+
+| | $L=10$ fm | $L=8$ fm | $L=7$ fm |
+|---|---|---|---|
+| $\epsilon$ at the cut, $p^2=-\mu^2/4$ | $-0.258$ | $-0.165$ | $-0.127$ |
+| bound state, @eq-QC2 | $-0.16784$ | $-0.15361$ | $-0.14738$ &nbsp; **below the cut** |
+| bound state, naive Lüscher | $-0.17219$ | **lost** | **lost** |
+| $R$ at the bound state | $0.029$ | $0.109$ | --- |
+| $R$ at the 1st scattering level | $0.030$ | $0.136$ | $\mathbf{0.564}$ |
+| level shift, 1st scattering | $0.55\%$ | $0.98\%$ | $1.29\%$ |
+
+Since $p\cot\delta_{\rm Lüscher}/p\cot\delta_{\rm true}=1-R$ exactly, $R$ **is** the fractional error of the naive extraction: $3\%\to14\%\to56\%$ as the box shrinks from 10 to 7 fm.
+
++ :warning: **The naive analysis fails first.**  Its bound-state solution is squeezed into the branch point and disappears at $L\approx8.2$ fm, while @eq-QC2 still finds the state down to $L_{\rm crit}=7.657$ fm.  So the cut correction *buys* about half a femtometre of usable volume --- a small but real gain, and the opposite of what one might guess.
++ At $L=7$ fm the model still has a perfectly good finite-volume bound state at $\epsilon=-0.147$ --- the determinant $\det(\mathbb{1}_2-\lambda\mathcal{G}^{\rm FV})$ vanishes there --- but it lies **below** the branch point.  Its energy is computable; its $p\cot\delta$ does not exist.  Nothing can be extracted from it by any $p\cot\delta$-based method.
++ The damage is concentrated in the **lowest** states.  At every volume $R$ is already down to $\sim-0.03$ by the second scattering level and $\sim-0.01$ by the third, and it changes sign.  Physically sensible: only the near-threshold states feel the nearby left-hand cut.
++ The curves visibly separate here in a way they did not at $L=10$ fm, which is the whole point --- but note that at $L=7$ the $R=1$ artefact poles of the rearranged form are also much more prominent.
+
+:::
+
+## Verdict: #2 is sound, but a kinematic obstruction remains
+
+:::{style='font-size:66%'}
+
+:::{.callout-tip}
+## The worry on the previous slide does not survive contact with the numbers
+At $\Lambda=4$, $L=10$: $R_{\rm pion}=0.047$, $R_{\rm ctrm}=0.045$, cross term $=-0.062$, total $R=0.029$.  The counterterm piece really is as large as the pion piece --- but they cancel, and the **total** is stable to $0.04\%$ across the cutoff window.  Only the total is physical, so the decomposition is scheme-dependent and harmless.  I was wrong to expect this to kill #2.
+:::
+
+:::{.callout-important}
+## The real obstruction is kinematic, and it is severe
+For $L\lesssim7.65$ fm the finite-volume bound state sits **below the left-hand branch point** $p^2=-\mu^2/4=-0.102$ fm$^{-2}$.  There the amplitude has no value on the physical sheet, the ERE has no radius of convergence, and $p\cot\delta$ cannot be formed at all --- naive Lüscher and @eq-QC2 fail *together*, for the same reason.
+
+$L_{\rm crit}=7.672/7.657/7.631$ fm at $\Lambda=3/4/5.09$: stable to $0.5\%$, so this is a **prediction of the theory**, not a cutoff artefact :heavy_check_mark:
+:::
+
++ Current $T_{cc}$ lattice volumes are $L\approx2\!-\!5$ fm --- entirely inside the forbidden region.  The honest statement is not "Lüscher acquires a correction" but "at physical $m_\pi$ and these volumes there is no $p\cot\delta$ to correct."
++ For $L\gtrsim10$ fm the naive error is already under $3\%$, and @eq-QC2 removes it exactly.  The useful window for this machinery is $L\gtrsim8$ fm.
++ **Caveat:** this is the model's statement about itself.  It establishes that #2 is internally consistent and renormalizes; it does *not* establish that the separable $h$ reproduces true OPE finite-volume physics.  That needs a comparison against a non-separable OPE calculation :warning:
+
+:::
+
+## The $\Delta$-form of @eq-QC1
+
+:::{style='font-size:66%'}
+
+In Strategy #1, $\det\tau\propto g^4$ and $\tau_{22}=\mathcal{O}(g^4)$, so @eq-QC2 truncates at one term:
+
+$$
+\boxed{\ p\cot\delta=\frac{S_0(\epsilon)}{\pi L}\Big[1+2\,\tau_{12}(E)\,\delta_{12}(\epsilon)\Big]+\mathcal{O}(g^4)\ ,
+\qquad \delta_{12}=\Delta_{12}-h(p)\,\Delta_{11}\ }
+$${#eq-QC3}
+
+with $\Delta_{11}=-\dfrac{m\,S_0(\epsilon)}{4\pi^2L}$ and $\Delta_{12}=\dfrac{m\mu}{4\pi}-\dfrac{\mu^2 m L\,S_1}{64\pi^4}-\dfrac{4\pi m\epsilon}{3\mu L^2}$ exactly as before.
+
+**And $\tau_{12}$ in closed form.**  With $A\equiv\frac{4\pi a(\Lambda)}{m}$, $B\equiv-\frac{g^2}{2\mu^2}$ and all $\mathcal{G}\equiv\mathcal{G}^{\rm IV}(E)$,
+
+$$
+\tau_{12}=\frac{B\left(1-B\,\mathcal{G}_{12}\right)}{\mathcal{D}}\ ,\qquad
+\mathcal{D}=1-A\,\mathcal{G}_{11}-2B\,\mathcal{G}_{12}+B^2\left(\mathcal{G}_{12}^2-\mathcal{G}_{11}\mathcal{G}_{22}\right)
+$$
+
+--- verified against $(\mathbb{1}-\lambda\mathcal{G}^{\rm IV})^{-1}\lambda$ to $10^{-16}$.  Note $\mathcal{D}$ is the *same* polynomial as the finite-volume determinant on the earlier slide, with $\mathcal{G}^{\rm FV}\to\mathcal{G}^{\rm IV}$.  To $\mathcal{O}(g^2)$ it collapses to $\tau_{12}=\dfrac{B}{1-A\,\mathcal{G}^{\rm IV}_{11}}$, i.e. the bare $\lambda_{12}$ **dressed by contact rescattering**.  $\tau_{12}$ is a function of $E$; at a solution $E=4\pi^2\epsilon/(mL^2)$.
+
+Compared with @eq-QC1 this is strictly better:
+
+| | @eq-QC1 | @eq-QC3 |
+|---|---|---|
+| left-hand side | $-1/a_0+\tfrac{r_0}{2}p^2$ (ERE truncated) | **exact** $p\cot\delta$ |
+| cutoff | requires $\Lambda=4/(\pi r_0)$ | **any $\Lambda$**; $\Delta$ is cutoff-free |
+| $\mathcal{O}(g^2)$ correction | three terms in $S_0,S_1,\epsilon,r_0$ | **one** term |
+| $a(\Lambda)$ | must be eliminated | never appears |
+
+:::{.callout-warning}
+## It must be $\tau_{12}$, not $\lambda_{12}$ --- and the difference is enormous
+Replacing $\tau_{12}\to\lambda_{12}=-g^2/2\mu^2$ is **not** a valid $\mathcal{O}(g^2)$ truncation: its error grows like $g^{-4}\!\cdot\!g^4\to$ $4,7,25,95$ as $g$ is halved, instead of approaching a constant.  With $\tau_{12}$ the ratio settles at $1.30,0.73,0.67,0.65$ :heavy_check_mark:
+
+Numerically at $T_{cc}$, $L=10$ fm: $2\tau_{12}\delta_{12}=+0.061$ while $2\lambda_{12}\delta_{12}=-0.0015$.  The contact rescattering dressing $\tau_{12}/\lambda_{12}\approx-40$ **amplifies the pion's effect on the Lüscher relation by over an order of magnitude and flips its sign.**
+:::
+
++ Physically: a large scattering length *amplifies* the left-hand-cut distortion.  $T_{cc}$ with $a_0=7.16$ fm is therefore close to a worst case, not a typical one --- worth remembering before generalising any of these numbers.
++ The caveat is unchanged: $\tau_{12}$ is a half-off-shell element, not an observable.  That is exactly what the universality test is meant to settle.
+
+:::
+
+## :rotating_light: Re-examining the preference: the $\log^2$ term is not a small contamination
+
+:::{style='font-size:64%'}
+
+On shell, $V(p,p)=\lambda_{11}+2\lambda_{12}h(p)+\lambda_{22}h^2(p)$, and the exact OPE cut is carried **entirely** by $2\lambda_{12}h$.  $\lambda_{12}=-g^2/2\mu^2=-0.18678$ fm$^2$ is fixed by $g,\mu$; $\lambda_{22}=4\pi r(\Lambda)/m$ is fitted.  Their ratio is not small:
+
+| $\Lambda$ [fm$^{-1}$] | 3.0 | 4.0 | 5.09 |
+|---|---|---|---|
+| $\lambda_{22}$ [fm$^2$] | $0.302$ | $0.474$ | $0.686$ |
+| $\left|\lambda_{22}/2\lambda_{12}\right|$ | $0.81$ | $\mathbf{1.27}$ | $\mathbf{1.84}$ |
+
+At $\Lambda=4$ fm$^{-1}$, on shell:
+
+| $p$ [fm$^{-1}$] | 0.0 | 0.1 | 0.2 | 0.3 | 0.5 |
+|---|---|---|---|---|---|
+| $2\lambda_{12}h$ (true OPE) | $-0.374$ | $-0.356$ | $-0.315$ | $-0.268$ | $-0.189$ |
+| $\lambda_{22}h^2$ (contamination) | $+0.474$ | $+0.431$ | $+0.337$ | $+0.244$ | $+0.121$ |
+| sum | $+0.100$ | $+0.075$ | $+0.022$ | $-0.024$ | $-0.068$ |
+
++ The contaminating term **exceeds** the genuine OPE term below $p\approx0.25$ fm$^{-1}$ and **flips the sign** of the cut-carrying part of the on-shell potential at threshold.
++ Across the cut, $ {\rm Disc}(h^2)={\rm Disc}(h)\cdot2{\rm Re}\,h$, so the contamination of the *discontinuity* is $\left|\lambda_{22}{\rm Re}\,h/\lambda_{12}\right|$ --- which is $5.97$ at $p^2=-0.11$ fm$^{-2}$ and **diverges at the branch point** $p^2=-\mu^2/4$.
+
+:::{.callout-important}
+## This reframes the whole #1 vs #2 question
+It also explains the earlier puzzle that $R_{\rm pion}\approx R_{\rm ctrm}$ with a large cancellation: the counterterm is not a correction to the pion term, it is **the same size as it**.  So #2's $R$ cannot honestly be called "the pion's effect on Lüscher".
+
++ If the goal is a **fitted model** that reproduces $a_0,r_0$ and renormalizes, #2 still works --- that is what the convergence figure showed.
++ If the goal is a **modified Lüscher formula whose correction is computable from known physics**, #1 is structurally right ($R$ purely $\mathcal{O}(g^2)$, fixed by $g$ and $\mu$, vanishing identically at $g=0$) and #2 is compromised (its $R$ inherits a fitted counterterm).
+
+The project's goal is the second one.  On that criterion **#1 is now the better starting point** --- but #1 still cannot reach the physical $r_0$ without $\Lambda=4/(\pi r_0)$, which violates the Wigner bound.  That trilemma is unchanged.
+:::
+
+:::{.callout-tip}
+## A possible way out, untested
+Keep $\lambda_{22}=0$ (exact cut) and add a **third, entire, UV-soft** form factor, e.g. $\varphi(p)=\frac{p^2}{\mu^2}e^{-p^2/\tilde\Lambda^2}$, to carry $r_0$:
+$$
+{\bf f}=\left(1,\ h(p),\ \varphi(p)\right)
+$$
++ entire $\Rightarrow$ **zero** contamination of the branch cut, and $\varphi(0)=0$ so it is a pure $p^2$ operator at threshold --- exactly what supplies $r_0$;
++ Gaussian-damped $\Rightarrow$ UV-soft, so it should renormalize where the earlier $C_2p^2$ (rank 3) did **not**;
++ $\Lambda$ stays free $\Rightarrow$ no Wigner problem.
+
+This is the same entire-function construction proposed as the universality probe, used here as a counterterm instead.  Whether it renormalizes is an open question and is testable with the existing machinery :warning:
+:::
+
+:::
+
+## @eq-QC3 in action --- and why it is not the one to compute with
+
+![](assets/fig-eq5-strategy1.png){fig-align="center" width="97%"}
+
+:::{style='font-size:58%'}
+
+Strategy #1 at $\Lambda=4$ fm$^{-1}$, $a_0=7.16$ fm.  Note $r_0$ is a **prediction** here ($1.55$ fm, not $1.0$), so this is a different physical system from the @eq-QC2 figures; its $L_{\rm crit}=8.27$ fm, and the bound state is already below the cut at $L=8$.
+
+Level positions, against the exact @eq-QC2 answer:
+
+| $L$ | state | $\epsilon$ exact | from @eq-QC3 | error | naive Lüscher | error |
+|---|---|---|---|---|---|---|
+| 10 | bound | $-0.188217$ | $-0.255346$ | $\mathbf{-35.7\%}$ | $-0.247199$ | $-31.3\%$ |
+| 10 | 1st | $0.440858$ | $0.439437$ | $-0.32\%$ | $0.436997$ | $-0.88\%$ |
+| 10 | 2nd | $1.475644$ | $1.475401$ | $-0.02\%$ | $1.474842$ | $-0.05\%$ |
+| 8 | 1st | $0.480659$ | $0.466488$ | $-2.9\%$ | $0.473895$ | $-1.4\%$ |
+| 7 | 1st | $0.500867$ | $0.357155$ | $\mathbf{-28.7\%}$ | $0.492075$ | $-1.8\%$ |
+
+:::{.callout-important}
+## @eq-QC3 is for insight, not for numbers
+For the higher levels it is excellent ($0.02$--$0.3\%$).  But for the bound state at $L=10$, and for the first level at $L=7$, it is **worse than doing nothing** --- worse than naive Lüscher.  Two separate causes:
+
++ $R$ is not uniformly small.  It reaches $-3.09$ at $L=8$ and $-0.39$ at $L=7$, so linearising $\frac{1}{1-R}\approx1+R$ fails outright.
++ $\tau_{12}\propto1/\mathcal{D}$ with $\mathcal{D}=\det(\mathbb{1}-\lambda\mathcal{G}^{\rm IV})$, which **vanishes where $p\cot\delta=0$** ($\delta=90^\circ$, at $p^2=0.288$ fm$^{-2}$ here --- the grey bands).  There @eq-QC3 diverges while the true answer passes through zero.  At $L=7$ the root finder lands on that pole, which is the $-28.7\%$ entry.
+:::
+
++ Away from the grey bands @eq-QC3 and @eq-QC2 are visually indistinguishable --- the $30$--$43\%$ error on $R$ is only a $\sim3\%$ error on the *curve*, because $R$ itself is small there.  The large level errors come from **shallow crossings**, where the two curves meet at a small angle and a tiny vertical offset moves $\epsilon$ a long way.
++ **Practical rule:** use @eq-QC2 (or better, the unrearranged $\frac{S_0}{\pi L\,p\cot\delta}+R=1$) for numbers; use @eq-QC3 for the $g$-counting and to see that the correction is $\mathcal{O}(g^2)$ and pion-determined.
+
+:::
+
+## :rotating_light: A harder obstruction for #1 than the Wigner bound
+
+:::{style='font-size:64%'}
+
+Tuning $a(\Lambda)$ to $a_0=7.16$ fm with $\lambda_{22}=0$ and scanning the cutoff:
+
+| $\Lambda$ [fm$^{-1}$] | 0.9 | 1.273 | 1.75 | 2.0 | 3.0 | 4.0 | 6.0 |
+|---|---|---|---|---|---|---|---|
+| $r$ predicted [fm] | 1.587 | 1.330 | $\mathbf{1.250}$ | 1.253 | 1.376 | 1.546 | 1.864 |
+| contact part $4/(\pi\Lambda)$ | 1.415 | 1.000 | 0.728 | 0.637 | 0.424 | 0.318 | 0.212 |
+| pion part | 0.172 | 0.330 | 0.522 | 0.617 | 0.952 | 1.228 | 1.652 |
+
+:::{.callout-important}
+## The physical $r_0$ is unreachable at *any* cutoff
+$r$ has a **minimum of $1.250$ fm at $\Lambda\approx1.75$ fm$^{-1}$**.  The physical $r_0=1.0$ fm lies below it, so no choice of $\Lambda$ reproduces it with one counterterm.
+
+The contact part falls as $4/(\pi\Lambda)$ while the pion part grows roughly linearly in $\Lambda$; their sum cannot be pushed below $1.25$ fm.  This is cutoff-independent, needs no causality argument, and is a **cleaner statement of #1's limitation** than the Wigner verdict.
+:::
+
+:::{.callout-warning}
+## :question: Which Wigner bound actually applies here? --- worth re-deriving
+The #1a verdict slide compares $r$ against $4/(\pi\Lambda)$, which is the bound for a **pure contact** theory of range $1/\Lambda$.  But this theory also contains a pion of range $1/\mu=1.57$ fm, and adding a longer-range piece *relaxes* the causality bound rather than tightening it.  Using the standard form $r_0\le 2R-2R^2/a_0+\tfrac{2}{3}R^3/a_0^2$:
+
+| assumed range $R$ | bound on $r_0$ |
+|---|---|
+| $1/\Lambda$ at $\Lambda=4$ (contact only) | $0.48$ fm |
+| $1/\mu$ (pion) | $\mathbf{2.50}$ fm |
+| $2/\mu$ | $3.92$ fm |
+
+Against the $1/\mu$ bound, #1's predictions ($1.25$--$2.32$ fm for $\Lambda\le8$) are **not** acausal.  So the "violates the Wigner bound by 30--120%" verdict may be using too tight a bound.
+
+I have not re-derived the correct bound for a potential with an exponential tail --- Hammer & Lee treat exactly this case --- so this is flagged, not applied.  It matters: if the causality objection to #1a dissolves, then the *only* thing wrong with #1 is the $r_0$ reachability above :warning:
+:::
+
+:::
+
+## :x: Item 1 result: $\{1,h,\varphi\}$ does **not** renormalize
+
+:::{style='font-size:60%'}
+
+$f=(1,h,\varphi)$ with $\varphi(p)=\frac{p^2}{\mu^2}e^{-p^2/\tilde\Lambda^2}$ entire and UV-soft; $\lambda_{22}=0$ (exact cut), $\lambda_{11}\to a_0$, $\lambda_{13}\to r_0$.  Test: match $a_0=7.16$, $r_0=1.0$ fm at each $\Lambda$, then compare $p\cot\delta$ at $p^2=0.10$ fm$^{-2}$ across $\Lambda\in[3,8]$ fm$^{-1}$.
+
+**Controls first.**  At $g=0$, $D=0$ the scheme returns the contact theory exactly ($r=4/(\pi\Lambda)$ to 6 figures) :heavy_check_mark:  The old UV-hard $\{1,h,p^2\}$ fails even to converge the match for $\Lambda\ge4$ :heavy_check_mark:  And $\varphi$ really is entire --- it stays real across $p^2=-\mu^2/4$ where $h$ goes complex, so the branch cut *is* exact in this scheme.
+
+**The construction works; the renormalization does not.**
+
+| $\tilde\Lambda$ [fm$^{-1}$] | 1.0 | 1.5 | 2.0 | 3.0 | 5.0 |
+|---|---|---|---|---|---|
+| $\varphi$ range $1/\tilde\Lambda$ [fm] | 1.00 | 0.67 | 0.50 | 0.33 | 0.20 |
+| spread of $p\cot\delta$ | $9.8\%$ | $15.4\%$ | $19.4\%$ | $48.1\%$ | $132\%$ |
+
+Strategy #2 gives $\mathbf{1.17\%}$ on the identical range.  The best case here is $8\times$ worse, and the failure is robust against $\tilde\Lambda$.
+
+:::{.callout-important}
+## Why: $\varphi$ is in the wrong channel
+Pion loops generate the structure $B^2\mathcal{G}_{11}\,h\otimes h$, with $\mathcal{G}_{11}\sim\Lambda$.  Cancelling it needs a counterterm *of that same structure* --- i.e. $\lambda_{22}h\otimes h$.  $\lambda_{13}\,\varphi\otimes1$ can fit $r_0$ but cannot absorb it.
+
+Switching $\lambda_{22}$ back on confirms this, and prices it.  With $\lambda_{22}=\kappa B^2\mathcal{G}_{11}(\Lambda)$ running linearly in $\Lambda$:
+
+| $\left\|\lambda_{22}/2\lambda_{12}\right\|$ at $\Lambda=5$ | 0 | 0.46 | 0.91 | 1.37 | 1.82 | 2.28 | **3.19** |
+|---|---|---|---|---|---|---|---|
+| spread | $19.4\%$ | $16.3\%$ | $13.2\%$ | $10.2\%$ | $7.2\%$ | $4.4\%$ | $\mathbf{1.24\%}$ |
+
+To reach Strategy #2's $1.2\%$ you need a contamination ratio of $3.19$ --- **worse** than #2's own $1.3$--$1.8$.  The leading perturbative counterterm ($\kappa=-1$, contamination $0.23$) removes almost none of the drift: $19.4\%\to17.8\%$.  The required $\lambda_{22}$ is large non-perturbatively, because $a_0$ is near unitarity.
+:::
+
++ **The trilemma does not dissolve.**  Renormalization demands a large $h\otimes h$ counterterm; a large $h\otimes h$ counterterm contaminates the on-shell cut.  They are the same object, so the trade-off is structural, not a bad choice of basis.
++ Caveat: one functional form of $\varphi$ was tested, over five ranges.  The channel argument says the form is not the issue, but a genuinely different construction has not been excluded.
+
+:::
+
+## :x: Test 3 result: $R$ is **not** universal
+
+![](assets/fig-test3-universality.png){fig-align="center" width="95%"}
+
+:::{style='font-size:57%'}
+
+Two models, both Gaussian-regulated identically, both fitted to $a_0=7.16$ fm and $r_0=1.0$ fm, with the **same on-shell OPE** (verified to machine precision: $V_{\rm OPE}(p,p)=2B\,h(p)$) and the **same branch point**.  They differ only off shell.
+
+| $L$ [fm] | 10 | 12 | 14 | 16 |
+|---|---|---|---|---|
+| $R_A$ (separable surrogate) | $+2.04\times10^{-2}$ | $+5.32\times10^{-3}$ | $+1.80\times10^{-3}$ | $+7.07\times10^{-4}$ |
+| $R_B$ (true OPE) | $-7.00\times10^{-3}$ | $-1.40\times10^{-3}$ | $-3.68\times10^{-4}$ | $-9.58\times10^{-5}$ |
+| $R_A/R_B$ | $-2.9$ | $-3.8$ | $-4.9$ | $-7.4$ |
+
+**Opposite sign, and a factor $3$--$7$ that grows with $L$.**
+
+:::{.callout-important}
+## :x: The rate claim is withdrawn (adversarial audit, 2026-10-29)
+I previously read $d\ln|R|/dL$ as heading for $\mu/2$ and $\mu$.  With converged $n_{\max}\!\approx\!2L$ the local rates over $L=10\!\to\!16$ are $0.723\to0.478$ ($R_A$) and $0.860\to0.592$ ($R_B$): **neither has asymptoted**, and their ratio is $1.23$, not the $2$ the range story would require.  A calibration (form factor singular at $i\mu/2$) shows the local rate does not reach $0.352$ until $L\approx28$ --- far outside the window used.
+
+Worse, at the **bound state** $R$ changes sign between $L=12$ and $L=14$ ($+6.78\times10^{-5}\to-2.14\times10^{-5}$) and the decay then *slows*.  A two-exponential fit (pion $+$ next image shell) leaves a $93\%$ residual.  $R$ is a sum of several exponentials of differing sign over the accessible window; **the exponent is not extractable by this route**.
+:::
+
+:::{.callout-note}
+## These numbers use the exact $A_1^+$ projection
+An earlier pass used the angular-averaged shell treatment and gave $R_B\sim10^{-4}$, hence a ratio of $150$--$330$.  That was an artefact: the averaging suppressed $R_B$ by $\sim50\times$.  The qualitative verdict is unchanged --- opposite sign, different exponent --- but the magnitude is a factor of a few, not two orders.
+:::
+
+:::{.callout-important}
+## The mechanism: matching the on-shell cut does not match the range
+$h(p)$ has its branch point at $p^2=-\mu^2/4$, i.e. $p=i\mu/2$ --- range $2/\mu$.  The true $V_{\rm OPE}(p',p)$ is singular at momentum **transfer** $q=i\mu$ --- range $1/\mu$.  The separable surrogate therefore has **twice the range** of the pion it is supposed to represent, and finite-volume corrections are controlled by range, not by the on-shell discontinuity.  Hence $e^{-\mu L/2}$ instead of $e^{-\mu L}$.
+
+This is not a quirk of one form factor.  Any separable construction fitted to the on-shell cut inherits it.
+:::
+
+**Controls, all passed:** Haftel--Tabakin solver vs the exact separable amplitude, $7\times10^{-11}$; FV shell determinant vs the separable reduction $\det(\mathbb{1}-\lambda\mathcal{G})$, ratio $1.000000$; a pure Gaussian contact gives $R=10^{-13}$, so $R$ responds to the pion and to nothing else; FV sums converged to 10 digits by $n_{\max}=24$.
+
+:::{.callout-warning}
+## What this does **not** cover
++ **s-wave only.**  The FV sum uses the projected $V_s(|p'|,|p|)$ with shell degeneracies $r_3(n^2)$, dropping $\ell\ge4$ mixing.  Exact for the separable model, an approximation for the non-separable one.
++ **Scattering levels only.**  The bound state needs the on-shell point at imaginary momentum and was not done --- and that is precisely the case where the cut is closest.
++ Levels with $p^2$ near $0.300$ fm$^{-2}$ were excluded: $p\cot\delta$ vanishes there and $R$ is ill-conditioned.
+:::
+
+:::
+
+## The practical consequence, for the collaborators
+
+![](assets/fig-nonsep-vs-eq4.png){fig-align="center" width="96%"}
+
+:::{style='font-size:59%'}
+
+Everything blue is the **non-separable** potential: the exact infinite-volume $L\,p\cot\delta$ (curve) and its genuine finite-volume levels (dots), at $L=10$ fm.  Black dashed is naive Lüscher.  Orange is the RHS of @eq-QC2 with $R$ taken from the **separable** surrogate --- $\lambda_{22}=0$ on the left, $\lambda_{22}\neq0$ on the right.
+
+**Read it at the true level** (the dotted line in each inset).  There the three curves should coincide if the correction is doing its job:
+
+| | naive Lüscher | @eq-QC2 with separable $R$ |
+|---|---|---|
+| strategy #1 ($\lambda_{22}=0$) | $0.01\%$ | $7.0\%$ |
+| strategy #2 ($\lambda_{22}\neq0$) | $0.01\%$ | $2.1\%$ |
+
++ Doing **nothing** is accurate to $0.01\%$.  Applying the separable correction makes the extraction $200$--$700\times$ worse, and in a definite direction --- the orange curve sits below the true answer at the level in both panels.
++ **The right panel is the clean comparison.**  There the separable model shares $a_0$ *and* $r_0$ with the non-separable one, so its $2.1\%$ is purely the separability artefact.  The left panel's $7.0\%$ mixes that with a second error: with $\lambda_{22}=0$ the surrogate predicts $r_0=1.48$ fm instead of $1.0$, so it is not describing the same physical system to begin with.
++ The orange curves also carry the spurious poles of the rearranged form (where $R=1$), visible as the extra near-vertical branches --- another reason to solve $\frac{S_0}{\pi L\,p\cot\delta}+R=1$ rather than @eq-QC2 as written.
+
+:::{.callout-note}
+## The honest summary for a reader
+At $L=10$ fm the true one-pion-exchange potential gives a Lüscher violation of $0.7\%$ on the lowest scattering level and $0.13\%$ on the bound state --- real but modest.  The separable surrogates get the **sign** wrong and overstate the size by a factor of a few.  The sharp obstruction remains the kinematic one: below $L_{\rm crit}\approx7.7$ fm the state drops under the branch point and no $p\cot\delta$ exists to extract.
+:::
+
+:::
+
+## Extending below threshold: the $T_{cc}$ bound state
+
+![](assets/fig-nonsep-bound.png){fig-align="center" width="96%"}
+
+:::{style='font-size:58%'}
+
+The non-separable model's bound state sits at $\kappa=0.1513$ fm$^{-1}$ ($B=0.469$ MeV), i.e. $p^2=-0.0229$ fm$^{-2}$ --- **above** the branch point $-\mu^2/4=-0.102$ fm$^{-2}$, so at $L=10$ fm it is analysable.  Its finite-volume partner is at $\epsilon=-0.16699$.
+
+| at the level | naive Lüscher | @eq-QC2, separable $R$ |
+|---|---|---|
+| bound state | $0.18\%$ | #1: $4.07\%$ &nbsp;&nbsp; #2: $\mathbf{0.17\%}$ |
+| 1st scattering | $0.01\%$ | #1: $7.0\%$ &nbsp;&nbsp; #2: $2.1\%$ |
+
++ At the bound state strategy #2's correction is **neutral** --- it neither helps nor hurts ($0.17\%$ vs $0.18\%$).  Strategy #1's makes it $20\times$ worse.  Neither buys anything.
+
+:::{.callout-warning}
+## A subtlety that bit me, worth recording
+Below threshold the K-matrix loop is **not** the plain real integral.  Continuing $\mathcal{G}=\mathrm{PV}-i\frac{mk}{4\pi}f^2$ to $k=i\kappa$ gives
+$$
+\mathcal{G}_{\rm plain}=\mathcal{G}_{\rm PV}+\frac{m\kappa}{4\pi}f^2
+\quad\Longrightarrow\quad
+\mathcal{G}_{\rm PV}=\mathcal{G}_{\rm plain}-\frac{m\kappa}{4\pi}f^2 .
+$$
+Omit that term and $p\cot\delta$ acquires a spurious $\sqrt{\;}$ kink at threshold --- it jumped by $0.03$ and the bound state came out at $\kappa=0.071$ instead of $0.151$.  With it, $p\cot\delta$ is smooth through $p^2=0$ and matches the ERE to $10^{-4}$ on both sides :heavy_check_mark:
+:::
+
+:::{.callout-note}
+## Why $R$ depends on off-shell quantities even though $\epsilon$ is on-shell
+The finite-volume energies are **not** on-shell observables of the two-body amplitude.  The quantization condition $\det[\mathbb{1}-VG_0]=0$ runs over the lattice momenta $p_n=2\pi|n|/L$, and the on-shell momentum $p=2\pi\sqrt{\epsilon}/L$ is one of them only when $\epsilon=n^2$ --- i.e. only for the free theory.  So the eigenvalue problem samples $V(p_n,p_m)$ off shell throughout.
+
+Lüscher's theorem is precisely the statement that this off-shell dependence **cancels**, up to corrections exponentially small in $L/{\rm range}$.  So $R$ --- defined by $R=0\Leftrightarrow$ Lüscher exact --- *is* that residue.  It lives entirely in the part the theorem does not fix from on-shell data, and it would be surprising if it were on-shell determined.
+
+And the specific failure: the on-shell cut location does not fix the range.  The true OPE is singular at momentum **transfer** $q=i\mu$ ($e^{-\mu r}$, range $1/\mu$); the on-shell branch point at $p^2=-\mu^2/4$ is just where $q^2=(2p)^2=-\mu^2$.  A separable $h(p)$ singular at $p=i\mu/2$ has range $2/\mu$.  Matching the on-shell cut therefore *guarantees* the range is wrong by a factor of two --- hence $e^{-\mu L/2}$ instead of $e^{-\mu L}$.
+:::
+
+:::
+
+## Can the range mismatch be fixed? --- and is a correction even needed?
+
+:::{style='font-size:60%'}
+
+:::{.callout-important}
+## No separable potential can fix it --- the two are rigidly linked
+For $V=\sum_{ij}f_i(p')\lambda_{ij}f_j(p)$, the singularities of the on-shell $V(p,p)$ in $p^2$ come *only* from the singularities of the $f_i$ in $p$.
+
++ Range $1/\mu$ $\Longrightarrow$ nearest singularity at $|p|=\mu$ $\Longrightarrow$ $V(p,p)$ analytic for $|p^2|<\mu^2$.
++ But the true on-shell OPE has its branch point at $p^2=-\mu^2/4$, **well inside** that disc.
+
+So reproducing the on-shell cut *forces* form factors singular at $p=i\mu/2$, hence range $2/\mu$.  **The on-shell cut location and the range cannot be chosen independently in a separable potential.**  No cleverer $h(p)$ exists; this closes the direction rather than merely discouraging it.
+:::
+
+**But first: is a correction needed at all?**  Evaluated on the true-OPE bound state ($R=1-S_0/(\pi L\,p\cot\delta)$):
+
+| $L$ [fm] | 12 | 10 | 9 | 8.5 | 8 | 7.8 | 7.7 |
+|---|---|---|---|---|---|---|---|
+| $p^2/(-\mu^2/4)$ | $0.49$ | $0.65$ | $0.77$ | $0.84$ | $0.93$ | $0.98$ | $1.00$ |
+| error of naive Lüscher | $0.01\%$ | $0.13\%$ | $0.47\%$ | $0.97\%$ | $2.4\%$ | $\mathbf{4.2\%}$ | --- |
+
++ **There is a genuine window**, roughly $L\approx7.7$--$9$ fm, where the correction is $0.5$--$8\%$ --- large enough to matter, with the state still above the cut.  (The *scattering* levels never show this: they stay far from the branch point and their $R$ is $\sim10^{-4}$.  It is the near-threshold bound state, sliding towards the cut as $L$ shrinks, that needs the correction.)
++ Below $L_{\rm crit}$ nothing works; above $\sim10$ fm nothing is needed.
+
+:::{.callout-tip}
+## And $L_{\rm crit}$ itself is robust
+$L_{\rm crit}=7.693$ fm (true OPE, exact $A_1^+$), $7.688$ (angular-averaged), $7.657$ (separable).  :warning: **The cross-model agreement is not evidence.**  Pure Lüscher $+$ ERE with *no potential model at all* gives $7.6245$ fm, within $0.9\%$ of all three: $L_{\rm crit}$ is a function of $(a_0,r_0,\mu)$ alone, and matching $a_0,r_0$ *guarantees* the models agree.  State it as a consequence of those inputs, with the real error bar coming from them --- $a_0\!:\!7.16\to9.0$ moves $L_{\rm crit}$ $7.62\to7.27$; $r_0\!:\!0.8\to1.2$ moves it $7.49\to7.77$.  $L_{\rm crit}$ is kinematic: it asks where the finite-volume level crosses $p^2=-\mu^2/4$, and the level itself is Lüscher-determined to high accuracy.  So the headline no-go result survives the collapse of the correction formula :heavy_check_mark:
+:::
+
+:::{.callout-note}
+## Two ways forward
+1. **Drop separability.**  The non-separable finite-volume problem is $\det[\mathbb{1}-VG_0]=0$ over momentum shells --- a $\sim500\times500$ determinant, $\sim0.05$ s, already built and validated here (shell determinant vs separable reduction, ratio $1.000000$).  Exact: no range error, no $\log^2$ contamination.  What is lost is the closed-form Lüscher-like formula --- which test 3 showed was not trustworthy anyway.
+2. **Separable *expansion*, not on-shell matching.**  The rank-2 additive form was never an expansion of $V_{\rm OPE}$; it was an on-shell fit.  A genuine EST-type expansion converges to the true $V$ off shell too, so the range error should fall with rank.  Caveat: $V_{\rm OPE}$ is singular at $p'=p\pm i\mu$ --- a singularity that *moves with $p$* --- which no finite-rank form reproduces, so convergence will be in a domain rather than uniform.  The concrete question is how much rank buys how much accuracy in $R$; that is measurable with the machinery in hand.
+:::
+
+:::
+
+## :x: Testing the slide-25 construction: entire terms cannot repair the range
+
+:::{style='font-size:60%'}
+
+The plan: $\hat V=\hat V_{\rm cut}+(\hat V^{l=0}_\pi-\hat V_{\rm cut})+\hat V_\delta$, with $\hat V_{\rm cut}$ carrying the exact on-shell cut and the remainder expanded in **entire** separable terms $\sum_{ij}\hat g_i\lambda_{ij}\hat g_j$.
+
+:::{.callout-important}
+## The obstruction
+$\hat V_{\rm cut}$'s form factor $h$ is singular at $p=i\mu/2$, so in coordinate space it has a tail $e^{-\mu r/2}$ --- range $2/\mu$.  The true $V_\pi$ has range $1/\mu$.  So the remainder $V_\pi-V_{\rm cut}$ carries an $e^{-\mu r/2}$ tail, inherited from $V_{\rm cut}$ with a minus sign.
+
+An **entire**, UV-soft form factor is Gaussian-like in $r$: it decays faster than *any* exponential.  A sum of such terms cannot reproduce an $e^{-\mu r/2}$ tail at any finite $N$, and cannot converge to one.  So the expansion cannot converge to $V_\pi-V_{\rm cut}$, and the total potential keeps $V_{\rm cut}$'s over-long tail.
+:::
+
+**Tested at first nontrivial order** --- one entire channel added to $V_{\rm cut}$, refitted to $a_0,r_0$:
+
+| $L$ [fm] | 10 | 12 | 14 | 16 |
+|---|---|---|---|---|
+| $R$, strategy #2 | $2.03\times10^{-2}$ | $5.31\times10^{-3}$ | $1.79\times10^{-3}$ | $6.76\times10^{-4}$ |
+| $R$, slide-25 (+ entire) | $3.08\times10^{-2}$ | $1.18\times10^{-2}$ | $4.84\times10^{-3}$ | $2.05\times10^{-3}$ |
+| $R$, true OPE | $1.39\times10^{-4}$ | $3.00\times10^{-5}$ | $7.64\times10^{-6}$ | $2.03\times10^{-6}$ |
+
+decay rate $d\ln|R|/dL$: strategy #2 $-0.67,-0.54,-0.49$; **slide-25 $-0.48,-0.45,-0.43$**; true OPE $-0.77,-0.68,-0.66$.
+
++ The entire channel leaves the decay rate heading for $\mu/2=0.319$, **not** $\mu=0.639$.  The long-range error is untouched, exactly as the argument predicts.
++ It also makes $R$ *larger* ($3.1\times10^{-2}$ vs $2.0\times10^{-2}$ at $L=10$), i.e. further from the true $1.4\times10^{-4}$, not closer.
+
+:::{.callout-note}
+## What does survive
+@eq-QC2 itself is fine --- its derivation is pure linear algebra and holds at any rank, with a correspondingly messier $R$.  The formula is not the problem.  The problem is that $R$ computed from *any* construction built on $V_{\rm cut}$ inherits the $e^{-\mu L/2}$ tail, so it carries the wrong exponent and the wrong sign however large $N$ is.
+
+And the escape is blocked on both sides: to cancel an $e^{-\mu r/2}$ tail you need another $e^{-\mu r/2}$ term, i.e. another $h$-like form factor --- but removing $V_{\rm cut}$'s tail means removing $V_{\rm cut}$, which removes the on-shell cut it was there to provide.
+:::
+
+:::
+
+## :warning: Audit before review: the $s$-wave/shell approximation
+
+:::{style='font-size:61%'}
+
+The non-separable finite-volume sum uses $\sum_{{\bf q}\in{\rm shell}\,m}V(|{\bf p}-{\bf q}|)\approx r_3(m^2)\,V_s(p_n,p_m)$, i.e. it replaces the discrete shell by its continuum angular average.  **Exact for a separable $V$** (no angular dependence at all), an approximation for the true OPE.  Measured directly:
+
+| $n^2,m^2$ | $1,9$ | $2,5$ | $1,2$ | $5,5$ | $1,1$ | $2,4$ | $4,4$ |
+|---|---|---|---|---|---|---|---|
+| error | $0.28\%$ | $0.10\%$ | $1.9\%$ | $5.4\%$ | $4.6\%$ | $4.5\%$ | $\mathbf{40\%}$ |
+
+Errors are small on well-populated shells and worst on sparse ones --- $n^2=m^2=4$ has only the six $(\pm2,0,0)$ vectors, which sample angles badly.
+
+:::{.callout-important}
+## What this does and does not threaten
++ **Level positions are fine.**  $L_{\rm crit}=7.688$ fm from this (approximate) treatment versus $7.657$ fm from the separable (exact) one --- $0.4\%$.  A large level error could not produce that agreement.  (Now redone exactly: $7.693$ fm.)
++ **The exponent is fine.**  The approximation error is essentially $L$-independent (shell sparsity is a property of $\mathbb{Z}^3$), so it cannot mimic an $e^{-\mu L}$ decay.  $R_B$ falls by a factor $68$ over $L=10\!\to\!16$ with rate $\to\mu$; a constant spurious offset would have flattened that curve.
++ **The precise value of $R_B$ is soft.**  $R_B\sim10^{-4}$ is a small residual, and percent-level errors in $V$ can shift it.  So the headline "$150$--$330\times$" should be treated as order-of-magnitude until fixed.
+:::
+
+:::{.callout-tip}
+## The fix is identified and is the *correct* treatment
+Replace $r_3(m^2)V_s$ by the exact double-shell average $\big\langle\sum_{{\bf q}\in m}V(|{\bf p}-{\bf q}|)\big\rangle_{{\bf p}\in n}$ --- which **is** the $A_1^+$ projection, not an improvement on it.  (Caveat: shells with more than one cubic orbit, e.g. $n^2=9$ with $(3,0,0)$ and $(2,2,1)$, become separate channels.)  Cost is the double sum over lattice vectors; tractable with a hybrid --- exact on the small sparse shells where the error lives, angular-averaged on the large ones where it is already $\lesssim0.3\%$.
+:::
+
+:::{.callout-tip}
+## :heavy_check_mark: Fixed --- and it mattered
+The exact $A_1^+$ projection is implemented in `code/a1plus.py` (orbit label $=\,$sorted $|n_i|$; at $n_{\max}=20$, $565$ of $901$ orbits were being averaged together).  Re-running test 3: $R_B$ grows by $\sim50\times$, so the ratio $R_A/R_B$ falls from $150$--$330$ to $3$--$7$.  Sign difference and exponent difference survive; the bound-state window and $L_{\rm crit}$ barely move.  All numbers in this deck now use the exact projection.
+:::
+
+:::
+
+## :heavy_check_mark: $R$ at the bound state is **first order** in the pion tail
+
+:::{style='font-size:62%'}
+
+The Sato--Bedaque cancellation (the $\mathcal{O}(V)$ image term vanishing, leaving $\mathcal{O}(V^2)$) would have made an analytic correction very hard.  It is a statement about **free plane waves in Born approximation**.  A bound state is neither.  Testing it directly --- $g$ scaled down with $a_0,r_0$ **refitted at every step** so the physics is held fixed, bound state at $L=9$ fm:
+
+| $g^2$ | $0.1524$ | $0.1066$ | $0.0762$ | $0.0533$ | $0.0381$ |
+|---|---|---|---|---|---|
+| $R$ | $4.72\times10^{-3}$ | $3.29\times10^{-3}$ | $2.34\times10^{-3}$ | $1.64\times10^{-3}$ | $1.17\times10^{-3}$ |
+| $R/g^2$ | $0.0310$ | $0.0308$ | $0.0308$ | $0.0307$ | $\mathbf{0.0307}$ |
+| $R/g^4$ | $0.203$ | $0.289$ | $0.404$ | $0.576$ | $0.806$ |
+
+**$R/g^2$ is constant to $1\%$ over a factor $4$ in $g^2$; $R/g^4$ moves by $4\times$.**  So $R=\mathcal{O}(g^2)$: first order in the tail, and the Sato--Bedaque cancellation does **not** apply here.  No conflict with their counting: in $R\simeq\langle p|\tau\Delta_{\rm reg}\tau|p\rangle/K$ the short-range part is resummed, $\tau=\tau_\delta+\mathcal{O}(g^2)$, so the leading term is the $\tau_\delta\times V_{\rm OPE}$ cross term --- first order in $g^2$, but not first order in a weak total $V$, which is what their Sec. II C assumes.
+
+:::{.callout-tip}
+## What that opens
+A **first-order** calculation should capture $R$ for the bound state.  The physical content: Lüscher's bound-state formula already resums the $e^{-\kappa L}$ wrapping of the asymptotic wavefunction $\psi\to A\,e^{-\kappa r}/r$.  The one-pion tail modifies that asymptotics by a *relative* $\mathcal{O}(g^2 e^{-\mu r})$, so feeding the corrected asymptotics through the same finite-volume formula gives a relative $e^{-\mu L}$.  (The measured rates once quoted here as confirmation were withdrawn by the audit; the rate-study slide shows what the decay actually does below threshold.)
+
+Ingredients are all known or on-shell: $g$ and $\mu$ from ChPT, $L$ explicit, and the ANC $A^2=2\kappa/(1-\kappa r_0)$ from $a_0,r_0$.  Target form $R\simeq C\,g^2 f(\mu L)e^{-\mu L}$, with $C$ calculable.
+:::
+
++ **And it is checkable.**  `code/fvbench.py` gives the exact $R$, so a candidate coefficient can be tested rather than argued about.  Benchmark points: $R=1.29\times10^{-3}$ ($L=10$), $4.72\times10^{-3}$ ($9$), $9.69\times10^{-3}$ ($8.5$), $2.37\times10^{-2}$ ($8$).
++ Caveat: the first-order *scaling* is established; the first-order *calculation* is not done.  Nothing here guarantees the coefficient closes analytically.
+
+:::
+
+## :mag: Adversarial audit --- what broke
+
+:::{style='font-size:59%'}
+
+An agent with the full context was told to break these claims rather than confirm them.  It ran its own code.  Ranked, broken first.
+
+| claim | verdict |
+|---|---|
+| rates $\to\mu/2$ and $\mu$ | :x: **BROKEN** --- neither asymptotes by $L=16$; ratio $1.23$, not $2$; needs $L\approx28$ |
+| `nmax_for(L)` converged | :x: **BROKEN** --- capped at $24$; $R_B(L=16)$ was $13\%$ low.  Fixed to $\approx2.0L$ |
+| $L_{\rm crit}$ robust across models | :x: **CIRCULAR** --- no-model Lüscher$+$ERE gives $7.6245$; agreement follows from the $a_0,r_0$ matching |
+| "identical on-shell OPE" | :warning: **OVERSTATED** --- true for the OPE term; full amplitudes differ at $\mathcal{O}(p^4)$, $0.9\%$ at the probed momentum.  Decomposing $R_A-R_B$, the amplitude mismatch is $41$--$50\%$ of the signal |
+| `fvbench.levels()` | :x: **BUG** --- used the angular average, not $A_1^+$, for exactly the non-separable case it exists for.  Fixed: `levels_a1()` |
+| the separable obstruction | :heavy_check_mark: **CONFIRMED** --- a two-channel cancellation counterexample raises the *apparent* rate at $L=10\!-\!16$ but converges to $\approx0.35\approx\mu/2$ by $L=28$ |
+| below-threshold continuation | :heavy_check_mark: **CONFIRMED** --- two independent routes agree to $1.5\times10^{-15}$ |
+| $A_1^+$ orbit machinery | :heavy_check_mark: **CONFIRMED** --- labelling exact; detailed balance $|O_a|S_{ab}=|O_b|S_{ba}$ to $3\times10^{-16}$ |
+| Lüscher $\zeta$ | :heavy_check_mark: **CONFIRMED** --- $\eta$-dependence validated to $10^{-6}$ |
+
+:::{.callout-important}
+## What survives, and what the paper is
+**Survives:** the sign difference between $R_A$ and $R_B$ (the audit checked it against the amplitude confound --- the *level* difference alone flips the sign); $R\propto g^2$ at the bound state ($R/g^2$ constant to $1\%$ over a factor $4$); the obstruction argument, which the audit attacked and could not break --- and whose mechanism its own $i\,m_s$ calibration independently supports.
+
+**Does not survive:** the measured exponents, and $L_{\rm crit}$ as a *model-robustness* statement.
+
+So the contribution is the **negative result plus its mechanism** --- separable surrogates fitted to the on-shell cut necessarily carry the wrong range, get the sign of the finite-volume correction wrong, and cannot be repaired within separability --- corroborated independently by 2509.08512's renormalizability result.  Not a correction formula.
+:::
+
+:::
+
+## :compass: Where this stands, and what decides it
+
+:::{style='font-size:64%'}
+
+:::{.callout-note}
+## Solid
++ @eq-QC2 is exact and **strategy-independent**: $p\cot\delta=S_0/(\pi L(1-R))$, with $\Delta$ free of both $\lambda$ and $\Lambda$.  It is Sato & Bedaque (2007), eqs. (19)--(24), not a new result.  Verified at every solved level to $10^{-14}$; control $R\equiv0$ for the rank-1 contact theory.
++ The rank-2 construction **renormalizes**: over $\Lambda\in[3,5.09]$ fm$^{-1}$ the extracted $a_0$ spreads $0.04\%$.  The rank-3 $C_2p^2$ version does not.
++ **$L_{\rm crit}=7.66$ fm** (stable to $0.5\%$): below it the finite-volume bound state lies under the branch point and *no* $p\cot\delta$-based method applies.  Current $T_{cc}$ volumes are $2\!-\!5$ fm.  This is kinematic and survives everything else.
++ Size of the effect: naive-Lüscher error $=R$, running $3\%\to14\%\to56\%$ at $L=10,8,7$ fm.
+:::
+
+:::{.callout-important}
+## Not yet established
++ ~~Is $R$ universal?~~ **Answered: no.**  Two models with the same $a_0,r_0$, the same on-shell OPE and the same branch point give $R$ of opposite sign: a factor $3$--$7$ apart with exact $A_1^+$ levels, $150$--$330$ apart in the pure s-wave problem.  The gap between those two is the cubic $\ell\ge4$ admixture of the true OPE (rate-study slide).  The claimed difference in decay rates was withdrawn by the audit.  @eq-QC2 is exact within its own construction, but the $R$ it predicts is an artefact of separability and **cannot be transferred to lattice data**.
++ **Which strategy.**  #1 has the exact cut and $R=\mathcal{O}(g^2)$ fixed by $g,\mu$ --- but **cannot reach the physical $r_0$ at any cutoff** (minimum $1.25$ fm at $\Lambda\approx1.75$ fm$^{-1}$), and the Wigner verdict against it needs re-deriving.  #2 reaches $r_0$ with a free cutoff --- but its $\log^2$ term is $\mathcal{O}(1)$, not a contamination, so its $R$ inherits a fitted parameter.
++ **Novelty.**  Both [2408.09375] and [2509.08512] have since been read (literature section).  @eq-QC2 itself is **not** new: it is Sato & Bedaque (2007).
+:::
+
+:::{.callout-tip}
+## Next, in order
+1. ~~Does $\{1,h,\varphi\}$ renormalize?~~ **Done --- it does not.**  The trilemma is structural: renormalization and cut fidelity compete for the same counterterm.
+2. **Literature check.**  [2408.09375] uses a separable $h(p)$ too, but in infinite volume for a different problem --- no clash, though originality of the form factor cannot be claimed.  [2509.08512] still being read.
+3. ~~Universality~~ **Done --- it fails.**  What remains is the bound-state case (imaginary on-shell momentum) and an $\ell\ge4$ check; neither is likely to reverse a factor of $3$--$7$ plus a sign.
+
+Note item 1's failure *raises* the stakes on item 3 rather than lowering them.  Strategy #2 renormalizes and gives a cutoff-stable $R$ **despite** the contaminated potential.  Whether that $R$ is nonetheless the right physical correction is precisely what the non-separable comparison answers.
+
+Then an independent reader --- with the sharp question: *can a correction to Lüscher be defined that does not depend on the off-shell continuation?*
+
+4. **Brute-force $R(\epsilon)$ for the non-separable potential --- implemented**, next slide.
+:::
+
+:::
+
+## :hammer_and_wrench: Brute-force $R(\epsilon)$ at *any* $\epsilon$ --- `code/rbrute.py`
+
+:::{style='font-size:62%'}
+
+Until now $R$ was only available **at the levels**, as $1-S_0/(\pi L\,p\cot\delta)$.  Its definition, $1-R=K/\widetilde K$ with $\widetilde K=\langle p|(1-\tau\Delta_{\rm reg})^{-1}\tau|p\rangle$, holds at every $\epsilon$, and since $G^{\rm IV}+\Delta_{\rm reg}=G^{\rm FV}-c|p\rangle\langle p|$, Sherman--Morrison makes $\widetilde K$ a purely finite-volume object:
+$$
+\frac{1}{\widetilde K}=\frac{1}{T_L}+c,\qquad
+T_L(\epsilon)\equiv\langle p|\bigl(1-VG^{\rm FV}\bigr)^{-1}V|p\rangle,\qquad
+c=-\frac{m\,S_0(\epsilon)}{4\pi^2L}
+\qquad\Longrightarrow\qquad
+\boxed{\;R(\epsilon)=1-\frac{S_0(\epsilon)}{\pi L\,p\cot\delta}-\frac{K}{T_L(\epsilon)}\;}
+$$
+$T_L$ is the finite-volume amplitude at the **external** on-shell momentum $p$, which is not a lattice momentum.  At a level $T_L$ has a pole and the last term vanishes.
+
+| ingredient | from |
+|---|---|
+| $T_L$: exact $A_1^+$ cubic orbits, $\langle q_a\vert V\vert p\rangle=V_s(\vert q_a\vert,p)$ constant on orbits | `a1plus.py` |
+| $K$, $p\cot\delta$: principal-value $K$-matrix, continued below threshold | `below.py` |
+| $S_0$: accelerated zeta | `zeta.py` |
+
+**Validation** (`tests/validate.py`, now 25/25):
+
++ at the levels, $\vert K/T_L\vert\le5\times10^{-16}$, so the two routes agree; $R$ reproduces $1.28\times10^{-3}$ (bound state) and $-7.01\times10^{-3}$ (1st level) at $L=10$ fm;
++ **off the levels**, against an independent rank-2 evaluation of $1-K/\widetilde K$ for the separable model ($G^{\rm IV}_{ij}$ by quadrature, $G^{\rm FV}_{ij}$ by shell sums, explicit $\delta_{ij}$): agreement to $6\times10^{-13}$ on both sides of threshold;
++ the first-order term `R1_eps` (first order of the multiplicative form, eq. 8 of `eq4_derivation`, backup) against the same rank-2 algebra: $4\times10^{-12}$;
++ the second-order $\Phi$, `Phi2_eps` (2026-10-31), against the same rank-2 algebra: $7\times10^{-12}$; its measure resummed to all orders reproduces `Phi_eps` at the $L=10$ fm s-wave levels to $3\times10^{-12}$;
++ contact-only control: $\vert R\vert\simeq2\times10^{-9}$, the orbit-truncation floor at $n_{\max}=2L$.
+
+**Cost and caveats.**  Building the finite-volume kernel takes $\sim6$ s at $L=10$ fm; each further $\epsilon$ costs $\sim0.01$ s.  $T_L$ contains the cubic $\ell\ge4$ admixture, as the levels themselves do, while $p\cot\delta$ is pure s-wave --- the same convention as every $R$ in this notebook.  The default cutoff $n_{\max}=2L$ leaves a floor $\sim10^{-8}$; use $n_{\max}\approx2.4L$ wherever $R\lesssim10^{-6}$.
+
+```python
+import threadcfg, models, rbrute as RB
+mod = RB.nonsep(**models.NONSEP)          # true local OPE + contact, the T_cc fit
+RB.R_eps(0.3, 10.0, mod)                  # R at an arbitrary eps
+RB.R_levels(10.0, mod)                    # [(eps_n, R_n)] at the levels
+RB.R_eps(0.3, 10.0, RB.swave(mod))        # same interaction, no l >= 4 (the derivation's setting)
+RB.R1_eps(0.3, 10.0, mod)                 # first order in Delta_reg only
+RB.Phi_eps(0.3, 10.0, mod)                # additive form: p cot d = (S0 - Phi)/(pi L)
+RB.Phi2_eps(0.3, 10.0, RB.swave(mod))     # Phi through second order (NLO) in Delta_reg, s-wave
+```
+
+:::
+
+## :warning: What `rbrute` shows below threshold (new, 2026-10-29 --- not yet reviewed)
+
+:::{style='font-size:56%'}
+
+`code/rate_bound.py`: $T_{cc}$ non-separable model, $\epsilon=-(\kappa L/2\pi)^2$ at **fixed** $\kappa$, $L=8$--$16$ fm, $n_{\max}=2.4L$.  Three versions of $R$:  $R$ --- exact $A_1^+$, what a lattice analysis sees;  $R_s$ --- the same interaction with no higher partial waves (`rbrute.swave`), i.e. the problem `eq4_derivation` treats;  $R_1$ --- first order in $\Delta_{\rm reg}$ (the multiplicative counterpart of its eq. 5).
+
+Local rate $-d\ln|R|/dL$ at $L\approx15.5$ fm ($2/L=0.13$), against the first-order analyticity prediction (strip of $\tau(p,q)$ at $p=i\kappa$, Poisson prefactor $1/L^2$):
+
+| $\kappa$ [fm$^{-1}$] | $R$ ($A_1^+$) | $R_s$ | $R_1$ | prediction for $R_1$ |
+|---|---|---|---|---|
+| $0.080$ | $0.569$ | $0.710$ | $0.648$ | two nearby terms: $\mu-\kappa=0.559$, $\mu+\kappa=0.719$ |
+| $0.250$ | $0.470$ | $0.498$ | $\mathbf{0.515}$ | $\mu-\kappa+2/L=\mathbf{0.518}$ |
+| $\kappa_\infty=0.151$ | $0.590$ | $0.846$ | $\mathbf{0.910}$ | $\mu+\kappa+2/L=\mathbf{0.919}$ |
+
++ **$R_1$ behaves as predicted.**  At generic $\kappa$ it decays as $e^{-(\mu-\kappa)L}$.  The coefficient of that term is proportional to $p\cot\delta+\kappa$ (the growing part of the standing wave), so at the infinite-volume pole it vanishes and the rate jumps to $\mu+\kappa$ --- seen to $1\%$.
++ **Higher orders in $\Delta_{\rm reg}$ are not negligible here**: at $\kappa_\infty$, $R_s-R_1\approx-10\,R_1$.  First-order estimates (eq. 5 of `eq4_derivation`) are unreliable below threshold at these volumes.  **Update (2026-10-31):** NLO captures them (NLO slide below).
++ **The cubic $\ell\ge4$ admixture dominates the $A_1^+$ result.**  $R/R_s\approx6$ and $14$ at $L=16$ for $\kappa=0.08$ and $\kappa_\infty$; $\approx50$ at the first scattering level at $L=10$ and $12$ fm ($-7.0\times10^{-3}$ against $-1.4\times10^{-4}$ at $L=10$).  At the bound state it has the **opposite sign** to $R_s$ ($R/R_s=0.7, 0.3$ at $L=10, 12$), which is why the $A_1^+$ bound-state $R$ changes sign between $L=12$ and $13$ fm.
++ The $A_1^+$ bound state itself has $\kappa_L=0.31\to0.19$ fm$^{-1}$ over $L=8$--$16$, far from $\kappa_\infty=0.151$: no asymptotic rate is reached at the level in this window.
+
+:::{.callout-important}
+## What this changes
++ The earlier "angular-average artefact" ($R_B$ suppressed $\sim50\times$) was the **pure s-wave $R$**, not an approximation error.  Both numbers are right; they answer different questions.  (The older slides that call it an artefact are left as they were.)
++ Eq. (7) of `eq4_derivation` holds for the first-order s-wave term.  **Revised there (2026-10-29):** the $p\cot\delta+\kappa$ qualifier added, the $T_{cc}$ bound-state number removed, and a status slide with these results added.
++ For $A_1^+$ lattice levels with a local OPE, a correction built on the s-wave derivation misses most of $R$: the cubic partial-wave mixing must be kept (cf. Bubna *et al.*, motivated by "strong partial-wave mixing").
+:::
+
+:::
+
+## :warning: Can $\Phi$ be computed from $V_{\rm OPE}$? (new, 2026-10-29 --- not yet reviewed)
+
+:::{style='font-size:56%'}
+
+Additive form (`eq4_derivation`, eqs. 1, 5, 6): $p\cot\delta=(S_0-\Phi)/(\pi L)$, with $\Phi$ in the units of $S_0$, $\Phi_1=(4\pi^2L/m)\langle\chi|\Delta_{\rm reg}|\chi\rangle$ and $\chi(q)=\tau(q,p)/\tau(p,p)$ the Kowalski--Noyes shape.  The question: replace $\chi$ by $\chi_{\rm OPE}=\tau_{\rm OPE}(q,p)/\tau_{\rm OPE}(p,p)$ and compute $\Phi$ from $V_{\rm OPE}$ alone?  `code/phi_ope.py`, s-wave, $T_{cc}$ parameters; the contact is refitted to $a_0=7.16$, $r_0=1.0$ fm at each regulator $\Lambda$.
+
+| $L$ [fm] | $\epsilon$ | $\Phi$ exact, $\Lambda=3$ | $\Lambda=4$ | $\Lambda=5$ | $\Phi_1$, $\Lambda=4$ | $\Phi_1$, OPE alone |
+|---|---|---|---|---|---|---|
+| 10 | $-0.20$ | $+2.36\times10^{-2}$ | $+2.33\times10^{-2}$ | $+2.32\times10^{-2}$ | $+3.03\times10^{-2}$ | $+6.09\times10^{-1}$ |
+| 10 | $+0.30$ | $-1.13\times10^{-3}$ | $-1.09\times10^{-3}$ | $-1.08\times10^{-3}$ | $-2.82\times10^{-4}$ | $-1.32\times10^{-2}$ |
+| 10 | $+1.30$ | $-2.80\times10^{-4}$ | $-3.18\times10^{-4}$ | $-3.36\times10^{-4}$ | $-9.23\times10^{-5}$ | $+1.26\times10^{-2}$ |
+| 12 | $-0.25$ | $+5.90\times10^{-3}$ | $+5.82\times10^{-3}$ | $+5.79\times10^{-3}$ | $+6.74\times10^{-3}$ | $+2.08\times10^{-1}$ |
+| 12 | $+0.30$ | $-2.57\times10^{-4}$ | $-2.49\times10^{-4}$ | $-2.45\times10^{-4}$ | $-7.44\times10^{-5}$ | $-2.90\times10^{-3}$ |
+| 12 | $+1.30$ | $-8.73\times10^{-5}$ | $-9.59\times10^{-5}$ | $-1.00\times10^{-4}$ | $-3.55\times10^{-5}$ | $+3.69\times10^{-3}$ |
+
++ **OPE alone: no.**  It gives $a=-0.31$ fm against $7.16$ fm, and $\Phi_1$ comes out $20$--$100\times$ too large, with the wrong sign at $\epsilon=1.3$.  The *location* of the singularity of $\chi$ is set by $V_{\rm OPE}$, but its *strength* by $V_{\rm OPE}$ acting on the full scattering wave at $r\gtrsim1/\mu$, whose tail is fixed by the full phase shift.
++ **OPE plus a short-range contact fitted to the same on-shell data: yes, to good accuracy.**  The exact $\Phi$ agrees across $\Lambda=3,4,5$ fm$^{-1}$ to $\pm1\%$ below threshold, $\pm2.5\%$ at $\epsilon=0.3$ and $\pm7$--$9\%$ at $\epsilon=1.3$.  The residual grows with energy, as shape parameters beyond $r_0$ start to matter.
++ **First order is not enough here.**  $\Phi_1$ is $1.2$--$4\times$ off the exact $\Phi$: the large $a_0$ slows the expansion in $\Delta_{\rm reg}$.  Use the exact $\Phi$ (`rbrute.Phi_eps`), which is cheap.  **Update (2026-10-31):** LO+NLO (`rbrute.Phi2_eps`) reproduces the exact $\Phi$ at all six points of the table ($\Lambda=4$) to $\le10^{-3}$.
++ Numerics: the box-sum cutoff must scale with the regulator, $n_{\max}\approx0.6\,\Lambda L$; at the default $2L$ the $\Lambda=5$ fit sits on a truncation floor near $10^{-3}$.
++ :books: **Precedent.**  Sato & Bedaque (2007) did both halves for NN $^1S_0$, phrased through the phase-shift correction $\Delta\delta$ (their eq. 38).  Their Sec. III A computes $\Delta K/K$ from one-pion exchange alone (weak-potential approximation; analytic $e^{-\sqrt{n}\,m_\pi L}$ estimate, their eq. 37).  Their Sec. III B samples $(C_0,C_2)$ within naive dimensional analysis, constrained to the empirical phase shifts, "to explore the sensitivity of our results to the choice of constants", and plots the resulting band (Figs. 4--6); the spread is not quantified in their text.  The additive form itself, to first order, is Bedaque, Sato & Walker-Loud, PRD **73**, 074501 (2006), eq. (9).
+
+:::{.callout-tip}
+## What this suggests
+Within "local OPE $+$ short range", $\Phi$ is fixed by $V_{\rm OPE}$ plus on-shell data.  That refines the test-3 verdict: $R$ was not universal between **different long-range forms** (separable vs local), but with the long-range force fixed and local it is nearly universal.  A practical scheme is to fit
+$$
+p\cot\delta=\frac{S_0(\epsilon)-\Phi\bigl[V_{\rm OPE};\,C_0,C_2\bigr]}{\pi L}
+$$
+to the levels, with the contacts constrained by the same data --- the spirit of Bubna *et al.*'s modified effective-range expansion, in the additive form.  Caveats: s-wave only (for $A_1^+$ levels the cubic $\ell\ge4$ mixing dominates and has to be computed in the full problem), and one model family tested.
+:::
+
+:::
+
+## :warning: NLO in $\Delta_{\rm reg}$ (new, 2026-10-31 --- not yet reviewed)
+
+:::{style='font-size:56%'}
+
+Second order of the additive form (`eq4_derivation`, Step 4), with $a=\langle\chi|\Delta_{\rm reg}|\chi\rangle$, $b=\langle\chi|\Delta_{\rm reg}\tau\Delta_{\rm reg}|\chi\rangle$ and $\tau$ the fully off-shell $K$-matrix:
+$$
+\Phi=\frac{4\pi^2L}{m}\bigl[a+b-K\,a^2\bigr]+O(\Delta_{\rm reg}^3).
+$$
+At a level $1/K=c+O(\Delta_{\rm reg})$, so replacing $K$ by $1/c=-4\pi^2L/(mS_0)$ changes $\Phi$ only at $O(\Delta_{\rm reg}^3)$.  That form holds only at the levels, and has a spurious pole at $S_0=0$, reached only if a level sits within $|\pi L\,p\cot\delta|\lesssim|\Phi|$ of $\delta=90^\circ$.  `rbrute.Phi2_eps` (`use_S0=True` for the level form) treats $\Delta_{\rm reg}$ as a discrete measure on the Nyström nodes, $p$ and the box shells.  $T_{cc}$ model, s-wave, $n_{\max}=2.4L$; $\kappa$ in fm$^{-1}$:
+
+| | $L$ [fm] | $\Phi$ exact | LO | LO+NLO | (exact$-$LO)/LO | NLO rel. error |
+|---|---|---|---|---|---|---|
+| $\kappa=0.08$ | 8 | $-1.68\times10^{-2}$ | $-2.93\times10^{-3}$ | $-1.69\times10^{-2}$ | $+4.8$ | $1\times10^{-3}$ |
+| | 16 | $-4.90\times10^{-5}$ | $-3.51\times10^{-5}$ | $-4.90\times10^{-5}$ | $+0.40$ | $2.5\times10^{-6}$ |
+| $\kappa=0.25$ | 8 | $+4.44\times10^{-3}$ | $+3.56\times10^{-2}$ | $+4.58\times10^{-3}$ | $-0.88$ | $3\times10^{-2}$ |
+| | 16 | $+7.28\times10^{-4}$ | $+7.60\times10^{-4}$ | $+7.28\times10^{-4}$ | $-0.04$ | $2\times10^{-6}$ |
+| $\kappa_\infty=0.151$ | 8 | $-1.52\times10^{-2}$ | $+1.67\times10^{-3}$ | $-1.52\times10^{-2}$ | $-10.1$ | $5\times10^{-4}$ |
+| | 16 | $-1.51\times10^{-5}$ | $+1.61\times10^{-6}$ | $-1.51\times10^{-5}$ | $-10.4$ | $6\times10^{-6}$ |
+| bound level | 8 | $+1.23\times10^{-1}$ | $+2.15\times10^{-1}$ | $+1.26\times10^{-1}$ | $-0.43$ | $2\times10^{-2}$ |
+| | 12 | $+1.65\times10^{-3}$ | $+2.29\times10^{-3}$ | $+1.65\times10^{-3}$ | $-0.28$ | $6\times10^{-5}$ |
+| 1st scattering level | 7 | $-8.46\times10^{-4}$ | $+4.22\times10^{-3}$ | $-8.54\times10^{-4}$ | $-1.20$ | $9\times10^{-3}$ |
+| | 12 | $-1.00\times10^{-4}$ | $+5.26\times10^{-5}$ | $-1.00\times10^{-4}$ | $-2.91$ | $1\times10^{-4}$ |
+
++ **For $T_{cc}$ LO is not a usable approximation; LO+NLO is.**  At $\kappa_\infty$ and at the first scattering level LO has the wrong sign.  Beyond NLO the remainder is $\le3\%$ at $L=8$ fm and $\lesssim10^{-4}$ at $L\ge12$ fm in this table, and $\le10^{-3}$ at the six points of the previous slide.
++ **$O(\Delta_{\rm reg}^2)$ is not always an extra exponential.**  At generic $\kappa$ the ratio NLO/LO falls with $L$ ($\kappa=0.25$: $-0.88\to-0.04$ over $8$ fm, roughly like $e^{-(\mu-\kappa)L}$).  At $\kappa_\infty$ it stays at $\approx-10$ over $L=8$--$16$ fm.  At the scattering level it grows from $-1.2$ to $-2.9$, but there $\epsilon$ and $p$ drift with $L$.
++ **Where $\Phi$ passes through zero the relative error is larger**: $L=10$ fm, $\epsilon=-0.1$ ($\kappa=0.20$): exact $-6.3\times10^{-6}$, LO $+3.1\times10^{-3}$, LO+NLO $-5.7\times10^{-6}$.
++ `eq4_derivation` revised (2026-10-31): Step 4 carries the NLO term; the status slide states the above.
+
+:::
+
+# Notes to self: where this sits in the literature
+
+## :rotating_light: Open issue #1: the sign of $r_0$
+
+:::{style='font-size:70%'}
+
+$\Lambda = 4/(\pi r_0)$ requires $r_0>0$.  Measured values look alarming at first --- LHCb [2109.01056] gives $r$ **non-positive**; $I=1$ $DD^*$ gives $r_0\approx-1$ fm [2411.06266]; lattice $DD$ gives $r_0=-4.5(30)(12)$ fm [2502.07438].
+
+:::{.callout-tip}
+## Resolved (mostly): it is an isospin-breaking effect, and the lattice is isospin-symmetric
+Per collaborator, and Baru *et al.*, PLB **833** (2022) 137290 [2110.07484], Eq. (13):
+
++ **Isospin limit: $r_0>0$** --- $T_{cc}$ is deuteron-like
++ **Real world: $r_0<0$**, because the analytic continuation of the unitarity cut of the slightly higher channel ($D^+D^{*0}$ vs $D^0D^{*+}$, split by $\sim1.7$ MeV) contributes a large negative term.  Magnitude grows as the splitting shrinks.
+
+**Key point:** that is a *right-hand* (unitarity) cut effect from a second channel --- **not** an lhc effect.  It is physics outside this single-channel framework entirely.
+
+And lattice calculations use degenerate light quarks, so $\Delta=0$ and the mechanism switches off.  **The $r_0$ relevant to a finite-volume analysis is the isospin-limit one, i.e. positive.**
+
+This also explains the $m_\pi\approx280$ MeV lattice fits giving $r_0=+0.85\ldots+1.12$ fm [2402.14715]: not an outlier, just isospin-symmetric :heavy_check_mark:
+:::
+
+$\Longrightarrow$ Strategy #1a is viable for the lattice use case.  Strategy #2 becomes a *phenomenology* concern (connecting to isospin-broken data), not a blocker.
+
+:::{.callout-warning}
+## Still to check
++ The **magnitude**, not just the sign: $\Lambda\propto1/r_0$, so a factor-2 error in $r_0$ is a factor 2 in the cutoff, propagating into every $g^2$ coefficient.
++ At **my** $m_\pi$, not the physical one.
++ Collaborator's own caveat: the isospin-limit positivity rests on *a single calculation* ("lediglich unsere Rechnung und keine weitere Evidenz").
+:::
+
+:::
+
+## :rotating_light: Open issue #2: I saturate the Wigner bound exactly
+
+:::{style='font-size:70%'}
+
+The LO sharp-cutoff causality bound is $r_0 \le W/\Lambda$ with $W=4/\pi$ [Beck, Bazak, Barnea, PLB **806** (2020) 135485].  My induced range $r_0 = 4/(\pi\Lambda)$ **is** that bound.
+
++ *Mild reassurance:* saturation at $g=0$ is automatic for **any** sharp-cutoff LO contact theory, at every $\Lambda$ --- it is a property of the regulator, not of my choice of $\Lambda$.  No coupling is being tuned to an edge, so there is no singularity.
++ *But* zero margin means **the sign of the $g^2$ correction to $r$ decides whether I sit inside or outside** --- and that sign flips with $a_0$.
+
+:::{.callout-important}
+## Turning on the pion can push $r$ *above* the bound
+Numerically ($m=\mu=1$, $r_0=0.2 \Rightarrow \Lambda=6.366$, naive bound $=0.200$), $r$ at $g=0.1$:
+
+| $a_0$ | $-5$ | $-1.2$ | $-0.3$ | $0.15$ | $0.3$ | $0.6$ | $1.2$ | $2.0$ | $5.0$ |
+|---|---|---|---|---|---|---|---|---|---|
+| $r(g{=}0.1)$ | 0.2110 | 0.2225 | 0.2927 | 0.2503 | 0.1938 | 0.1920 | 0.1978 | 0.2013 | 0.2051 |
+| | ✗ | ✗ | ✗ | ✗ | ✓ | ✓ | ✓ | ✗ | ✗ |
+
+Safe only in a **window**, roughly $0.25\lesssim a_0\lesssim1.5$ here.  Its lower edge is exactly the pole of $a(\Lambda)$ at $a_0=\pi/(2\Lambda)=0.2467$.  Outside the window the pion drives $r$ over the causality bound.
+:::
+
+:::{.callout-warning}
+## Caveat on this comparison
+I used the $a$-independent bound $r_0\le4/(\pi\Lambda)$.  The full form is $a$-dependent --- $r_0\le2(R-R^2/a+R^3/3a^2)$ [Phillips, Beane, Cohen, Ann. Phys. **263** (1998) 255] --- and is *more* permissive for $a<0$.  My rough estimate says the violations survive, but **this needs doing properly with the correct bound before it is believed.**
+:::
+
++ Original bound: Wigner, PR **98** (1955) 145; Phillips & Cohen, PLB **390** (1997) 7.
++ Adding $C_2$ buys roughly a factor $4$ in $\Lambda$ ($W\to16/\pi$ at NLO) --- another argument for Strategy #2.
+
+:::
+
+## Prior art I must cite
+
+:::{style='font-size:65%'}
+
+| what | reference | status |
+|---|---|---|
+| **The cutoff choice is not new.** PKMR identify $\Lambda$ where the induced range matches $r_e$, set $C_2\equiv0$, and argue the cutoff is physical and should not be removed. | Park, Kubodera, Min, Rho, PRC **58** (1998) 637 [hep-ph/9711463] | cite as precedent |
+| **$h(p)$ appears as an amplitude kernel, not as a potential form factor.**  Their $L_t(k^2)=-\frac{1}{4k^2}\log\!\big[(m_{\rm ex}^2/4+k^2)/(m_{\rm ex}^2/4)\big]$ is the exact partial-wave-projected exchange log --- same branch point.  But the method is **N/D plus a Padé approximant**: no separable potential, no form factor, and no finite volume. | Du, Guo, Wu, PRL **135** (2025) 011903 [2408.09375] | read :heavy_check_mark: --- the distinction below **holds** |
+| **Closest structural prior art, and it convicts the same surrogate.**  Separable toy models with $F_{1\pi}=M_\pi^2/(M_\pi^2+4p^2)$ --- a pole at $p^2=-M_\pi^2/4$, explicitly to mimic the OPE branch point.  Their result: a **singular separable "OPE" cannot be renormalized with a local counterterm**; it needs a nonlocal one.  Infinite volume throughout. | Jacobi, Gasparyan, Epelbaum [2509.08512] | read :heavy_check_mark: --- **cite**, see below |
+| Rank-1 form factor with a built-in cut $\Rightarrow$ on-shell $\sqrt{\ }$ cut, not a log --- confirms in print why the additive slot is needed. | Sánchez, Oller, Entem, Ann. Phys. **469** (2024) 169767 [2403.05486] | supports novelty |
+| Contact/separable piece has no lhc; full $T$ inherits the OPE lhc. | Entem, Nieves, Oller, PRD **112** (2025) 096007 [2506.01461] | background |
+
+**Distinction to defend, now confirmed:** Du--Guo--Wu parametrize the *amplitude* (N/D + Padé, infinite volume); mine is a *potential form factor* inside a finite-volume condition.  Still must be said explicitly, not by omission.
+
+:::{.callout-important}
+## 2509.08512 is independent corroboration, not competition
+They find the separable "OPE" **nonrenormalizable**; we find it has the **wrong range** and so the wrong finite-volume exponent.  Different routes, same root cause: *the form factor carries the singularity in the relative momentum rather than in the momentum transfer*.  Two unrelated arguments landing on the same defect is far stronger than either alone --- lead with that pairing.
+:::
+
+:::
+
+## Literature on the finite-volume side (agent search, 2026-10-29)
+
+:::{style='font-size:60%'}
+
+:::{.callout-warning}
+## :warning: Second-hand --- confirm before relying on any of it
+These are an agent's readings of the papers, not mine.  Anything load-bearing should be checked against the source.
+:::
+
+| finding | reference |
+|---|---|
+| :heavy_check_mark: **Checked against the paper (Sec. II), not second-hand: @eq-QC2 is their result.**  Their finite-volume $K$-matrix $\mathcal K$ (eqs. 19--20) is our $\widetilde K$; their level condition (21) with $k\cot\delta=-4\pi/K$ (8) is @eq-QC2 with $1-R=K/\widetilde K$; their (24) is its first-order form, our @eq-QC3 analogue.  Their remainder $F$ (20) has the same Poisson kernel $\sin(|n|qL)/(2\pi^2|n|L)$ as the explicit formula for $R$ in `eq4_derivation`. | Sato, Bedaque, PRD **76** (2007) 034502 [hep-lat/0702021] |
+| **The image sum exists and confirms our exponent.**  Explicit "pions around the world", $\mathcal{V}({\bf r})=\sum_{\bf n}V({\bf r}+{\bf n}L)$; leading exponentially suppressed correction $\propto e^{-m_\pi L}$, from the momentum-**transfer** pole at $q=im_\pi$. | Sato, Bedaque, PRD **76** (2007) 034502 [hep-lat/0702021] |
+| **...but with a trap for the programme I proposed.**  Their Sec. II C, *"No order $V$ effect"*: the $\mathcal{O}(V)$ image contribution **cancels exactly** against restricting the spatial integral to the box.  The leading correction is **quadratic in $V$**.  A first-order image sum gets the exponent right and the coefficient wrong. | ibid. |
+| $e^{-\mu L}$ stated for $DD^*$ with exactly our $\mu^2=m_\pi^2-(M_{D^*}-M_D)^2$. | Meng, Baru, Epelbaum, Filin, Gasparyan, PRD **109** (2024) L071506 [2312.01930] |
+| **Two mass scales noticed, as an applicability condition.**  A nonlocal long-range potential "is most likely not amenable to this kind of treatment at all ... two mass scales --- the one associated with the momentum transfer and the one associated with the relative momentum."  Their modified Lüscher requires the long-range part to be **local**. | Bubna, Hammer, Müller, Pang, Rusetsky, Wu, JHEP **05** (2024) 168 [2402.12985] |
+| :rotating_light: **The flag that must be addressed.**  "The scale $\mu$ in the $e^{-\mu L}$ scaling is set by the cut and can be significantly smaller than $M_\pi$" --- for $NN$ the cut is at $k=iM_\pi/2$, i.e. literally $e^{-M_\pi L/2}$. | Baião Raposo, Hansen, JHEP **08** (2024) 075 [2311.18793] |
+| Neglected exponentials may be dominated by $e^{-L/a_0}$ rather than $e^{-\mu L}$; for $a_0=7.16$ fm that is rate $0.14$ vs $\mu=0.64$ fm$^{-1}$. | Baião-Raposo, Briceño, Dawid [2609.02840] |
+
+:::{.callout-important}
+## How to frame ours against 2311.18793
+Their $\mu/2$ is the error committed by **on-shell projection inside a Lüscher-type derivation** --- a statement about the formalism's strip of analyticity.  Ours is a property of the **model's spectrum**: a separable surrogate fitted to the on-shell cut genuinely *has* range $2/\mu$ and genuinely produces $e^{-\mu L/2}$ finite-volume corrections, while the true local OPE gives $e^{-\mu L}$.  If that distinction is not drawn explicitly and early, a referee will read 2311.18793 as having scooped us.
+
+The empirical separation of the two exponents once quoted here was **withdrawn by the audit** (neither rate had asymptoted by $L=16$).  The distinction now rests on the analytic argument: the rate is set by the strip of the half-off-shell $\tau(p,q)$ in the loop momentum $q$ (`eq4_derivation`, eqs. 6--7), which a separable surrogate places at $\mu/2$ and the local OPE at $\mu$ above threshold.
+:::
+
++ Our $e^{-L/a_0}$ worry: the rate measurement originally quoted here was withdrawn by the audit.  `rate_bound.py` now shows no $e^{-\kappa L}$-type decay at fixed $\kappa$ in any of $R$, $R_s$, $R_1$ (local rates $0.47$--$0.91$ fm$^{-1}$ against $\kappa\le0.25$).  Expected --- the pole of $G_0$ is subtracted, and the shallow-state wrapping sits in $S_0$.  Worth one sentence anyway.
+
+:::
+
+## Two warnings aimed squarely at this method
+
+:::{style='font-size:70%'}
+
+:::{.callout-warning}
+## Nonlocal long-range forces may not renormalize
+Jacobi, Gasparyan & Epelbaum [2509.08512]: nonlocality of the long-range force "causes the need for nonlocal counter terms, or even makes the whole approach nonrenormalizable."
+
+$\Longrightarrow$ this is presumably the same disease as my unabsorbed $g^4\Lambda$.
+:::
+
+:::{.callout-warning}
+## The competing method assumes locality
+Bubna, Hammer, Müller, Pang, Rusetsky, Wu [2402.12985] derive modified Lüscher assuming the long-range force is **local**, and state that a generic nonlocal long-range potential --- "say, a separable potential with a very smooth cutoff" --- is "most likely not amenable to this kind of treatment at all."
+
+$\Longrightarrow$ a direct challenge from the authors of the nearest competing approach.  Meet it head-on.
+:::
+
+:::
+
+## What still looks genuinely novel
+
+:::{style='font-size:75%'}
+
++ :x: **Not** @eq-QC2 itself --- that is Sato & Bedaque (2007), eqs. (19)--(24).  What the derivation notes add is presentation: the determinant factorization, the continuation below threshold, the two-potential bookkeeping.
++ The **additive slot giving exact on-shell equality** $V_{\rm cut}(p,p)=V^{l=0}_\pi(p,p)$ for *all* $p$ --- not found anywhere :heavy_check_mark:
++ No separable $+$ Lüscher treatment of the lhc exists; every current method keeps OPE non-separable :heavy_check_mark:
++ **The range argument** --- separable surrogate has range $2/\mu$, true OPE $1/\mu$, hence $e^{-\mu L/2}$ vs $e^{-\mu L}$ --- not found as a quantitative finite-volume statement :heavy_check_mark:  But see the 2311.18793 flag: the $\mu/2$ *rate* is already in print for a different quantity, so this must be framed carefully rather than claimed flatly :warning:
+
+:::{.callout-note}
+## Verification status of this section
+Only [2408.09375] and [2509.08512] were checked against their arXiv pages (both real, abstracts on topic).  The in-body formulas quoted above, and all other identifiers here, are **unverified** --- check any before citing.
+:::
 
 :::
 
