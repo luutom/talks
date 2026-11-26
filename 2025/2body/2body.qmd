@@ -25,24 +25,79 @@ where $a,b$ label position (or momentum) as well as time coordinates.
 
 All simulated data are obtained from a 2-site $\beta=24$ $U=3$ $N_t=128$ simulation.
 
+## Partner labels
+
+:::{style='font-size:70%'}
+
+*Correction, 2026-11-26.* An operator with label $k$ is $X_k=\sum_x u_k(x)\,X_x$, with the same amplitudes for
+$X=p,\,p^\dagger,\,h,\,h^\dagger$. The partner $\bar k$ of $k$ has the amplitudes $(-1)^x u_k(x)$, where $(-1)^x$ is the
+sublattice sign:
+
+- for a site, $X_{\bar x}=(-1)^x X_x$;
+- for an orbital of a bipartite lattice, $\bar k$ is its chiral partner, with energy $-\varepsilon_k$; on the honeycomb,
+  the other band at the same momentum.
+
+NSL puts no $(-1)^x$ on the holes, so the isospin generators carry the sublattice sign and the spin generators do not:
+
+\begin{equation}
+\hat I_+=\sum_x(-1)^x\,p^\dagger_xh^{}_x,\qquad \hat S_+=\sum_x p^\dagger_xh^\dagger_x
+\end{equation}
+
+:::
+
+---
+
+:::{style='font-size:70%'}
+
+In the tables, every charge-lowering factor ($p$ or $h^\dagger$) carries the bar.
+
+- Without the bars, the $I_z=0$ operators have the stated isospin only when $k$ and $l$ are on the same sublattice.
+  For opposite sublattices $I=0$ and $I=1$ are swapped, and with orbital labels the operators mix both.
+- In the $I_z=-1$ rows the bars only relabel $(k,l)\to(\bar k,\bar l)$; they make each column one multiplet.
+- The $I_z=1$ operators and their contractions do not change.
+
+Barred labels in the contractions mean the same: $S^p_{\bar a b}\equiv\langle p^{}_{\bar a}p^\dagger_b\rangle$, and for
+sites $S^p_{\bar x y}=(-1)^x S^p_{xy}$ and $\delta_{x\bar y}=(-1)^x\delta_{xy}$.
+
+The contraction formulas list the sink labels in the opposite order: they give $C_{\beta\alpha,ab}$ (defined on the
+next slide), and the formulas for $I=0,S=1,S_z=1$ and $I=1,I_z=1,S=0$ also have the opposite overall sign.
+
+:::
+
+## About the plots
+
+:::{style='font-size:70%'}
+
+*Regenerated 2026-11-26 with the operators with bars.* Exact diagonalization (red) and dQMC (blue, 1000
+configurations, 8 time sources, bootstrap errors) of the 2-site model.
+
+- Labels $0,1$ are the two bands at $\Gamma$, $u_0=(1,1)/\sqrt2$ and $u_1=(1,-1)/\sqrt2$, so $\bar 0=1$ and $\bar 1=0$.
+- Each panel is $C_{\alpha\beta,ab}(\tau)=\langle O^{}_{\alpha\beta}(\tau)\,O^\dagger_{ab}(0)\rangle$, where $O^\dagger_{ab}$ is
+  the table entry and $O^{}_{\alpha\beta}=(O^\dagger_{\alpha\beta})^\dagger$.
+- The 2-site model has no state with $I=1$ and $S=1$, so the $I=1,S=1$ correlators vanish up to thermal terms
+  below $10^{-10}$.
+- For each $(I,S)$, the $I_z$ and $S_z$ components give the same exact correlator.
+
+:::
+
 
 ## $I=1,S=1$ Interpolating Operators
 
 :::{style='font-size:70%'}
 
-| $I_z {\rm \backslash } S_z$ | $1$                                                                                | $0$                                                                                                 | $-1$                                                         |
+| $I_z \operatorname{ \backslash } S_z$ | $1$                                                                                | $0$                                                                                                 | $-1$                                                         |
 |:---------------------------:|:----------------------------------------------------------------------------------:|:---------------------------------------------------------------------------------------------------:|:------------------------------------------------------------:|
 | $1$                         | $p^\dagger_{k}p^\dagger_{l}$                                                       | $\frac{1}{\sqrt{2}}\left(p^\dagger_{k}h^{}_{l}+h^{}_kp^\dagger_l\right)$                            | $h^{}_{k}h^{}_{l}$                                           |
-| $0$                         | $\frac{1}{\sqrt{2}}\left(p^\dagger_{k}h^\dagger_{l}+h^\dagger_kp^\dagger_l\right)$ | $\frac{1}{2}\left(p^{}_kp^\dagger_l+p^\dagger_kp^{}_{l}-h^{}_kh^\dagger_l-h^\dagger_kh^{}_l\right)$ | $\frac{1}{\sqrt{2}}\left(p^{}_kh^{}_{l}+h^{}_kp^{}_l\right)$ |
-| $-1$                        | $h^\dagger_{k}h^\dagger_{l}$                                                       | $\frac{1}{\sqrt{2}}\left(p^{}_kh^\dagger_{l}+h^\dagger_kp^{}_l\right)$                              | $p^{}_kp^{}_{l}$                                             |
+| $0$                         | $\frac{1}{\sqrt{2}}\left(p^\dagger_{k}h^\dagger_{\bar l}+h^\dagger_{\bar k}p^\dagger_l\right)$ | $\frac{1}{2}\left(p^{}_{\bar k}p^\dagger_l+p^\dagger_kp^{}_{\bar l}-h^{}_kh^\dagger_{\bar l}-h^\dagger_{\bar k}h^{}_l\right)$ | $\frac{1}{\sqrt{2}}\left(p^{}_{\bar k}h^{}_{l}+h^{}_kp^{}_{\bar l}\right)$ |
+| $-1$                        | $h^\dagger_{\bar k}h^\dagger_{\bar l}$                                                       | $\frac{1}{\sqrt{2}}\left(p^{}_{\bar k}h^\dagger_{\bar l}+h^\dagger_{\bar k}p^{}_{\bar l}\right)$                              | $p^{}_{\bar k}p^{}_{\bar l}$                                             |
 
 \begin{equation}
 \langle\langle O^{}_{\alpha\beta} O^\dagger_{ab}\rangle\rangle_{I_z=1,S_z=1}=S_{\beta a}^{p} S_{\alpha b}^{p}-S_{\alpha a}^{p} S_{\beta b}^{p}
 \end{equation}
 
 \begin{equation}
-\langle\langle O^{}_{\alpha\beta} O^\dagger_{ab}\rangle\rangle_{I_z=0,S_z=1}=\frac{1}{2}\left(-S_{\alpha a}^{p}S_{\beta b}^{h}+S_{\beta a}^{h} S_{\alpha b}^{p}+
-S_{\beta a}^{p} S_{\alpha b}^{h}-S_{\alpha a}^{h} S_{\beta b}^{p}\right)
+\langle\langle O^{}_{\alpha\beta} O^\dagger_{ab}\rangle\rangle_{I_z=0,S_z=1}=\frac{1}{2}\left(-S_{\alpha a}^{p}S_{\bar{\beta} \bar{b}}^{h}+S_{\bar{\beta} \bar{a}}^{h} S_{\alpha b}^{p}+
+S_{\beta a}^{p} S_{\bar{\alpha} \bar{b}}^{h}-S_{\bar{\alpha} \bar{a}}^{h} S_{\beta b}^{p}\right)
 \end{equation}
 
 \begin{equation}
@@ -59,15 +114,15 @@ S_{\beta a}^{p} S_{\alpha b}^{h}-S_{\alpha a}^{h} S_{\beta b}^{p}\right)
 
 \begin{align}
 \langle\langle O^{}_{\alpha\beta} O^\dagger_{ab}\rangle\rangle_{I_z=0,S_z=0}&=\frac{1}{4}\left(
--S_{ab}^{p} S_{\alpha \beta }^{h}+S_{ab}^{p} S_{\beta \alpha }^{h}+S_{ba}^{p} S_{\alpha \beta }^{h}-S_{ba}^{p} S_{\beta \alpha }^{h}\right.\\
-&-S_{ab}^{h} S_{\alpha \beta }^{p}+S_{ba}^{h} S_{\alpha \beta }^{p}+S_{ab}^{h} S_{\beta \alpha }^{p}-S_{ba}^{h} S_{\beta \alpha }^{p}\\
-&+S_{\alpha a}^{h} S_{b\beta }^{h}-S_{a\beta }^{h} S_{\alpha b}^{h}+S_{ab}^{h} S_{\alpha \beta }^{h}-S_{ba}^{h} S_{\alpha \beta }^{h}\\
-&-S_{\beta a}^{h} S_{b\alpha }^{h}+S_{a\alpha }^{h} S_{\beta b}^{h}-S_{ab}^{h} S_{\beta \alpha }^{h}+S_{ba}^{h} S_{\beta \alpha }^{h}\\
-&+S_{\alpha a}^{p} S_{b\beta }^{p}-S_{a\beta }^{p} S_{\alpha b}^{p}+S_{ab}^{p} S_{\alpha \beta }^{p}-S_{ba}^{p} S_{\alpha \beta }^{p}\\
-&-\left.S_{\beta a}^{p} S_{b\alpha }^{p}+S_{a\alpha }^{p} S_{\beta b}^{p}-S_{ab}^{p} S_{\beta \alpha }^{p}+S_{ba}^{p} S_{\beta \alpha }^{p}
+-S_{\bar{a} b}^{p} S_{\bar{\alpha} \beta}^{h}+S_{\bar{a} b}^{p} S_{\bar{\beta} \alpha}^{h}+S_{\bar{b} a}^{p} S_{\bar{\alpha} \beta}^{h}-S_{\bar{b} a}^{p} S_{\bar{\beta} \alpha}^{h}\right.\\
+&-S_{a \bar{b}}^{h} S_{\alpha \bar{\beta}}^{p}+S_{b \bar{a}}^{h} S_{\alpha \bar{\beta}}^{p}+S_{a \bar{b}}^{h} S_{\beta \bar{\alpha}}^{p}-S_{b \bar{a}}^{h} S_{\beta \bar{\alpha}}^{p}\\
+&+S_{\bar{\alpha} \bar{a}}^{h} S_{b\beta }^{h}-S_{a\beta }^{h} S_{\bar{\alpha} \bar{b}}^{h}+S_{a \bar{b}}^{h} S_{\bar{\alpha} \beta}^{h}-S_{b \bar{a}}^{h} S_{\bar{\alpha} \beta}^{h}\\
+&-S_{\bar{\beta} \bar{a}}^{h} S_{b\alpha }^{h}+S_{a\alpha }^{h} S_{\bar{\beta} \bar{b}}^{h}-S_{a \bar{b}}^{h} S_{\bar{\beta} \alpha}^{h}+S_{b \bar{a}}^{h} S_{\bar{\beta} \alpha}^{h}\\
+&+S_{\alpha a}^{p} S_{\bar{b} \bar{\beta}}^{p}-S_{\bar{a} \bar{\beta}}^{p} S_{\alpha b}^{p}+S_{\bar{a} b}^{p} S_{\alpha \bar{\beta}}^{p}-S_{\bar{b} a}^{p} S_{\alpha \bar{\beta}}^{p}\\
+&-\left.S_{\beta a}^{p} S_{\bar{b} \bar{\alpha}}^{p}+S_{\bar{a} \bar{\alpha}}^{p} S_{\beta b}^{p}-S_{\bar{a} b}^{p} S_{\beta \bar{\alpha}}^{p}+S_{\bar{b} a}^{p} S_{\beta \bar{\alpha}}^{p}
 \right)\\
-&+\frac{1}{4}\left(\delta_{\alpha b}\left(S^p_{\beta a}+S^h_{\beta a}\right)+\delta_{\beta a}\left(S^p_{\alpha b}+S^h_{\alpha b}\right)
--\delta_{\alpha a}\left(S^p_{\beta b}+S^h_{\beta b}\right)-\delta_{\beta b}\left(S^p_{\alpha a}+S^h_{\alpha a}\right)\right)
+&+\frac{1}{4}\left(\delta_{\alpha b}\left(S^p_{\beta a}+S^h_{\bar{\beta} \bar{a}}\right)+\delta_{\beta a}\left(S^p_{\alpha b}+S^h_{\bar{\alpha} \bar{b}}\right)
+-\delta_{\alpha a}\left(S^p_{\beta b}+S^h_{\bar{\beta} \bar{b}}\right)-\delta_{\beta b}\left(S^p_{\alpha a}+S^h_{\bar{\alpha} \bar{a}}\right)\right)
 \end{align} 
 
 :::
@@ -91,26 +146,26 @@ S_{\beta a}^{p} S_{\alpha b}^{h}-S_{\alpha a}^{h} S_{\beta b}^{p}\right)
 
 :::{style='font-size:70%'}
 
-| $I_z {\rm \backslash } S_z$ | $1$                                                                                | $0$                                                                                                 | $-1$                                                         |
+| $I_z \operatorname{ \backslash } S_z$ | $1$                                                                                | $0$                                                                                                 | $-1$                                                         |
 |:---------------------------:|:----------------------------------------------------------------------------------:|:---------------------------------------------------------------------------------------------------:|:------------------------------------------------------------:|
-| $0$                         | $\frac{1}{\sqrt{2}}\left(p^\dagger_{k}h^\dagger_{l}-h^\dagger_kp^\dagger_l\right)$ | $\frac{1}{2}\left(p^{}_kp^\dagger_l-p^\dagger_kp^{}_{l}+h^{}_kh^\dagger_l-h^\dagger_kh^{}_l\right)$ | $\frac{1}{\sqrt{2}}\left(p^{}_kh^{}_{l}-h^{}_kp^{}_l\right)$ |
+| $0$                         | $\frac{1}{\sqrt{2}}\left(p^\dagger_{k}h^\dagger_{\bar l}-h^\dagger_{\bar k}p^\dagger_l\right)$ | $\frac{1}{2}\left(p^{}_{\bar k}p^\dagger_l-p^\dagger_kp^{}_{\bar l}+h^{}_kh^\dagger_{\bar l}-h^\dagger_{\bar k}h^{}_l\right)$ | $\frac{1}{\sqrt{2}}\left(p^{}_{\bar k}h^{}_{l}-h^{}_kp^{}_{\bar l}\right)$ |
 
 \begin{equation}
-\langle\langle O^{}_{\alpha\beta} O^\dagger_{ab}\rangle\rangle_{S_z=0}=\frac{1}{2}\left(-S_{\alpha a}^{p}S_{\beta b}^{h}-S_{\beta a}^{h} S_{\alpha b}^{p}
--S_{\beta a}^{p} S_{\alpha b}^{h}-S_{\alpha a}^{h} S_{\beta b}^{p}\right)
+\langle\langle O^{}_{\alpha\beta} O^\dagger_{ab}\rangle\rangle_{S_z=1}=\frac{1}{2}\left(-S_{\alpha a}^{p}S_{\bar{\beta} \bar{b}}^{h}-S_{\bar{\beta} \bar{a}}^{h} S_{\alpha b}^{p}
+-S_{\beta a}^{p} S_{\bar{\alpha} \bar{b}}^{h}-S_{\bar{\alpha} \bar{a}}^{h} S_{\beta b}^{p}\right)
 \end{equation}
 
 \begin{align}
 \langle\langle O^{}_{\alpha\beta} O^\dagger_{ab}\rangle\rangle_{S_z=0}&=\frac{1}{4}\left(
-S_{ab}^{p} S_{\alpha \beta }^{h}+S_{ab}^{p} S_{\beta \alpha }^{h}+S_{ba}^{p} S_{\alpha \beta }^{h}+S_{ba}^{p} S_{\beta \alpha }^{h}\right.\\
-&+S_{ab}^{h} S_{\alpha \beta }^{p}+S_{ba}^{h} S_{\alpha \beta }^{p}+S_{ab}^{h} S_{\beta \alpha }^{p}+S_{ba}^{h} S_{\beta \alpha }^{p}\\
-&-S_{\alpha a}^{h} S_{b\beta }^{h}-S_{a\beta }^{h} S_{\alpha b}^{h}+S_{ab}^{h} S_{\alpha \beta }^{h}+S_{ba}^{h} S_{\alpha \beta }^{h}\\
-&-S_{\beta a}^{h} S_{b\alpha }^{h}-S_{a\alpha }^{h} S_{\beta b}^{h}+S_{ab}^{h} S_{\beta \alpha }^{h}+S_{ba}^{h} S_{\beta \alpha }^{h}\\
-&-S_{\alpha a}^{p} S_{b\beta }^{p}-S_{a\beta }^{p} S_{\alpha b}^{p}+S_{ab}^{p} S_{\alpha \beta }^{p}+S_{ba}^{p} S_{\alpha \beta }^{p}\\
-&-\left.S_{\beta a}^{p} S_{b\alpha }^{p}-S_{a\alpha }^{p} S_{\beta b}^{p}+S_{ab}^{p} S_{\beta \alpha }^{p}+S_{ba}^{p} S_{\beta \alpha }^{p}\right)\\
-&+\delta_{\alpha\beta}\delta_{ab}\\
-&-\frac{1}{2}\left(\delta_{\alpha\beta}\left(S^p_{ab}+S^h_{ab}+S^p_{ba}+S^h_{ba}\right)+\delta_{ab}\left(S^p_{\alpha\beta}+S^h_{\alpha\beta}+S^p_{\beta\alpha}+S^h_{\beta\alpha}\right)\right)\\
-&+\frac{1}{4}\left(\delta_{\alpha b}\left(S^p_{\beta a}+S^h_{\beta a}\right)+\delta_{\beta a}\left(S^p_{\alpha b}+S^h_{\alpha b}\right)+\delta_{\alpha a}\left(S^p_{\beta b}+S^h_{\beta b}\right)+\delta_{\beta b}\left(S^p_{\alpha a}+S^h_{\alpha a}\right)\right)
+S_{\bar{a} b}^{p} S_{\bar{\alpha} \beta}^{h}+S_{\bar{a} b}^{p} S_{\bar{\beta} \alpha}^{h}+S_{\bar{b} a}^{p} S_{\bar{\alpha} \beta}^{h}+S_{\bar{b} a}^{p} S_{\bar{\beta} \alpha}^{h}\right.\\
+&+S_{a \bar{b}}^{h} S_{\alpha \bar{\beta}}^{p}+S_{b \bar{a}}^{h} S_{\alpha \bar{\beta}}^{p}+S_{a \bar{b}}^{h} S_{\beta \bar{\alpha}}^{p}+S_{b \bar{a}}^{h} S_{\beta \bar{\alpha}}^{p}\\
+&-S_{\bar{\alpha} \bar{a}}^{h} S_{b\beta }^{h}-S_{a\beta }^{h} S_{\bar{\alpha} \bar{b}}^{h}+S_{a \bar{b}}^{h} S_{\bar{\alpha} \beta}^{h}+S_{b \bar{a}}^{h} S_{\bar{\alpha} \beta}^{h}\\
+&-S_{\bar{\beta} \bar{a}}^{h} S_{b\alpha }^{h}-S_{a\alpha }^{h} S_{\bar{\beta} \bar{b}}^{h}+S_{a \bar{b}}^{h} S_{\bar{\beta} \alpha}^{h}+S_{b \bar{a}}^{h} S_{\bar{\beta} \alpha}^{h}\\
+&-S_{\alpha a}^{p} S_{\bar{b} \bar{\beta}}^{p}-S_{\bar{a} \bar{\beta}}^{p} S_{\alpha b}^{p}+S_{\bar{a} b}^{p} S_{\alpha \bar{\beta}}^{p}+S_{\bar{b} a}^{p} S_{\alpha \bar{\beta}}^{p}\\
+&-\left.S_{\beta a}^{p} S_{\bar{b} \bar{\alpha}}^{p}-S_{\bar{a} \bar{\alpha}}^{p} S_{\beta b}^{p}+S_{\bar{a} b}^{p} S_{\beta \bar{\alpha}}^{p}+S_{\bar{b} a}^{p} S_{\beta \bar{\alpha}}^{p}\right)\\
+&+\delta_{\alpha \bar{\beta}}\delta_{a \bar{b}}\\
+&-\frac{1}{2}\left(\delta_{\alpha \bar{\beta}}\left(S^p_{\bar{a} b}+S^h_{a \bar{b}}+S^p_{\bar{b} a}+S^h_{b \bar{a}}\right)+\delta_{a \bar{b}}\left(S^p_{\alpha \bar{\beta}}+S^h_{\bar{\alpha} \beta}+S^p_{\beta \bar{\alpha}}+S^h_{\bar{\beta} \alpha}\right)\right)\\
+&+\frac{1}{4}\left(\delta_{\alpha b}\left(S^p_{\beta a}+S^h_{\bar{\beta} \bar{a}}\right)+\delta_{\beta a}\left(S^p_{\alpha b}+S^h_{\bar{\alpha} \bar{b}}\right)+\delta_{\alpha a}\left(S^p_{\beta b}+S^h_{\bar{\beta} \bar{b}}\right)+\delta_{\beta b}\left(S^p_{\alpha a}+S^h_{\bar{\alpha} \bar{a}}\right)\right)
 \end{align}
 
 :::
@@ -123,11 +178,11 @@ S_{ab}^{p} S_{\alpha \beta }^{h}+S_{ab}^{p} S_{\beta \alpha }^{h}+S_{ba}^{p} S_{
 
 :::{style='font-size:70%'}
 
-| $I_z {\rm \backslash } S_z$ | $0$                                                                                                 |
+| $I_z \operatorname{ \backslash } S_z$ | $0$                                                                                                 |
 |:---------------------------:|:---------------------------------------------------------------------------------------------------:|
 | $1$                         | $\frac{1}{\sqrt{2}}\left(p^\dagger_{k}h^{}_{l}-h^{}_kp^\dagger_l\right)$                            |
-| $0$                         | $\frac{1}{2}\left(p^\dagger_kp^{}_l-p^{}_kp^\dagger_{l}+h^{}_kh^\dagger_l-h^\dagger_kh^{}_l\right)$ |
-| $-1$                        | $\frac{1}{\sqrt{2}}\left(p^{}_kh^\dagger_{l}-h^\dagger_kp^{}_l\right)$                              |
+| $0$                         | $\frac{1}{2}\left(p^\dagger_kp^{}_{\bar l}-p^{}_{\bar k}p^\dagger_{l}+h^{}_kh^\dagger_{\bar l}-h^\dagger_{\bar k}h^{}_l\right)$ |
+| $-1$                        | $\frac{1}{\sqrt{2}}\left(p^{}_{\bar k}h^\dagger_{\bar l}-h^\dagger_{\bar k}p^{}_{\bar l}\right)$                              |
 
 \begin{equation}
 \langle\langle O^{}_{\alpha\beta} O^\dagger_{ab}\rangle\rangle_{I_z=1}=\frac{1}{2}\left(S_{\alpha a}^{p} S_{b\beta }^{h}+S_{a\beta }^{h} S_{\alpha b}^{p}
@@ -138,13 +193,13 @@ S_{ab}^{p} S_{\alpha \beta }^{h}+S_{ab}^{p} S_{\beta \alpha }^{h}+S_{ba}^{p} S_{
 
 \begin{align}
 \langle\langle O^{}_{\alpha\beta} O^\dagger_{ab}\rangle\rangle_{I_z=0}&=\frac{1}{4}\left(
--S_{ab}^{p} S_{\alpha \beta }^{h}-S_{ab}^{p} S_{\beta \alpha }^{h}-S_{ba}^{p} S_{\alpha \beta }^{h}-S_{ba}^{p} S_{\beta \alpha }^{h}\right.\\
-&-S_{ab}^{h} S_{\alpha \beta }^{p}-S_{ba}^{h} S_{\alpha \beta }^{p}-S_{ab}^{h} S_{\beta \alpha }^{p}-S_{ba}^{h} S_{\beta \alpha }^{p}\\
-&-S_{\alpha a}^{h}S_{b\beta }^{h}-S_{a\beta }^{h} S_{\alpha b}^{h}+S_{ab}^{h} S_{\alpha \beta }^{h}+S_{ba}^{h} S_{\alpha \beta }^{h}\\
-&-S_{\beta a}^{h} S_{b\alpha }^{h}-S_{a\alpha }^{h} S_{\beta b}^{h}+S_{ab}^{h} S_{\beta \alpha }^{h}+S_{ba}^{h} S_{\beta \alpha }^{h}\\
-&-S_{\alpha a}^{p} S_{b\beta }^{p}-S_{a\beta }^{p} S_{\alpha b}^{p}+S_{ab}^{p} S_{\alpha \beta }^{p}+S_{ba}^{p} S_{\alpha \beta }^{p}\\
-&-\left.S_{\beta a}^{p} S_{b\alpha }^{p}-S_{a\alpha }^{p} S_{\beta b}^{p}+S_{ab}^{p} S_{\beta \alpha }^{p}+S_{ba}^{p} S_{\beta \alpha }^{p}\right)\\
-&+\frac{1}{4}\left(\delta_{\alpha b}\left(S^p_{\beta a}+S^h_{\beta a}\right)+\delta_{\beta a}\left(S^p_{\alpha b}+S^h_{\alpha b}\right)+\delta_{\alpha a}\left(S^p_{\beta b}+S^h_{\beta b}\right)+\delta_{\beta b}\left(S^p_{\alpha a}+S^h_{\alpha a}\right)\right)
+-S_{\bar{a} b}^{p} S_{\bar{\alpha} \beta}^{h}-S_{\bar{a} b}^{p} S_{\bar{\beta} \alpha}^{h}-S_{\bar{b} a}^{p} S_{\bar{\alpha} \beta}^{h}-S_{\bar{b} a}^{p} S_{\bar{\beta} \alpha}^{h}\right.\\
+&-S_{a \bar{b}}^{h} S_{\alpha \bar{\beta}}^{p}-S_{b \bar{a}}^{h} S_{\alpha \bar{\beta}}^{p}-S_{a \bar{b}}^{h} S_{\beta \bar{\alpha}}^{p}-S_{b \bar{a}}^{h} S_{\beta \bar{\alpha}}^{p}\\
+&-S_{\bar{\alpha} \bar{a}}^{h}S_{b\beta }^{h}-S_{a\beta }^{h} S_{\bar{\alpha} \bar{b}}^{h}+S_{a \bar{b}}^{h} S_{\bar{\alpha} \beta}^{h}+S_{b \bar{a}}^{h} S_{\bar{\alpha} \beta}^{h}\\
+&-S_{\bar{\beta} \bar{a}}^{h} S_{b\alpha }^{h}-S_{a\alpha }^{h} S_{\bar{\beta} \bar{b}}^{h}+S_{a \bar{b}}^{h} S_{\bar{\beta} \alpha}^{h}+S_{b \bar{a}}^{h} S_{\bar{\beta} \alpha}^{h}\\
+&-S_{\alpha a}^{p} S_{\bar{b} \bar{\beta}}^{p}-S_{\bar{a} \bar{\beta}}^{p} S_{\alpha b}^{p}+S_{\bar{a} b}^{p} S_{\alpha \bar{\beta}}^{p}+S_{\bar{b} a}^{p} S_{\alpha \bar{\beta}}^{p}\\
+&-\left.S_{\beta a}^{p} S_{\bar{b} \bar{\alpha}}^{p}-S_{\bar{a} \bar{\alpha}}^{p} S_{\beta b}^{p}+S_{\bar{a} b}^{p} S_{\beta \bar{\alpha}}^{p}+S_{\bar{b} a}^{p} S_{\beta \bar{\alpha}}^{p}\right)\\
+&+\frac{1}{4}\left(\delta_{\alpha b}\left(S^p_{\beta a}+S^h_{\bar{\beta} \bar{a}}\right)+\delta_{\beta a}\left(S^p_{\alpha b}+S^h_{\bar{\alpha} \bar{b}}\right)+\delta_{\alpha a}\left(S^p_{\beta b}+S^h_{\bar{\beta} \bar{b}}\right)+\delta_{\beta b}\left(S^p_{\alpha a}+S^h_{\bar{\alpha} \bar{a}}\right)\right)
 \end{align}
 
 :::
@@ -161,21 +216,21 @@ S_{ab}^{p} S_{\alpha \beta }^{h}+S_{ab}^{p} S_{\beta \alpha }^{h}+S_{ba}^{p} S_{
 
 :::{style='font-size:70%'}
 
-| $I_z {\rm \backslash } S_z$ | $0$                                                                                                 |
+| $I_z \operatorname{ \backslash } S_z$ | $0$                                                                                                 |
 |:---------------------------:|:---------------------------------------------------------------------------------------------------:|
-| $0$                         | $\frac{1}{2}\left(p^\dagger_kp^{}_l+p^{}_kp^\dagger_{l}+h^{}_kh^\dagger_l+h^\dagger_kh^{}_l\right)$ |
+| $0$                         | $\frac{1}{2}\left(p^\dagger_kp^{}_{\bar l}+p^{}_{\bar k}p^\dagger_{l}+h^{}_kh^\dagger_{\bar l}+h^\dagger_{\bar k}h^{}_l\right)$ |
 
 \begin{align}
 \langle\langle O^{}_{\alpha\beta}O^\dagger_{ab}\rangle\rangle&=\frac{1}{4}\left(
-S_{ab}^{p} S_{\alpha \beta }^{h}-S_{ab}^{p} S_{\beta \alpha }^{h}-S_{ba}^{p} S_{\alpha \beta }^{h}+S_{ba}^{p} S_{\beta \alpha }^{h}\right.\\
-&+S_{ab}^{h} S_{\alpha \beta }^{p}-S_{ba}^{h} S_{\alpha \beta }^{p}-S_{ab}^{h} S_{\beta \alpha }^{p}+S_{ba}^{h} S_{\beta \alpha }^{p}\\
-&+S_{\alpha a}^{h} S_{b\beta }^{h}-S_{a\beta }^{h} S_{\alpha b}^{h}+S_{ab}^{h} S_{\alpha \beta }^{h}-S_{ba}^{h} S_{\alpha \beta }^{h}\\
-&-S_{\beta a}^{h} S_{b\alpha }^{h}+S_{a\alpha }^{h} S_{\beta b}^{h}-S_{ab}^{h} S_{\beta \alpha }^{h}+S_{ba}^{h} S_{\beta \alpha }^{h}\\
-&+S_{\alpha a}^{p} S_{b\beta }^{p}-S_{a\beta }^{p} S_{\alpha b}^{p}+S_{ab}^{p} S_{\alpha \beta }^{p}-S_{ba}^{p} S_{\alpha \beta }^{p}\\
-&-\left.S_{\beta a}^{p} S_{b\alpha }^{p}+S_{a\alpha }^{p} S_{\beta b}^{p}-S_{ab}^{p} S_{\beta \alpha }^{p}+S_{ba}^{p} S_{\beta \alpha }^{p}\right)\\
-&+\delta_{\alpha\beta}\delta_{ab}\\
-&+\frac{1}{2}\left(\delta_{\alpha\beta}\left(S^p_{ab}+S^h_{ab}-S^p_{ba}-S^h_{ba}\right)+\delta_{ab}\left(S^p_{\alpha\beta}+S^h_{\alpha\beta}-S^p_{\beta\alpha}-S^h_{\beta\alpha}\right)\right)\\
-&+\frac{1}{4}\left(\delta_{\alpha b}\left(S^p_{\beta a}+S^h_{\beta a}\right)+\delta_{\beta a}\left(S^p_{\alpha b}+S^h_{\alpha b}\right)-\delta_{\alpha a}\left(S^p_{\beta b}+S^h_{\beta b}\right)-\delta_{\beta b}\left(S^p_{\alpha a}+S^h_{\alpha a}\right)\right)
+S_{\bar{a} b}^{p} S_{\bar{\alpha} \beta}^{h}-S_{\bar{a} b}^{p} S_{\bar{\beta} \alpha}^{h}-S_{\bar{b} a}^{p} S_{\bar{\alpha} \beta}^{h}+S_{\bar{b} a}^{p} S_{\bar{\beta} \alpha}^{h}\right.\\
+&+S_{a \bar{b}}^{h} S_{\alpha \bar{\beta}}^{p}-S_{b \bar{a}}^{h} S_{\alpha \bar{\beta}}^{p}-S_{a \bar{b}}^{h} S_{\beta \bar{\alpha}}^{p}+S_{b \bar{a}}^{h} S_{\beta \bar{\alpha}}^{p}\\
+&+S_{\bar{\alpha} \bar{a}}^{h} S_{b\beta }^{h}-S_{a\beta }^{h} S_{\bar{\alpha} \bar{b}}^{h}+S_{a \bar{b}}^{h} S_{\bar{\alpha} \beta}^{h}-S_{b \bar{a}}^{h} S_{\bar{\alpha} \beta}^{h}\\
+&-S_{\bar{\beta} \bar{a}}^{h} S_{b\alpha }^{h}+S_{a\alpha }^{h} S_{\bar{\beta} \bar{b}}^{h}-S_{a \bar{b}}^{h} S_{\bar{\beta} \alpha}^{h}+S_{b \bar{a}}^{h} S_{\bar{\beta} \alpha}^{h}\\
+&+S_{\alpha a}^{p} S_{\bar{b} \bar{\beta}}^{p}-S_{\bar{a} \bar{\beta}}^{p} S_{\alpha b}^{p}+S_{\bar{a} b}^{p} S_{\alpha \bar{\beta}}^{p}-S_{\bar{b} a}^{p} S_{\alpha \bar{\beta}}^{p}\\
+&-\left.S_{\beta a}^{p} S_{\bar{b} \bar{\alpha}}^{p}+S_{\bar{a} \bar{\alpha}}^{p} S_{\beta b}^{p}-S_{\bar{a} b}^{p} S_{\beta \bar{\alpha}}^{p}+S_{\bar{b} a}^{p} S_{\beta \bar{\alpha}}^{p}\right)\\
+&+\delta_{\alpha \bar{\beta}}\delta_{a \bar{b}}\\
+&+\frac{1}{2}\left(\delta_{\alpha \bar{\beta}}\left(S^p_{\bar{a} b}+S^h_{a \bar{b}}-S^p_{\bar{b} a}-S^h_{b \bar{a}}\right)+\delta_{a \bar{b}}\left(S^p_{\alpha \bar{\beta}}+S^h_{\bar{\alpha} \beta}-S^p_{\beta \bar{\alpha}}-S^h_{\bar{\beta} \alpha}\right)\right)\\
+&+\frac{1}{4}\left(\delta_{\alpha b}\left(S^p_{\beta a}+S^h_{\bar{\beta} \bar{a}}\right)+\delta_{\beta a}\left(S^p_{\alpha b}+S^h_{\bar{\alpha} \bar{b}}\right)-\delta_{\alpha a}\left(S^p_{\beta b}+S^h_{\bar{\beta} \bar{b}}\right)-\delta_{\beta b}\left(S^p_{\alpha a}+S^h_{\bar{\alpha} \bar{a}}\right)\right)
 \end{align}
 
 :::

@@ -6,21 +6,27 @@
 <script src="2body_files/libs/quarto-html/tippy.umd.min.js"></script>
 <link href="2body_files/libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="2body_files/libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="2body_files/libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.8.27">
+<link href="2body_files/libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.11.9">
 
   <meta name="author" content="Thomas Luu">
   <title>Two-body Contractions and Tests</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="2body_files/libs/revealjs/dist/reset.css">
   <link rel="stylesheet" href="2body_files/libs/revealjs/dist/reveal.css">
   <style>
-    code{white-space: pre-wrap;}
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     ul.task-list{list-style: none;}
     ul.task-list li input[type="checkbox"] {
@@ -29,7 +35,7 @@
       vertical-align: middle;
     }
   </style>
-  <link rel="stylesheet" href="2body_files/libs/revealjs/dist/theme/quarto-b5252905f04b310507bddab422f15fd1.css">
+  <link rel="stylesheet" href="2body_files/libs/revealjs/dist/theme/quarto-d4e35c6639e7eb6f56c20aa8119a648a.css">
   <link href="2body_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="2body_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="2body_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -132,7 +138,7 @@
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
 <div class="quarto-title-author-name">
-Thomas Luu 
+Thomas Luu
 </div>
 <div class="quarto-title-author-email">
 <a href="mailto:t.luu@fz-juelich.de">t.luu@fz-juelich.de</a>
@@ -154,6 +160,45 @@ S_{ab}^h&amp;\equiv \langle h_a^{}h_b^\dagger\rangle
 <p>where <span class="math inline">\(a,b\)</span> label position (or momentum) as well as time coordinates.</p>
 <p>All simulated data are obtained from a 2-site <span class="math inline">\(\beta=24\)</span> <span class="math inline">\(U=3\)</span> <span class="math inline">\(N_t=128\)</span> simulation.</p>
 </section>
+<section id="partner-labels" class="slide level2">
+<h2>Partner labels</h2>
+<div style="font-size:70%">
+<p><em>Correction, 2026-11-26.</em> An operator with label <span class="math inline">\(k\)</span> is <span class="math inline">\(X_k=\sum_x u_k(x)\,X_x\)</span>, with the same amplitudes for <span class="math inline">\(X=p,\,p^\dagger,\,h,\,h^\dagger\)</span>. The partner <span class="math inline">\(\bar k\)</span> of <span class="math inline">\(k\)</span> has the amplitudes <span class="math inline">\((-1)^x u_k(x)\)</span>, where <span class="math inline">\((-1)^x\)</span> is the sublattice sign:</p>
+<ul>
+<li>for a site, <span class="math inline">\(X_{\bar x}=(-1)^x X_x\)</span>;</li>
+<li>for an orbital of a bipartite lattice, <span class="math inline">\(\bar k\)</span> is its chiral partner, with energy <span class="math inline">\(-\varepsilon_k\)</span>; on the honeycomb, the other band at the same momentum.</li>
+</ul>
+<p>NSL puts no <span class="math inline">\((-1)^x\)</span> on the holes, so the isospin generators carry the sublattice sign and the spin generators do not:</p>
+<p><span class="math display">\[\begin{equation}
+\hat I_+=\sum_x(-1)^x\,p^\dagger_xh^{}_x,\qquad \hat S_+=\sum_x p^\dagger_xh^\dagger_x
+\end{equation}\]</span></p>
+</div>
+</section>
+<section class="slide level2">
+
+<div style="font-size:70%">
+<p>In the tables, every charge-lowering factor (<span class="math inline">\(p\)</span> or <span class="math inline">\(h^\dagger\)</span>) carries the bar.</p>
+<ul>
+<li>Without the bars, the <span class="math inline">\(I_z=0\)</span> operators have the stated isospin only when <span class="math inline">\(k\)</span> and <span class="math inline">\(l\)</span> are on the same sublattice. For opposite sublattices <span class="math inline">\(I=0\)</span> and <span class="math inline">\(I=1\)</span> are swapped, and with orbital labels the operators mix both.</li>
+<li>In the <span class="math inline">\(I_z=-1\)</span> rows the bars only relabel <span class="math inline">\((k,l)\to(\bar k,\bar l)\)</span>; they make each column one multiplet.</li>
+<li>The <span class="math inline">\(I_z=1\)</span> operators and their contractions do not change.</li>
+</ul>
+<p>Barred labels in the contractions mean the same: <span class="math inline">\(S^p_{\bar a b}\equiv\langle p^{}_{\bar a}p^\dagger_b\rangle\)</span>, and for sites <span class="math inline">\(S^p_{\bar x y}=(-1)^x S^p_{xy}\)</span> and <span class="math inline">\(\delta_{x\bar y}=(-1)^x\delta_{xy}\)</span>.</p>
+<p>The contraction formulas list the sink labels in the opposite order: they give <span class="math inline">\(C_{\beta\alpha,ab}\)</span> (defined on the next slide), and the formulas for <span class="math inline">\(I=0,S=1,S_z=1\)</span> and <span class="math inline">\(I=1,I_z=1,S=0\)</span> also have the opposite overall sign.</p>
+</div>
+</section>
+<section id="about-the-plots" class="slide level2">
+<h2>About the plots</h2>
+<div style="font-size:70%">
+<p><em>Regenerated 2026-11-26 with the operators with bars.</em> Exact diagonalization (red) and dQMC (blue, 1000 configurations, 8 time sources, bootstrap errors) of the 2-site model.</p>
+<ul>
+<li>Labels <span class="math inline">\(0,1\)</span> are the two bands at <span class="math inline">\(\Gamma\)</span>, <span class="math inline">\(u_0=(1,1)/\sqrt2\)</span> and <span class="math inline">\(u_1=(1,-1)/\sqrt2\)</span>, so <span class="math inline">\(\bar 0=1\)</span> and <span class="math inline">\(\bar 1=0\)</span>.</li>
+<li>Each panel is <span class="math inline">\(C_{\alpha\beta,ab}(\tau)=\langle O^{}_{\alpha\beta}(\tau)\,O^\dagger_{ab}(0)\rangle\)</span>, where <span class="math inline">\(O^\dagger_{ab}\)</span> is the table entry and <span class="math inline">\(O^{}_{\alpha\beta}=(O^\dagger_{\alpha\beta})^\dagger\)</span>.</li>
+<li>The 2-site model has no state with <span class="math inline">\(I=1\)</span> and <span class="math inline">\(S=1\)</span>, so the <span class="math inline">\(I=1,S=1\)</span> correlators vanish up to thermal terms below <span class="math inline">\(10^{-10}\)</span>.</li>
+<li>For each <span class="math inline">\((I,S)\)</span>, the <span class="math inline">\(I_z\)</span> and <span class="math inline">\(S_z\)</span> components give the same exact correlator.</li>
+</ul>
+</div>
+</section>
 <section id="i1s1-interpolating-operators" class="slide level2">
 <h2><span class="math inline">\(I=1,S=1\)</span> Interpolating Operators</h2>
 <div style="font-size:70%">
@@ -166,7 +211,7 @@ S_{ab}^h&amp;\equiv \langle h_a^{}h_b^\dagger\rangle
 </colgroup>
 <thead>
 <tr class="header">
-<th style="text-align: center;"><span class="math inline">\(I_z {\rm \backslash } S_z\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(I_z \operatorname{ \backslash } S_z\)</span></th>
 <th style="text-align: center;"><span class="math inline">\(1\)</span></th>
 <th style="text-align: center;"><span class="math inline">\(0\)</span></th>
 <th style="text-align: center;"><span class="math inline">\(-1\)</span></th>
@@ -181,15 +226,15 @@ S_{ab}^h&amp;\equiv \langle h_a^{}h_b^\dagger\rangle
 </tr>
 <tr class="even">
 <td style="text-align: center;"><span class="math inline">\(0\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(\frac{1}{\sqrt{2}}\left(p^\dagger_{k}h^\dagger_{l}+h^\dagger_kp^\dagger_l\right)\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(\frac{1}{2}\left(p^{}_kp^\dagger_l+p^\dagger_kp^{}_{l}-h^{}_kh^\dagger_l-h^\dagger_kh^{}_l\right)\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(\frac{1}{\sqrt{2}}\left(p^{}_kh^{}_{l}+h^{}_kp^{}_l\right)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\frac{1}{\sqrt{2}}\left(p^\dagger_{k}h^\dagger_{\bar l}+h^\dagger_{\bar k}p^\dagger_l\right)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\frac{1}{2}\left(p^{}_{\bar k}p^\dagger_l+p^\dagger_kp^{}_{\bar l}-h^{}_kh^\dagger_{\bar l}-h^\dagger_{\bar k}h^{}_l\right)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\frac{1}{\sqrt{2}}\left(p^{}_{\bar k}h^{}_{l}+h^{}_kp^{}_{\bar l}\right)\)</span></td>
 </tr>
 <tr class="odd">
 <td style="text-align: center;"><span class="math inline">\(-1\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(h^\dagger_{k}h^\dagger_{l}\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(\frac{1}{\sqrt{2}}\left(p^{}_kh^\dagger_{l}+h^\dagger_kp^{}_l\right)\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(p^{}_kp^{}_{l}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(h^\dagger_{\bar k}h^\dagger_{\bar l}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\frac{1}{\sqrt{2}}\left(p^{}_{\bar k}h^\dagger_{\bar l}+h^\dagger_{\bar k}p^{}_{\bar l}\right)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(p^{}_{\bar k}p^{}_{\bar l}\)</span></td>
 </tr>
 </tbody>
 </table>
@@ -197,8 +242,8 @@ S_{ab}^h&amp;\equiv \langle h_a^{}h_b^\dagger\rangle
 \langle\langle O^{}_{\alpha\beta} O^\dagger_{ab}\rangle\rangle_{I_z=1,S_z=1}=S_{\beta a}^{p} S_{\alpha b}^{p}-S_{\alpha a}^{p} S_{\beta b}^{p}
 \end{equation}\]</span></p>
 <p><span class="math display">\[\begin{equation}
-\langle\langle O^{}_{\alpha\beta} O^\dagger_{ab}\rangle\rangle_{I_z=0,S_z=1}=\frac{1}{2}\left(-S_{\alpha a}^{p}S_{\beta b}^{h}+S_{\beta a}^{h} S_{\alpha b}^{p}+
-S_{\beta a}^{p} S_{\alpha b}^{h}-S_{\alpha a}^{h} S_{\beta b}^{p}\right)
+\langle\langle O^{}_{\alpha\beta} O^\dagger_{ab}\rangle\rangle_{I_z=0,S_z=1}=\frac{1}{2}\left(-S_{\alpha a}^{p}S_{\bar{\beta} \bar{b}}^{h}+S_{\bar{\beta} \bar{a}}^{h} S_{\alpha b}^{p}+
+S_{\beta a}^{p} S_{\bar{\alpha} \bar{b}}^{h}-S_{\bar{\alpha} \bar{a}}^{h} S_{\beta b}^{p}\right)
 \end{equation}\]</span></p>
 <p><span class="math display">\[\begin{equation}
 \langle\langle O^{}_{\alpha\beta} O^\dagger_{ab}\rangle\rangle_{I_z=1,S_z=0}=\frac{1}{2}\left(S_{\alpha a}^{p} S_{b\beta }^{h}-S_{a\beta }^{h} S_{\alpha b}^{p}-S_{\beta a}^{p} S_{b\alpha }^{h}+S_{a\alpha }^{h} S_{\beta b}^{p}\right)
@@ -212,15 +257,15 @@ S_{\beta a}^{p} S_{\alpha b}^{h}-S_{\alpha a}^{h} S_{\beta b}^{p}\right)
 <div style="font-size:70%">
 <p><span class="math display">\[\begin{align}
 \langle\langle O^{}_{\alpha\beta} O^\dagger_{ab}\rangle\rangle_{I_z=0,S_z=0}&amp;=\frac{1}{4}\left(
--S_{ab}^{p} S_{\alpha \beta }^{h}+S_{ab}^{p} S_{\beta \alpha }^{h}+S_{ba}^{p} S_{\alpha \beta }^{h}-S_{ba}^{p} S_{\beta \alpha }^{h}\right.\\
-&amp;-S_{ab}^{h} S_{\alpha \beta }^{p}+S_{ba}^{h} S_{\alpha \beta }^{p}+S_{ab}^{h} S_{\beta \alpha }^{p}-S_{ba}^{h} S_{\beta \alpha }^{p}\\
-&amp;+S_{\alpha a}^{h} S_{b\beta }^{h}-S_{a\beta }^{h} S_{\alpha b}^{h}+S_{ab}^{h} S_{\alpha \beta }^{h}-S_{ba}^{h} S_{\alpha \beta }^{h}\\
-&amp;-S_{\beta a}^{h} S_{b\alpha }^{h}+S_{a\alpha }^{h} S_{\beta b}^{h}-S_{ab}^{h} S_{\beta \alpha }^{h}+S_{ba}^{h} S_{\beta \alpha }^{h}\\
-&amp;+S_{\alpha a}^{p} S_{b\beta }^{p}-S_{a\beta }^{p} S_{\alpha b}^{p}+S_{ab}^{p} S_{\alpha \beta }^{p}-S_{ba}^{p} S_{\alpha \beta }^{p}\\
-&amp;-\left.S_{\beta a}^{p} S_{b\alpha }^{p}+S_{a\alpha }^{p} S_{\beta b}^{p}-S_{ab}^{p} S_{\beta \alpha }^{p}+S_{ba}^{p} S_{\beta \alpha }^{p}
+-S_{\bar{a} b}^{p} S_{\bar{\alpha} \beta}^{h}+S_{\bar{a} b}^{p} S_{\bar{\beta} \alpha}^{h}+S_{\bar{b} a}^{p} S_{\bar{\alpha} \beta}^{h}-S_{\bar{b} a}^{p} S_{\bar{\beta} \alpha}^{h}\right.\\
+&amp;-S_{a \bar{b}}^{h} S_{\alpha \bar{\beta}}^{p}+S_{b \bar{a}}^{h} S_{\alpha \bar{\beta}}^{p}+S_{a \bar{b}}^{h} S_{\beta \bar{\alpha}}^{p}-S_{b \bar{a}}^{h} S_{\beta \bar{\alpha}}^{p}\\
+&amp;+S_{\bar{\alpha} \bar{a}}^{h} S_{b\beta }^{h}-S_{a\beta }^{h} S_{\bar{\alpha} \bar{b}}^{h}+S_{a \bar{b}}^{h} S_{\bar{\alpha} \beta}^{h}-S_{b \bar{a}}^{h} S_{\bar{\alpha} \beta}^{h}\\
+&amp;-S_{\bar{\beta} \bar{a}}^{h} S_{b\alpha }^{h}+S_{a\alpha }^{h} S_{\bar{\beta} \bar{b}}^{h}-S_{a \bar{b}}^{h} S_{\bar{\beta} \alpha}^{h}+S_{b \bar{a}}^{h} S_{\bar{\beta} \alpha}^{h}\\
+&amp;+S_{\alpha a}^{p} S_{\bar{b} \bar{\beta}}^{p}-S_{\bar{a} \bar{\beta}}^{p} S_{\alpha b}^{p}+S_{\bar{a} b}^{p} S_{\alpha \bar{\beta}}^{p}-S_{\bar{b} a}^{p} S_{\alpha \bar{\beta}}^{p}\\
+&amp;-\left.S_{\beta a}^{p} S_{\bar{b} \bar{\alpha}}^{p}+S_{\bar{a} \bar{\alpha}}^{p} S_{\beta b}^{p}-S_{\bar{a} b}^{p} S_{\beta \bar{\alpha}}^{p}+S_{\bar{b} a}^{p} S_{\beta \bar{\alpha}}^{p}
 \right)\\
-&amp;+\frac{1}{4}\left(\delta_{\alpha b}\left(S^p_{\beta a}+S^h_{\beta a}\right)+\delta_{\beta a}\left(S^p_{\alpha b}+S^h_{\alpha b}\right)
--\delta_{\alpha a}\left(S^p_{\beta b}+S^h_{\beta b}\right)-\delta_{\beta b}\left(S^p_{\alpha a}+S^h_{\alpha a}\right)\right)
+&amp;+\frac{1}{4}\left(\delta_{\alpha b}\left(S^p_{\beta a}+S^h_{\bar{\beta} \bar{a}}\right)+\delta_{\beta a}\left(S^p_{\alpha b}+S^h_{\bar{\alpha} \bar{b}}\right)
+-\delta_{\alpha a}\left(S^p_{\beta b}+S^h_{\bar{\beta} \bar{b}}\right)-\delta_{\beta b}\left(S^p_{\alpha a}+S^h_{\bar{\alpha} \bar{a}}\right)\right)
 \end{align}\]</span></p>
 </div>
 </section>
@@ -248,7 +293,7 @@ S_{\beta a}^{p} S_{\alpha b}^{h}-S_{\alpha a}^{h} S_{\beta b}^{p}\right)
 </colgroup>
 <thead>
 <tr class="header">
-<th style="text-align: center;"><span class="math inline">\(I_z {\rm \backslash } S_z\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(I_z \operatorname{ \backslash } S_z\)</span></th>
 <th style="text-align: center;"><span class="math inline">\(1\)</span></th>
 <th style="text-align: center;"><span class="math inline">\(0\)</span></th>
 <th style="text-align: center;"><span class="math inline">\(-1\)</span></th>
@@ -257,27 +302,27 @@ S_{\beta a}^{p} S_{\alpha b}^{h}-S_{\alpha a}^{h} S_{\beta b}^{p}\right)
 <tbody>
 <tr class="odd">
 <td style="text-align: center;"><span class="math inline">\(0\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(\frac{1}{\sqrt{2}}\left(p^\dagger_{k}h^\dagger_{l}-h^\dagger_kp^\dagger_l\right)\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(\frac{1}{2}\left(p^{}_kp^\dagger_l-p^\dagger_kp^{}_{l}+h^{}_kh^\dagger_l-h^\dagger_kh^{}_l\right)\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(\frac{1}{\sqrt{2}}\left(p^{}_kh^{}_{l}-h^{}_kp^{}_l\right)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\frac{1}{\sqrt{2}}\left(p^\dagger_{k}h^\dagger_{\bar l}-h^\dagger_{\bar k}p^\dagger_l\right)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\frac{1}{2}\left(p^{}_{\bar k}p^\dagger_l-p^\dagger_kp^{}_{\bar l}+h^{}_kh^\dagger_{\bar l}-h^\dagger_{\bar k}h^{}_l\right)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\frac{1}{\sqrt{2}}\left(p^{}_{\bar k}h^{}_{l}-h^{}_kp^{}_{\bar l}\right)\)</span></td>
 </tr>
 </tbody>
 </table>
 <p><span class="math display">\[\begin{equation}
-\langle\langle O^{}_{\alpha\beta} O^\dagger_{ab}\rangle\rangle_{S_z=0}=\frac{1}{2}\left(-S_{\alpha a}^{p}S_{\beta b}^{h}-S_{\beta a}^{h} S_{\alpha b}^{p}
--S_{\beta a}^{p} S_{\alpha b}^{h}-S_{\alpha a}^{h} S_{\beta b}^{p}\right)
+\langle\langle O^{}_{\alpha\beta} O^\dagger_{ab}\rangle\rangle_{S_z=1}=\frac{1}{2}\left(-S_{\alpha a}^{p}S_{\bar{\beta} \bar{b}}^{h}-S_{\bar{\beta} \bar{a}}^{h} S_{\alpha b}^{p}
+-S_{\beta a}^{p} S_{\bar{\alpha} \bar{b}}^{h}-S_{\bar{\alpha} \bar{a}}^{h} S_{\beta b}^{p}\right)
 \end{equation}\]</span></p>
 <p><span class="math display">\[\begin{align}
 \langle\langle O^{}_{\alpha\beta} O^\dagger_{ab}\rangle\rangle_{S_z=0}&amp;=\frac{1}{4}\left(
-S_{ab}^{p} S_{\alpha \beta }^{h}+S_{ab}^{p} S_{\beta \alpha }^{h}+S_{ba}^{p} S_{\alpha \beta }^{h}+S_{ba}^{p} S_{\beta \alpha }^{h}\right.\\
-&amp;+S_{ab}^{h} S_{\alpha \beta }^{p}+S_{ba}^{h} S_{\alpha \beta }^{p}+S_{ab}^{h} S_{\beta \alpha }^{p}+S_{ba}^{h} S_{\beta \alpha }^{p}\\
-&amp;-S_{\alpha a}^{h} S_{b\beta }^{h}-S_{a\beta }^{h} S_{\alpha b}^{h}+S_{ab}^{h} S_{\alpha \beta }^{h}+S_{ba}^{h} S_{\alpha \beta }^{h}\\
-&amp;-S_{\beta a}^{h} S_{b\alpha }^{h}-S_{a\alpha }^{h} S_{\beta b}^{h}+S_{ab}^{h} S_{\beta \alpha }^{h}+S_{ba}^{h} S_{\beta \alpha }^{h}\\
-&amp;-S_{\alpha a}^{p} S_{b\beta }^{p}-S_{a\beta }^{p} S_{\alpha b}^{p}+S_{ab}^{p} S_{\alpha \beta }^{p}+S_{ba}^{p} S_{\alpha \beta }^{p}\\
-&amp;-\left.S_{\beta a}^{p} S_{b\alpha }^{p}-S_{a\alpha }^{p} S_{\beta b}^{p}+S_{ab}^{p} S_{\beta \alpha }^{p}+S_{ba}^{p} S_{\beta \alpha }^{p}\right)\\
-&amp;+\delta_{\alpha\beta}\delta_{ab}\\
-&amp;-\frac{1}{2}\left(\delta_{\alpha\beta}\left(S^p_{ab}+S^h_{ab}+S^p_{ba}+S^h_{ba}\right)+\delta_{ab}\left(S^p_{\alpha\beta}+S^h_{\alpha\beta}+S^p_{\beta\alpha}+S^h_{\beta\alpha}\right)\right)\\
-&amp;+\frac{1}{4}\left(\delta_{\alpha b}\left(S^p_{\beta a}+S^h_{\beta a}\right)+\delta_{\beta a}\left(S^p_{\alpha b}+S^h_{\alpha b}\right)+\delta_{\alpha a}\left(S^p_{\beta b}+S^h_{\beta b}\right)+\delta_{\beta b}\left(S^p_{\alpha a}+S^h_{\alpha a}\right)\right)
+S_{\bar{a} b}^{p} S_{\bar{\alpha} \beta}^{h}+S_{\bar{a} b}^{p} S_{\bar{\beta} \alpha}^{h}+S_{\bar{b} a}^{p} S_{\bar{\alpha} \beta}^{h}+S_{\bar{b} a}^{p} S_{\bar{\beta} \alpha}^{h}\right.\\
+&amp;+S_{a \bar{b}}^{h} S_{\alpha \bar{\beta}}^{p}+S_{b \bar{a}}^{h} S_{\alpha \bar{\beta}}^{p}+S_{a \bar{b}}^{h} S_{\beta \bar{\alpha}}^{p}+S_{b \bar{a}}^{h} S_{\beta \bar{\alpha}}^{p}\\
+&amp;-S_{\bar{\alpha} \bar{a}}^{h} S_{b\beta }^{h}-S_{a\beta }^{h} S_{\bar{\alpha} \bar{b}}^{h}+S_{a \bar{b}}^{h} S_{\bar{\alpha} \beta}^{h}+S_{b \bar{a}}^{h} S_{\bar{\alpha} \beta}^{h}\\
+&amp;-S_{\bar{\beta} \bar{a}}^{h} S_{b\alpha }^{h}-S_{a\alpha }^{h} S_{\bar{\beta} \bar{b}}^{h}+S_{a \bar{b}}^{h} S_{\bar{\beta} \alpha}^{h}+S_{b \bar{a}}^{h} S_{\bar{\beta} \alpha}^{h}\\
+&amp;-S_{\alpha a}^{p} S_{\bar{b} \bar{\beta}}^{p}-S_{\bar{a} \bar{\beta}}^{p} S_{\alpha b}^{p}+S_{\bar{a} b}^{p} S_{\alpha \bar{\beta}}^{p}+S_{\bar{b} a}^{p} S_{\alpha \bar{\beta}}^{p}\\
+&amp;-\left.S_{\beta a}^{p} S_{\bar{b} \bar{\alpha}}^{p}-S_{\bar{a} \bar{\alpha}}^{p} S_{\beta b}^{p}+S_{\bar{a} b}^{p} S_{\beta \bar{\alpha}}^{p}+S_{\bar{b} a}^{p} S_{\beta \bar{\alpha}}^{p}\right)\\
+&amp;+\delta_{\alpha \bar{\beta}}\delta_{a \bar{b}}\\
+&amp;-\frac{1}{2}\left(\delta_{\alpha \bar{\beta}}\left(S^p_{\bar{a} b}+S^h_{a \bar{b}}+S^p_{\bar{b} a}+S^h_{b \bar{a}}\right)+\delta_{a \bar{b}}\left(S^p_{\alpha \bar{\beta}}+S^h_{\bar{\alpha} \beta}+S^p_{\beta \bar{\alpha}}+S^h_{\bar{\beta} \alpha}\right)\right)\\
+&amp;+\frac{1}{4}\left(\delta_{\alpha b}\left(S^p_{\beta a}+S^h_{\bar{\beta} \bar{a}}\right)+\delta_{\beta a}\left(S^p_{\alpha b}+S^h_{\bar{\alpha} \bar{b}}\right)+\delta_{\alpha a}\left(S^p_{\beta b}+S^h_{\bar{\beta} \bar{b}}\right)+\delta_{\beta b}\left(S^p_{\alpha a}+S^h_{\bar{\alpha} \bar{a}}\right)\right)
 \end{align}\]</span></p>
 </div>
 </section>
@@ -295,7 +340,7 @@ S_{ab}^{p} S_{\alpha \beta }^{h}+S_{ab}^{p} S_{\beta \alpha }^{h}+S_{ba}^{p} S_{
 </colgroup>
 <thead>
 <tr class="header">
-<th style="text-align: center;"><span class="math inline">\(I_z {\rm \backslash } S_z\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(I_z \operatorname{ \backslash } S_z\)</span></th>
 <th style="text-align: center;"><span class="math inline">\(0\)</span></th>
 </tr>
 </thead>
@@ -306,11 +351,11 @@ S_{ab}^{p} S_{\alpha \beta }^{h}+S_{ab}^{p} S_{\beta \alpha }^{h}+S_{ba}^{p} S_{
 </tr>
 <tr class="even">
 <td style="text-align: center;"><span class="math inline">\(0\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(\frac{1}{2}\left(p^\dagger_kp^{}_l-p^{}_kp^\dagger_{l}+h^{}_kh^\dagger_l-h^\dagger_kh^{}_l\right)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\frac{1}{2}\left(p^\dagger_kp^{}_{\bar l}-p^{}_{\bar k}p^\dagger_{l}+h^{}_kh^\dagger_{\bar l}-h^\dagger_{\bar k}h^{}_l\right)\)</span></td>
 </tr>
 <tr class="odd">
 <td style="text-align: center;"><span class="math inline">\(-1\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(\frac{1}{\sqrt{2}}\left(p^{}_kh^\dagger_{l}-h^\dagger_kp^{}_l\right)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\frac{1}{\sqrt{2}}\left(p^{}_{\bar k}h^\dagger_{\bar l}-h^\dagger_{\bar k}p^{}_{\bar l}\right)\)</span></td>
 </tr>
 </tbody>
 </table>
@@ -322,13 +367,13 @@ S_{ab}^{p} S_{\alpha \beta }^{h}+S_{ab}^{p} S_{\beta \alpha }^{h}+S_{ba}^{p} S_{
 \end{equation}\]</span></p>
 <p><span class="math display">\[\begin{align}
 \langle\langle O^{}_{\alpha\beta} O^\dagger_{ab}\rangle\rangle_{I_z=0}&amp;=\frac{1}{4}\left(
--S_{ab}^{p} S_{\alpha \beta }^{h}-S_{ab}^{p} S_{\beta \alpha }^{h}-S_{ba}^{p} S_{\alpha \beta }^{h}-S_{ba}^{p} S_{\beta \alpha }^{h}\right.\\
-&amp;-S_{ab}^{h} S_{\alpha \beta }^{p}-S_{ba}^{h} S_{\alpha \beta }^{p}-S_{ab}^{h} S_{\beta \alpha }^{p}-S_{ba}^{h} S_{\beta \alpha }^{p}\\
-&amp;-S_{\alpha a}^{h}S_{b\beta }^{h}-S_{a\beta }^{h} S_{\alpha b}^{h}+S_{ab}^{h} S_{\alpha \beta }^{h}+S_{ba}^{h} S_{\alpha \beta }^{h}\\
-&amp;-S_{\beta a}^{h} S_{b\alpha }^{h}-S_{a\alpha }^{h} S_{\beta b}^{h}+S_{ab}^{h} S_{\beta \alpha }^{h}+S_{ba}^{h} S_{\beta \alpha }^{h}\\
-&amp;-S_{\alpha a}^{p} S_{b\beta }^{p}-S_{a\beta }^{p} S_{\alpha b}^{p}+S_{ab}^{p} S_{\alpha \beta }^{p}+S_{ba}^{p} S_{\alpha \beta }^{p}\\
-&amp;-\left.S_{\beta a}^{p} S_{b\alpha }^{p}-S_{a\alpha }^{p} S_{\beta b}^{p}+S_{ab}^{p} S_{\beta \alpha }^{p}+S_{ba}^{p} S_{\beta \alpha }^{p}\right)\\
-&amp;+\frac{1}{4}\left(\delta_{\alpha b}\left(S^p_{\beta a}+S^h_{\beta a}\right)+\delta_{\beta a}\left(S^p_{\alpha b}+S^h_{\alpha b}\right)+\delta_{\alpha a}\left(S^p_{\beta b}+S^h_{\beta b}\right)+\delta_{\beta b}\left(S^p_{\alpha a}+S^h_{\alpha a}\right)\right)
+-S_{\bar{a} b}^{p} S_{\bar{\alpha} \beta}^{h}-S_{\bar{a} b}^{p} S_{\bar{\beta} \alpha}^{h}-S_{\bar{b} a}^{p} S_{\bar{\alpha} \beta}^{h}-S_{\bar{b} a}^{p} S_{\bar{\beta} \alpha}^{h}\right.\\
+&amp;-S_{a \bar{b}}^{h} S_{\alpha \bar{\beta}}^{p}-S_{b \bar{a}}^{h} S_{\alpha \bar{\beta}}^{p}-S_{a \bar{b}}^{h} S_{\beta \bar{\alpha}}^{p}-S_{b \bar{a}}^{h} S_{\beta \bar{\alpha}}^{p}\\
+&amp;-S_{\bar{\alpha} \bar{a}}^{h}S_{b\beta }^{h}-S_{a\beta }^{h} S_{\bar{\alpha} \bar{b}}^{h}+S_{a \bar{b}}^{h} S_{\bar{\alpha} \beta}^{h}+S_{b \bar{a}}^{h} S_{\bar{\alpha} \beta}^{h}\\
+&amp;-S_{\bar{\beta} \bar{a}}^{h} S_{b\alpha }^{h}-S_{a\alpha }^{h} S_{\bar{\beta} \bar{b}}^{h}+S_{a \bar{b}}^{h} S_{\bar{\beta} \alpha}^{h}+S_{b \bar{a}}^{h} S_{\bar{\beta} \alpha}^{h}\\
+&amp;-S_{\alpha a}^{p} S_{\bar{b} \bar{\beta}}^{p}-S_{\bar{a} \bar{\beta}}^{p} S_{\alpha b}^{p}+S_{\bar{a} b}^{p} S_{\alpha \bar{\beta}}^{p}+S_{\bar{b} a}^{p} S_{\alpha \bar{\beta}}^{p}\\
+&amp;-\left.S_{\beta a}^{p} S_{\bar{b} \bar{\alpha}}^{p}-S_{\bar{a} \bar{\alpha}}^{p} S_{\beta b}^{p}+S_{\bar{a} b}^{p} S_{\beta \bar{\alpha}}^{p}+S_{\bar{b} a}^{p} S_{\beta \bar{\alpha}}^{p}\right)\\
+&amp;+\frac{1}{4}\left(\delta_{\alpha b}\left(S^p_{\beta a}+S^h_{\bar{\beta} \bar{a}}\right)+\delta_{\beta a}\left(S^p_{\alpha b}+S^h_{\bar{\alpha} \bar{b}}\right)+\delta_{\alpha a}\left(S^p_{\beta b}+S^h_{\bar{\beta} \bar{b}}\right)+\delta_{\beta b}\left(S^p_{\alpha a}+S^h_{\bar{\alpha} \bar{a}}\right)\right)
 \end{align}\]</span></p>
 </div>
 </section>
@@ -350,28 +395,28 @@ S_{ab}^{p} S_{\alpha \beta }^{h}+S_{ab}^{p} S_{\beta \alpha }^{h}+S_{ba}^{p} S_{
 </colgroup>
 <thead>
 <tr class="header">
-<th style="text-align: center;"><span class="math inline">\(I_z {\rm \backslash } S_z\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(I_z \operatorname{ \backslash } S_z\)</span></th>
 <th style="text-align: center;"><span class="math inline">\(0\)</span></th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td style="text-align: center;"><span class="math inline">\(0\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(\frac{1}{2}\left(p^\dagger_kp^{}_l+p^{}_kp^\dagger_{l}+h^{}_kh^\dagger_l+h^\dagger_kh^{}_l\right)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\frac{1}{2}\left(p^\dagger_kp^{}_{\bar l}+p^{}_{\bar k}p^\dagger_{l}+h^{}_kh^\dagger_{\bar l}+h^\dagger_{\bar k}h^{}_l\right)\)</span></td>
 </tr>
 </tbody>
 </table>
 <p><span class="math display">\[\begin{align}
 \langle\langle O^{}_{\alpha\beta}O^\dagger_{ab}\rangle\rangle&amp;=\frac{1}{4}\left(
-S_{ab}^{p} S_{\alpha \beta }^{h}-S_{ab}^{p} S_{\beta \alpha }^{h}-S_{ba}^{p} S_{\alpha \beta }^{h}+S_{ba}^{p} S_{\beta \alpha }^{h}\right.\\
-&amp;+S_{ab}^{h} S_{\alpha \beta }^{p}-S_{ba}^{h} S_{\alpha \beta }^{p}-S_{ab}^{h} S_{\beta \alpha }^{p}+S_{ba}^{h} S_{\beta \alpha }^{p}\\
-&amp;+S_{\alpha a}^{h} S_{b\beta }^{h}-S_{a\beta }^{h} S_{\alpha b}^{h}+S_{ab}^{h} S_{\alpha \beta }^{h}-S_{ba}^{h} S_{\alpha \beta }^{h}\\
-&amp;-S_{\beta a}^{h} S_{b\alpha }^{h}+S_{a\alpha }^{h} S_{\beta b}^{h}-S_{ab}^{h} S_{\beta \alpha }^{h}+S_{ba}^{h} S_{\beta \alpha }^{h}\\
-&amp;+S_{\alpha a}^{p} S_{b\beta }^{p}-S_{a\beta }^{p} S_{\alpha b}^{p}+S_{ab}^{p} S_{\alpha \beta }^{p}-S_{ba}^{p} S_{\alpha \beta }^{p}\\
-&amp;-\left.S_{\beta a}^{p} S_{b\alpha }^{p}+S_{a\alpha }^{p} S_{\beta b}^{p}-S_{ab}^{p} S_{\beta \alpha }^{p}+S_{ba}^{p} S_{\beta \alpha }^{p}\right)\\
-&amp;+\delta_{\alpha\beta}\delta_{ab}\\
-&amp;+\frac{1}{2}\left(\delta_{\alpha\beta}\left(S^p_{ab}+S^h_{ab}-S^p_{ba}-S^h_{ba}\right)+\delta_{ab}\left(S^p_{\alpha\beta}+S^h_{\alpha\beta}-S^p_{\beta\alpha}-S^h_{\beta\alpha}\right)\right)\\
-&amp;+\frac{1}{4}\left(\delta_{\alpha b}\left(S^p_{\beta a}+S^h_{\beta a}\right)+\delta_{\beta a}\left(S^p_{\alpha b}+S^h_{\alpha b}\right)-\delta_{\alpha a}\left(S^p_{\beta b}+S^h_{\beta b}\right)-\delta_{\beta b}\left(S^p_{\alpha a}+S^h_{\alpha a}\right)\right)
+S_{\bar{a} b}^{p} S_{\bar{\alpha} \beta}^{h}-S_{\bar{a} b}^{p} S_{\bar{\beta} \alpha}^{h}-S_{\bar{b} a}^{p} S_{\bar{\alpha} \beta}^{h}+S_{\bar{b} a}^{p} S_{\bar{\beta} \alpha}^{h}\right.\\
+&amp;+S_{a \bar{b}}^{h} S_{\alpha \bar{\beta}}^{p}-S_{b \bar{a}}^{h} S_{\alpha \bar{\beta}}^{p}-S_{a \bar{b}}^{h} S_{\beta \bar{\alpha}}^{p}+S_{b \bar{a}}^{h} S_{\beta \bar{\alpha}}^{p}\\
+&amp;+S_{\bar{\alpha} \bar{a}}^{h} S_{b\beta }^{h}-S_{a\beta }^{h} S_{\bar{\alpha} \bar{b}}^{h}+S_{a \bar{b}}^{h} S_{\bar{\alpha} \beta}^{h}-S_{b \bar{a}}^{h} S_{\bar{\alpha} \beta}^{h}\\
+&amp;-S_{\bar{\beta} \bar{a}}^{h} S_{b\alpha }^{h}+S_{a\alpha }^{h} S_{\bar{\beta} \bar{b}}^{h}-S_{a \bar{b}}^{h} S_{\bar{\beta} \alpha}^{h}+S_{b \bar{a}}^{h} S_{\bar{\beta} \alpha}^{h}\\
+&amp;+S_{\alpha a}^{p} S_{\bar{b} \bar{\beta}}^{p}-S_{\bar{a} \bar{\beta}}^{p} S_{\alpha b}^{p}+S_{\bar{a} b}^{p} S_{\alpha \bar{\beta}}^{p}-S_{\bar{b} a}^{p} S_{\alpha \bar{\beta}}^{p}\\
+&amp;-\left.S_{\beta a}^{p} S_{\bar{b} \bar{\alpha}}^{p}+S_{\bar{a} \bar{\alpha}}^{p} S_{\beta b}^{p}-S_{\bar{a} b}^{p} S_{\beta \bar{\alpha}}^{p}+S_{\bar{b} a}^{p} S_{\beta \bar{\alpha}}^{p}\right)\\
+&amp;+\delta_{\alpha \bar{\beta}}\delta_{a \bar{b}}\\
+&amp;+\frac{1}{2}\left(\delta_{\alpha \bar{\beta}}\left(S^p_{\bar{a} b}+S^h_{a \bar{b}}-S^p_{\bar{b} a}-S^h_{b \bar{a}}\right)+\delta_{a \bar{b}}\left(S^p_{\alpha \bar{\beta}}+S^h_{\bar{\alpha} \beta}-S^p_{\beta \bar{\alpha}}-S^h_{\bar{\beta} \alpha}\right)\right)\\
+&amp;+\frac{1}{4}\left(\delta_{\alpha b}\left(S^p_{\beta a}+S^h_{\bar{\beta} \bar{a}}\right)+\delta_{\beta a}\left(S^p_{\alpha b}+S^h_{\bar{\alpha} \bar{b}}\right)-\delta_{\alpha a}\left(S^p_{\beta b}+S^h_{\bar{\beta} \bar{b}}\right)-\delta_{\beta b}\left(S^p_{\alpha a}+S^h_{\bar{\alpha} \bar{a}}\right)\right)
 \end{align}\]</span></p>
 </div>
 </section>
@@ -416,7 +461,7 @@ S_{ab}^{p} S_{\alpha \beta }^{h}-S_{ab}^{p} S_{\beta \alpha }^{h}-S_{ba}^{p} S_{
 'autoAnimateDuration': 1,
 'autoAnimateUnmatched': true,
 'jumpToSlide': true,
-'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"\u003ci class=\"fas fa-gear\">\u003c/i>","content":"\u003cul class=\"slide-menu-items\">\n\u003cli class=\"slide-tool-item active\" data-item=\"0\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\">\u003ckbd>f\u003c/kbd> Fullscreen\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"1\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\">\u003ckbd>s\u003c/kbd> Speaker View\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"2\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\">\u003ckbd>o\u003c/kbd> Slide Overview\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"3\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\">\u003ckbd>e\u003c/kbd> PDF Export Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"4\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\">\u003ckbd>r\u003c/kbd> Scroll View Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"5\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\">\u003ckbd>?\u003c/kbd> Keyboard Help\u003c/a>\u003c/li>\n\u003c/ul>"}],"openButton":true,"openButtonLabel":"Slide menu"},
 'smaller': false,
  
         // Display controls in the bottom right corner
@@ -671,7 +716,8 @@ S_{ab}^{p} S_{\alpha \beta }^{h}-S_{ab}^{p} S_{\beta \alpha }^{h}-S_{ba}^{p} S_{
               return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
           }
           // Inspect non-navigation links and adorn them if external
-         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          window.quartoDecorateExternalLinks = function (root) {
+         var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
           for (var i=0; i<links.length; i++) {
             const link = links[i];
             if (!isInternal(link.href)) {
@@ -680,8 +726,69 @@ S_{ab}^{p} S_{\alpha \beta }^{h}-S_{ab}^{p} S_{\beta \alpha }^{h}-S_{ba}^{p} S_{
               if (link.dataset.originalHref !== undefined) {
                 link.href = link.dataset.originalHref;
               }
+              if (!link.classList.contains('no-external-icon')) {
+              }
             }
           }
+          };
+          window.quartoDecorateExternalLinks(window.document);
+        // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+        // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+        const hideOnEscAndFocusOut = {
+          name: 'hideOnEscAndFocusOut',
+          defaultValue: true,
+          fn(instance) {
+            const dismiss = () => {
+              // A show scheduled by the trigger delay would otherwise reopen it
+              instance.clearDelayTimeouts();
+              instance.hide();
+            };
+            const onKeyDown = (event) => {
+              if (event.key !== 'Escape') {
+                return;
+              }
+              // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+              // except an open reveal.js slide menu, which Esc should close too.
+              // The menu handles keys only when its keyboard option is on.
+              const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+                window.Reveal.getConfig().menu?.keyboard !== false;
+              if (!menuHandlesEsc) {
+                event.stopPropagation();
+              }
+              if (instance.popper.contains(window.document.activeElement)) {
+                // Disabled while refocusing so the focus trigger does not reopen it
+                instance.disable();
+                instance.reference.focus();
+                instance.enable();
+              }
+              dismiss();
+            };
+            const onFocusOut = (event) => {
+              const target = event.relatedTarget;
+              if (target && !instance.reference.contains(target) &&
+                  !instance.popper.contains(target)) {
+                dismiss();
+              }
+            };
+            // On the trigger too: a click trigger (code-annotations: select) has no
+            // blur handling. Attached for the instance's lifetime so leaving the
+            // trigger also cancels a show still pending on the trigger delay.
+            instance.reference.addEventListener('focusout', onFocusOut);
+            return {
+              onShow() {
+                window.document.addEventListener('keydown', onKeyDown, true);
+                instance.popper.addEventListener('focusout', onFocusOut);
+              },
+              onHide() {
+                window.document.removeEventListener('keydown', onKeyDown, true);
+                instance.popper.removeEventListener('focusout', onFocusOut);
+              },
+              onDestroy() {
+                instance.reference.removeEventListener('focusout', onFocusOut);
+              },
+            };
+          },
+        };
         function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
           const config = {
             allowHTML: true,
@@ -695,6 +802,7 @@ S_{ab}^{p} S_{\alpha \beta }^{h}-S_{ab}^{p} S_{\beta \alpha }^{h}-S_{ba}^{p} S_{
             interactiveBorder: 10,
             theme: 'light-border',
             placement: 'bottom-start',
+            plugins: [hideOnEscAndFocusOut],
           };
           if (contentFn) {
             config.content = contentFn;
