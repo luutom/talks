@@ -1,0 +1,65 @@
+/*-- scss:defaults --*/
+
+$alert-color: #bb2244;
+$presentation-font-size-root: 30px;
+
+/*-- scss:rules --*/
+
+
+.reveal .slide-logo {
+  height: 36px !important;
+  width: auto !important;
+  max-width: unset !important;
+  max-height: unset !important;
+}
+
+
+.reveal .alert {
+  color: $alert-color;
+  font-weight: bold;
+}
+
+/* draft notes: things still to decide or to make; delete the div when done */
+.reveal .todo {
+  border: 2px dashed #9aa5b1;
+  border-radius: 6px;
+  padding: 0.3em 0.6em;
+  margin: 0.4em 0;
+  color: #52606d;
+  font-style: italic;
+  font-size: 0.8em;
+}
+.reveal .todo::before {
+  content: "TO DO: ";
+  font-weight: bold;
+  font-style: normal;
+}
+
+.reveal .credit {
+  font-size: 0.6em;
+  color: #616e7c;
+}
+
+/* content centred vertically and horizontally; the slide title stays at the top */
+.reveal .slides section.level2 {
+  height: 100% !important;
+  box-sizing: border-box;
+  padding: 80px 0 30px;
+  display: flex !important;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.reveal .slides section.level2 > h2 {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  margin: 0;
+}
+.reveal .slides section.level2 > .columns { width: 100%; }
+.reveal .slides section.level2 img { height: auto; }
+
+.reveal .columns { display: flex; align-items: center; gap: 1em; }
+
+.reveal .columns.align-top { align-items: flex-start; }
