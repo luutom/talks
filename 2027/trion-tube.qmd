@@ -24,7 +24,7 @@ html-math-method: katex
 
 # Introduction and motivation
 
-## Charged excitons in doped carbon nanotubes
+## Charged excitons (trions) in doped nanotubes
 
 :::{.columns}
 
@@ -55,11 +55,11 @@ html-math-method: katex
 
 ## The trion line in the measurement
 
-:::{.columns}
+:::{.columns .align-top}
 
 :::{.column width='50%'}
 
-![](assets/trion-tube/matsunaga_fig1c.png){width=100% fig-align='center'}
+![](assets/trion-tube/matsunaga_fig1c.png){fig-align='center' style='height:250px; width:auto; max-width:100%;'}
 
 Photoluminescence, excitation at 1.9 eV: undoped (black) and doped (red). The arrows mark the new lines of (7,5) and (7,6).
 
@@ -67,7 +67,7 @@ Photoluminescence, excitation at 1.9 eV: undoped (black) and doped (red). The ar
 
 :::{.column width='50%'}
 
-![](assets/trion-tube/matsunaga_fig2b.png){width=100% fig-align='center'}
+![](assets/trion-tube/matsunaga_fig2b.png){fig-align='center' style='height:250px; width:auto; max-width:100%;'}
 
 Absorption against dopant (F$_4$TCNQ) concentration: the bright exciton $E_{11}$ loses weight, the new peak gains it.
 
@@ -106,8 +106,8 @@ Absorption against dopant (F$_4$TCNQ) concentration: the bright exciton $E_{11}$
 
 :::
 
-:::{.alert}
-A lattice calculation gives $E_{11}$, the triplet and the trion level from the same ensembles, and so both terms separately.
+:::{.callout-note appearance='simple' icon=false title='Key point'}
+The lattice calculation yields the three levels $E_{11}$, triplet and trion from the same ensembles. It therefore gives $\Delta_\mathrm{ST}$ and $E_b$ separately, not only their sum $\Delta$.
 :::
 
 # What is a trion, and why in tubes?

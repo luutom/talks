@@ -63,3 +63,5 @@ $presentation-font-size-root: 30px;
 .reveal .columns { display: flex; align-items: center; gap: 1em; }
 
 .reveal .columns.align-top { align-items: flex-start; }
+
+.reveal .slides section div.callout.callout-style-simple { font-size: 0.95em; }
