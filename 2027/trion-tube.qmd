@@ -86,7 +86,7 @@ Absorption against dopant (F$_4$TCNQ) concentration: the bright exciton $E_{11}$
 
 :::{.column width='56%'}
 
-![](assets/trion-tube/level_scheme.png){width=100% fig-align='center'}
+![](assets/trion-tube/level_scheme.png){width=86% fig-align='center'}
 
 
 :::
@@ -151,14 +151,11 @@ The lattice calculation yields the three levels $E_{11}$, triplet and trion from
 
 :::{.column width='45%'}
 
++ Finite volume enhances interactions and can lead to excitonic bound states
 + Quasi-one-dimensional and weakly screened: strong Coulomb binding
 + Exciton binding of several hundred meV ([Wang et al., Science 308, 838 (2005)](https://www.science.org/doi/10.1126/science.1110265))
 + Trion lines 100–200 meV below $E_{11}$, visible at room temperature
 + The chirality $(n,m)$ fixes the diameter and the gap: trends with $d$ can be tested
-
-:::{.todo}
-Comparison with trion binding in quantum wells and 2D materials (with references)?
-:::
 
 :::
 
@@ -194,8 +191,12 @@ $$V(r) = \frac{U}{\sqrt{1 + \left(\dfrac{\varepsilon\, U\, r}{e^2}\right)^2}}$$
   - $V(r) \to e^2/(\varepsilon r)$ at large $r$
   - $\varepsilon \to \infty$: the Hubbard model
 
-:::{.todo}
-State the calibration of $(U, \varepsilon)$: scan of seven points on (7,5)×2, targets $E_{11}$ and $\Delta_\mathrm{ST}$.
++ $(U, \varepsilon)$ tuned to two observables of the (7,5) tube, from scans of $(U, \varepsilon)$ on (7,5)
+  - bright exciton energy $E_{11} = 1.18$ eV (experiment)
+  - singlet–triplet splitting $\Delta_\mathrm{ST} = 70/d^2$ meV (Matsunaga et al.)
+
+:::{.callout-note appearance='simple' icon=false title='Prediction'}
+The trion binding is not tuned.
 :::
 
 :::
@@ -206,20 +207,22 @@ State the calibration of $(U, \varepsilon)$: scan of seven points on (7,5)×2, t
 
 ## Determinant quantum Monte Carlo
 
-:::{.columns}
+![](assets/trion-tube/hmc.png){width=72% fig-align='center'}
 
-:::{.column width='50%'}
-
-![](assets/trion-tube/hmc.png){width=100% fig-align='center'}
-
-:::
+:::{.columns .align-top style='font-size:0.85em;'}
 
 :::{.column width='50%'}
 
 + Auxiliary field on a space-time lattice; the fermions are integrated out exactly
 + No sign problem at half filling ($\mu = 0$)
 + Hybrid Monte Carlo ([Duane et al., PLB 195, 216 (1987)](https://www.sciencedirect.com/science/article/pii/037026938791197X))
+
+:::
+
+:::{.column width='50%'}
+
 + $\beta\kappa = 24$, $N_t = 96$–$288$ time slices
++ $\beta\kappa$ large enough that the temperature $1/\beta$ lies below the gaps of the states we extract: effectively the ground state
 + 4 chains × 2000 trajectories per ensemble, on 4 A100 GPUs (Jureca)
 
 :::
@@ -228,41 +231,13 @@ State the calibration of $(U, \varepsilon)$: scan of seven points on (7,5)×2, t
 
 ## Why half filling is sufficient
 
-:::{.columns .align-top}
+![](assets/trion-tube/mu_cancellation.png){width=66% fig-align='center'}
 
-:::{.column width='50%'}
-
-**Experiment: doped tubes**
-
-+ A hole density is injected chemically; the neutral exciton X and the trion X$^+$ coexist
-+ Dilute doping: at most one extra carrier per exciton, far fewer than one per tube length
-+ The trion line is a transition: $\omega_T$, measured relative to $E_{11}$
-
+:::{.callout-note appearance='simple' icon=false title='Key point'}
+The doping supplies the carrier. The trion energy is a property of one exciton bound to one carrier, and the half-filled ensemble contains exactly that.
 :::
 
-:::{.column width='50%'}
-
-**Simulation: $\mu = 0$, neutral ground state**
-
-+ The ground state is the neutral, half-filled system; no doping, no sign problem
-+ Charged states are excitations: operators that change the charge give correlators $C(\tau) \sim e^{-E\tau}$
-+ The trion energy $\omega_T$ is measured relative to the single hole, in the same ensemble:
-  - the chemical potential enters both levels equally and cancels
-  - the shift $\Delta = E_{11} - \omega_T$ and the binding energy need no finite density
-
-:::
-
-:::
-
-:::{.alert}
-The doping supplies the extra carrier. The trion energy is a property of a single exciton bound to a single carrier, and that is what the half-filled ensemble contains.
-:::
-
-+ Neglected: screening and Pauli blocking by a finite carrier density, and a doping-dependent shift of the gap. Valid for the low doping of the experiment.
-
-:::{.todo}
-Confirm the doping levels in Matsunaga et al. (carrier density per tube length) to support "dilute"; optional level-scheme figure for the cancellation of $\mu$.
-:::
+[Neglected: screening and Pauli blocking by further carriers, and a doping-dependent gap shift. The periodic box holds one hole per 13 nm (0.07 nm$^{-1}$); the experiment about 0.18 nm$^{-1}$ at 300 μg/mL F$_4$TCNQ ([Akizuki et al., arXiv:1401.5873](https://arxiv.org/abs/1401.5873)).]{style='font-size:0.8em;'}
 
 ## Interpolating operators
 

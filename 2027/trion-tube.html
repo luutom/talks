@@ -35,7 +35,7 @@
       vertical-align: middle;
     }
   </style>
-  <link rel="stylesheet" href="trion-tube_files/libs/revealjs/dist/theme/quarto-e39811e8e2b95f389d2077996e607e0d.css">
+  <link rel="stylesheet" href="trion-tube_files/libs/revealjs/dist/theme/quarto-048217e0994ed3f580a48be66c52e135.css">
   <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
   <script>document.addEventListener("DOMContentLoaded", function () {
  var mathElements = document.getElementsByClassName("math");
@@ -247,7 +247,7 @@ Thomas Luu
 <div class="column" style="width:56%;">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="assets/trion-tube/level_scheme.png" class="quarto-figure quarto-figure-center" style="width:100.0%"></p>
+<p><img data-src="assets/trion-tube/level_scheme.png" class="quarto-figure quarto-figure-center" style="width:86.0%"></p>
 </figure>
 </div>
 </div><div class="column" style="width:44%;">
@@ -316,14 +316,12 @@ Thomas Luu
 <p><span class="credit">(7,5), one translational cell: 4.45 nm, 436 atoms</span></p>
 </div><div class="column" style="width:45%;">
 <ul>
+<li>Finite volume enhances interactions and can lead to excitonic bound states</li>
 <li>Quasi-one-dimensional and weakly screened: strong Coulomb binding</li>
 <li>Exciton binding of several hundred meV (<a href="https://www.science.org/doi/10.1126/science.1110265">Wang et al., Science 308, 838 (2005)</a>)</li>
 <li>Trion lines 100–200 meV below <span class="math inline">E_{11}</span>, visible at room temperature</li>
 <li>The chirality <span class="math inline">(n,m)</span> fixes the diameter and the gap: trends with <span class="math inline">d</span> can be tested</li>
 </ul>
-<div class="todo">
-<p>Comparison with trion binding in quantum wells and 2D materials (with references)?</p>
-</div>
 </div></div>
 </section>
 <section id="the-simulated-tubes" class="slide level2">
@@ -363,9 +361,21 @@ Thomas Luu
 <li><span class="math inline">V(r) \to e^2/(\varepsilon r)</span> at large <span class="math inline">r</span></li>
 <li><span class="math inline">\varepsilon \to \infty</span>: the Hubbard model</li>
 </ul></li>
+<li><span class="math inline">(U, \varepsilon)</span> tuned to two observables of the (7,5) tube, from scans of <span class="math inline">(U, \varepsilon)</span> on (7,5)
+<ul>
+<li>bright exciton energy <span class="math inline">E_{11} = 1.18</span> eV (experiment)</li>
+<li>singlet–triplet splitting <span class="math inline">\Delta_\mathrm{ST} = 70/d^2</span> meV (Matsunaga et al.)</li>
+</ul></li>
 </ul>
-<div class="todo">
-<p>State the calibration of <span class="math inline">(U, \varepsilon)</span>: scan of seven points on (7,5)×2, targets <span class="math inline">E_{11}</span> and <span class="math inline">\Delta_\mathrm{ST}</span>.</p>
+<div class="callout callout-note no-icon callout-titled callout-style-simple">
+<div class="callout-body">
+<div class="callout-title">
+<p><strong>Prediction</strong></p>
+</div>
+<div class="callout-content">
+<p>The trion binding is not tuned.</p>
+</div>
+</div>
 </div>
 </div></div>
 </section></section>
@@ -376,54 +386,44 @@ Thomas Luu
 </section>
 <section id="determinant-quantum-monte-carlo" class="slide level2">
 <h2>Determinant quantum Monte Carlo</h2>
-<div class="columns">
-<div class="column" style="width:50%;">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="assets/trion-tube/hmc.png" class="quarto-figure quarto-figure-center" style="width:100.0%"></p>
+<p><img data-src="assets/trion-tube/hmc.png" class="quarto-figure quarto-figure-center" style="width:72.0%"></p>
 </figure>
 </div>
-</div><div class="column" style="width:50%;">
+<div class="columns align-top" style="font-size:0.85em;">
+<div class="column" style="width:50%;">
 <ul>
 <li>Auxiliary field on a space-time lattice; the fermions are integrated out exactly</li>
 <li>No sign problem at half filling (<span class="math inline">\mu = 0</span>)</li>
 <li>Hybrid Monte Carlo (<a href="https://www.sciencedirect.com/science/article/pii/037026938791197X">Duane et al., PLB 195, 216 (1987)</a>)</li>
+</ul>
+</div><div class="column" style="width:50%;">
+<ul>
 <li><span class="math inline">\beta\kappa = 24</span>, <span class="math inline">N_t = 96</span>–<span class="math inline">288</span> time slices</li>
+<li><span class="math inline">\beta\kappa</span> large enough that the temperature <span class="math inline">1/\beta</span> lies below the gaps of the states we extract: effectively the ground state</li>
 <li>4 chains × 2000 trajectories per ensemble, on 4 A100 GPUs (Jureca)</li>
 </ul>
 </div></div>
 </section>
 <section id="why-half-filling-is-sufficient" class="slide level2">
 <h2>Why half filling is sufficient</h2>
-<div class="columns align-top">
-<div class="column" style="width:50%;">
-<p><strong>Experiment: doped tubes</strong></p>
-<ul>
-<li>A hole density is injected chemically; the neutral exciton X and the trion X<span class="math inline">^+</span> coexist</li>
-<li>Dilute doping: at most one extra carrier per exciton, far fewer than one per tube length</li>
-<li>The trion line is a transition: <span class="math inline">\omega_T</span>, measured relative to <span class="math inline">E_{11}</span></li>
-</ul>
-</div><div class="column" style="width:50%;">
-<p><strong>Simulation: <span class="math inline">\mu = 0</span>, neutral ground state</strong></p>
-<ul>
-<li>The ground state is the neutral, half-filled system; no doping, no sign problem</li>
-<li>Charged states are excitations: operators that change the charge give correlators <span class="math inline">C(\tau) \sim e^{-E\tau}</span></li>
-<li>The trion energy <span class="math inline">\omega_T</span> is measured relative to the single hole, in the same ensemble:
-<ul>
-<li>the chemical potential enters both levels equally and cancels</li>
-<li>the shift <span class="math inline">\Delta = E_{11} - \omega_T</span> and the binding energy need no finite density</li>
-</ul></li>
-</ul>
-</div></div>
-<div class="alert">
-<p>The doping supplies the extra carrier. The trion energy is a property of a single exciton bound to a single carrier, and that is what the half-filled ensemble contains.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="assets/trion-tube/mu_cancellation.png" class="quarto-figure quarto-figure-center" style="width:66.0%"></p>
+</figure>
 </div>
-<ul>
-<li>Neglected: screening and Pauli blocking by a finite carrier density, and a doping-dependent shift of the gap. Valid for the low doping of the experiment.</li>
-</ul>
-<div class="todo">
-<p>Confirm the doping levels in Matsunaga et al.&nbsp;(carrier density per tube length) to support “dilute”; optional level-scheme figure for the cancellation of <span class="math inline">\mu</span>.</p>
+<div class="callout callout-note no-icon callout-titled callout-style-simple">
+<div class="callout-body">
+<div class="callout-title">
+<p><strong>Key point</strong></p>
 </div>
+<div class="callout-content">
+<p>The doping supplies the carrier. The trion energy is a property of one exciton bound to one carrier, and the half-filled ensemble contains exactly that.</p>
+</div>
+</div>
+</div>
+<p><span style="font-size:0.8em;">Neglected: screening and Pauli blocking by further carriers, and a doping-dependent gap shift. The periodic box holds one hole per 13 nm (0.07 nm<span class="math inline">^{-1}</span>); the experiment about 0.18 nm<span class="math inline">^{-1}</span> at 300 μg/mL F<span class="math inline">_4</span>TCNQ (<a href="https://arxiv.org/abs/1401.5873">Akizuki et al., arXiv:1401.5873</a>).</span></p>
 </section>
 <section id="interpolating-operators" class="slide level2">
 <h2>Interpolating operators</h2>

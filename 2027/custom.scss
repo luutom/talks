@@ -65,3 +65,14 @@ $presentation-font-size-root: 30px;
 .reveal .columns.align-top { align-items: flex-start; }
 
 .reveal .slides section div.callout.callout-style-simple { font-size: 0.95em; }
+
+/* callout title band in light blue, flush with the frame */
+.reveal .slides section div.callout.callout-style-simple div.callout-body { padding: 0; }
+.reveal .slides section div.callout.callout-style-simple div.callout-title {
+  background-color: #d6e6fa;
+  padding: 0 0.8em;
+}
+.reveal .slides section div.callout.callout-style-simple div.callout-content { padding: 0 0.8em; }
+.reveal .slides section div.callout.callout-style-simple { padding: 0; }
+.reveal .slides section div.callout.callout-style-simple div.callout-title { width: 100%; box-sizing: border-box; }
+.reveal .slides section div.callout.callout-style-simple div.callout-body { width: 100%; box-sizing: border-box; }
