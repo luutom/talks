@@ -80,38 +80,6 @@ Absorption against dopant (F$_4$TCNQ) concentration: the bright exciton $E_{11}$
 + New lines at 1.00 eV (7,5) and 0.93 eV (7,6), 155–180 meV below $E_{11}$: present only after doping
 + Its absorbance reaches only about 5 % of that of $E_{11}$, and saturates: a small carrier density per exciton
 
-## Two contributions to the shift, one measurement
-
-:::{.columns .align-center}
-
-:::{.column width='56%'}
-
-![](assets/trion-tube/level_scheme.png){width=86% fig-align='center'}
-
-
-:::
-
-:::{.column width='44%'}
-
-+ Matsunaga et al.: $\Delta = \Delta_\mathrm{ST} + E_b$
-  - singlet–triplet splitting $\Delta_\mathrm{ST} \approx 70/d^2$ meV
-  - trion binding $E_b \approx 60/d$ meV
-+ [Santos et al., PRL 107, 187401 (2011)](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.107.187401):
-  the same total, split the other way ($48/d^2 + 85/d$)
-+ Triplet phosphorescence ([Palotás et al., arXiv:2009.06314](https://arxiv.org/abs/2009.06314)):
-  $\Delta_\mathrm{ST}$ about half of $70/d^2$
-+ The experiments fix only the sum
-
-:::
-
-:::
-
-:::{.callout-note appearance='simple' icon=false title='Key point'}
-The lattice calculation yields the three levels $E_{11}$, triplet and trion from the same ensembles. It therefore gives $\Delta_\mathrm{ST}$ and $E_b$ separately, not only their sum $\Delta$.
-:::
-
-# What is a trion, and why in tubes?
-
 ## Excitons and trions
 
 :::{.columns}
@@ -156,10 +124,43 @@ The lattice calculation yields the three levels $E_{11}$, triplet and trion from
 + Exciton binding of several hundred meV ([Wang et al., Science 308, 838 (2005)](https://www.science.org/doi/10.1126/science.1110265))
 + Trion lines 100–200 meV below $E_{11}$, visible at room temperature
 + The chirality $(n,m)$ fixes the diameter and the gap: trends with $d$ can be tested
++ The measured shift $\Delta$ of the trion line mixes two effects: how much of it is binding?
 
 :::
 
 :::
+
+## What is the shift made of?
+
+:::{.columns .align-center}
+
+:::{.column width='56%'}
+
+![](assets/trion-tube/level_scheme_schematic.png){width=80% fig-align='center'}
+
+
+:::
+
+:::{.column width='44%'}
+
++ Matsunaga et al.: $\Delta = \Delta_\mathrm{ST} + E_b$
+  - singlet–triplet splitting $\Delta_\mathrm{ST} \approx 70/d^2$ meV
+  - trion binding $E_b \approx 60/d$ meV
++ [Santos et al., PRL 107, 187401 (2011)](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.107.187401):
+  the same total, split the other way ($48/d^2 + 85/d$)
++ Triplet phosphorescence ([Palotás et al., arXiv:2009.06314](https://arxiv.org/abs/2009.06314)):
+  $\Delta_\mathrm{ST}$ about half of $70/d^2$
++ The experiments fix only the sum
+
+:::
+
+:::
+
+:::{.callout-note appearance='simple' icon=false title='Key point'}
+The lattice calculation yields the three levels $E_{11}$, triplet and trion from the same ensembles. It therefore gives $\Delta_\mathrm{ST}$ and $E_b$ separately, not only their sum $\Delta$.
+:::
+
+# The model
 
 ## The simulated tubes
 
@@ -167,8 +168,6 @@ The lattice calculation yields the three levels $E_{11}$, triplet and trion from
 
 + Ideal rolled graphene, three translational cells, periodic along the axis (one cell highlighted)
 + All carbon atoms simulated: 1308 sites for (7,5), 1524 for (7,6)
-
-# The interaction
 
 ## Pariser–Parr–Pople model
 
@@ -321,22 +320,6 @@ Redraw both panels for the talk (one tube per panel, fewer labels).
 Redraw against the diameter, in meV, with the experimental values; preliminary until $N_t$ = 192 and 288 are analysed.
 :::
 
-## Where the shift comes from
-
-| meV | (7,5) | (7,6) | Matsunaga et al. (7,5) / (7,6) |
-|---|---|---|---|
-| singlet–triplet splitting $\Delta_\mathrm{ST}$ | 115(8) | 103(7) | $70/d^2$: 105 / 90 |
-| trion binding below the triplet threshold | 12(1) | 17(1) | $60/d$: 73 / 68 |
-| shift $\Delta$ | 127(8) | 119(7) | measured: 180 / 155–160 |
-
-+ $\Delta_\mathrm{ST}\, d^2 = 77(5)$ and $80(5)$ meV nm²: $\Delta_\mathrm{ST} \propto 1/d^2$
-+ The binding is 4–6 times smaller than $60/d$: the missing part of $\Delta$ is in the binding
-
-:::{.todo}
-Stacked-bar figure ($\Delta_\mathrm{ST}$ + binding, QMC against experiment) instead of the table. Note that
-$\Delta_\mathrm{ST}$ was a calibration target: decide how to present it.
-:::
-
 ## Systematic checks
 
 :::{.columns .align-top}
@@ -367,6 +350,30 @@ $\Delta_\mathrm{ST}$ was a calibration target: decide how to present it.
 
 :::{.todo}
 Add $N_t$ = 192, 288 (continuum); four cells? Redraw both figures.
+:::
+
+## Where the shift comes from
+
+:::{.columns .align-center}
+
+:::{.column width='55%'}
+
+![](assets/trion-tube/level_scheme.png){width=88% fig-align='center'}
+
+:::
+
+:::{.column width='45%'}
+
++ $\Delta_\mathrm{ST}\, d^2 = 77(5)$ and $80(5)$ meV nm²: $\Delta_\mathrm{ST} \propto 1/d^2$
++ The binding is 4–6 times smaller than $60/d$: the missing part of $\Delta$ is in the binding
++ Matsunaga et al. (fits to the measured shifts): $\Delta_\mathrm{ST} = 70/d^2$ gives 105 / 90 meV, $E_b = 60/d$ gives 73 / 68 meV for (7,5) / (7,6)
+
+:::
+
+:::
+
+:::{.todo}
+$\Delta_\mathrm{ST}$ was a calibration target: decide how to present it.
 :::
 
 ## Conclusion and outlook

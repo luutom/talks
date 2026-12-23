@@ -241,43 +241,6 @@ Thomas Luu
 <li>Its absorbance reaches only about 5 % of that of <span class="math inline">E_{11}</span>, and saturates: a small carrier density per exciton</li>
 </ul>
 </section>
-<section id="two-contributions-to-the-shift-one-measurement" class="slide level2">
-<h2>Two contributions to the shift, one measurement</h2>
-<div class="columns align-center">
-<div class="column" style="width:56%;">
-<div class="quarto-figure quarto-figure-center">
-<figure>
-<p><img data-src="assets/trion-tube/level_scheme.png" class="quarto-figure quarto-figure-center" style="width:86.0%"></p>
-</figure>
-</div>
-</div><div class="column" style="width:44%;">
-<ul>
-<li>Matsunaga et al.: <span class="math inline">\Delta = \Delta_\mathrm{ST} + E_b</span>
-<ul>
-<li>singlet–triplet splitting <span class="math inline">\Delta_\mathrm{ST} \approx 70/d^2</span> meV</li>
-<li>trion binding <span class="math inline">E_b \approx 60/d</span> meV</li>
-</ul></li>
-<li><a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.107.187401">Santos et al., PRL 107, 187401 (2011)</a>: the same total, split the other way (<span class="math inline">48/d^2 + 85/d</span>)</li>
-<li>Triplet phosphorescence (<a href="https://arxiv.org/abs/2009.06314">Palotás et al., arXiv:2009.06314</a>): <span class="math inline">\Delta_\mathrm{ST}</span> about half of <span class="math inline">70/d^2</span></li>
-<li>The experiments fix only the sum</li>
-</ul>
-</div></div>
-<div class="callout callout-note no-icon callout-titled callout-style-simple">
-<div class="callout-body">
-<div class="callout-title">
-<p><strong>Key point</strong></p>
-</div>
-<div class="callout-content">
-<p>The lattice calculation yields the three levels <span class="math inline">E_{11}</span>, triplet and trion from the same ensembles. It therefore gives <span class="math inline">\Delta_\mathrm{ST}</span> and <span class="math inline">E_b</span> separately, not only their sum <span class="math inline">\Delta</span>.</p>
-</div>
-</div>
-</div>
-</section></section>
-<section>
-<section id="what-is-a-trion-and-why-in-tubes" class="title-slide slide level1 center">
-<h1>What is a trion, and why in tubes?</h1>
-
-</section>
 <section id="excitons-and-trions" class="slide level2">
 <h2>Excitons and trions</h2>
 <div class="columns">
@@ -321,8 +284,46 @@ Thomas Luu
 <li>Exciton binding of several hundred meV (<a href="https://www.science.org/doi/10.1126/science.1110265">Wang et al., Science 308, 838 (2005)</a>)</li>
 <li>Trion lines 100–200 meV below <span class="math inline">E_{11}</span>, visible at room temperature</li>
 <li>The chirality <span class="math inline">(n,m)</span> fixes the diameter and the gap: trends with <span class="math inline">d</span> can be tested</li>
+<li>The measured shift <span class="math inline">\Delta</span> of the trion line mixes two effects: how much of it is binding?</li>
 </ul>
 </div></div>
+</section>
+<section id="what-is-the-shift-made-of" class="slide level2">
+<h2>What is the shift made of?</h2>
+<div class="columns align-center">
+<div class="column" style="width:56%;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="assets/trion-tube/level_scheme_schematic.png" class="quarto-figure quarto-figure-center" style="width:80.0%"></p>
+</figure>
+</div>
+</div><div class="column" style="width:44%;">
+<ul>
+<li>Matsunaga et al.: <span class="math inline">\Delta = \Delta_\mathrm{ST} + E_b</span>
+<ul>
+<li>singlet–triplet splitting <span class="math inline">\Delta_\mathrm{ST} \approx 70/d^2</span> meV</li>
+<li>trion binding <span class="math inline">E_b \approx 60/d</span> meV</li>
+</ul></li>
+<li><a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.107.187401">Santos et al., PRL 107, 187401 (2011)</a>: the same total, split the other way (<span class="math inline">48/d^2 + 85/d</span>)</li>
+<li>Triplet phosphorescence (<a href="https://arxiv.org/abs/2009.06314">Palotás et al., arXiv:2009.06314</a>): <span class="math inline">\Delta_\mathrm{ST}</span> about half of <span class="math inline">70/d^2</span></li>
+<li>The experiments fix only the sum</li>
+</ul>
+</div></div>
+<div class="callout callout-note no-icon callout-titled callout-style-simple">
+<div class="callout-body">
+<div class="callout-title">
+<p><strong>Key point</strong></p>
+</div>
+<div class="callout-content">
+<p>The lattice calculation yields the three levels <span class="math inline">E_{11}</span>, triplet and trion from the same ensembles. It therefore gives <span class="math inline">\Delta_\mathrm{ST}</span> and <span class="math inline">E_b</span> separately, not only their sum <span class="math inline">\Delta</span>.</p>
+</div>
+</div>
+</div>
+</section></section>
+<section>
+<section id="the-model" class="title-slide slide level1 center">
+<h1>The model</h1>
+
 </section>
 <section id="the-simulated-tubes" class="slide level2">
 <h2>The simulated tubes</h2>
@@ -335,11 +336,6 @@ Thomas Luu
 <li>Ideal rolled graphene, three translational cells, periodic along the axis (one cell highlighted)</li>
 <li>All carbon atoms simulated: 1308 sites for (7,5), 1524 for (7,6)</li>
 </ul>
-</section></section>
-<section>
-<section id="the-interaction" class="title-slide slide level1 center">
-<h1>The interaction</h1>
-
 </section>
 <section id="pariserparrpople-model" class="slide level2">
 <h2>Pariser–Parr–Pople model</h2>
@@ -505,52 +501,6 @@ Thomas Luu
 <p>Redraw against the diameter, in meV, with the experimental values; preliminary until <span class="math inline">N_t</span> = 192 and 288 are analysed.</p>
 </div>
 </section>
-<section id="where-the-shift-comes-from" class="slide level2">
-<h2>Where the shift comes from</h2>
-<table class="caption-top">
-<colgroup>
-<col style="width: 25%">
-<col style="width: 25%">
-<col style="width: 25%">
-<col style="width: 25%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>meV</th>
-<th>(7,5)</th>
-<th>(7,6)</th>
-<th>Matsunaga et al.&nbsp;(7,5) / (7,6)</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>singlet–triplet splitting <span class="math inline">\Delta_\mathrm{ST}</span></td>
-<td>115(8)</td>
-<td>103(7)</td>
-<td><span class="math inline">70/d^2</span>: 105 / 90</td>
-</tr>
-<tr class="even">
-<td>trion binding below the triplet threshold</td>
-<td>12(1)</td>
-<td>17(1)</td>
-<td><span class="math inline">60/d</span>: 73 / 68</td>
-</tr>
-<tr class="odd">
-<td>shift <span class="math inline">\Delta</span></td>
-<td>127(8)</td>
-<td>119(7)</td>
-<td>measured: 180 / 155–160</td>
-</tr>
-</tbody>
-</table>
-<ul>
-<li><span class="math inline">\Delta_\mathrm{ST}\, d^2 = 77(5)</span> and <span class="math inline">80(5)</span> meV nm²: <span class="math inline">\Delta_\mathrm{ST} \propto 1/d^2</span></li>
-<li>The binding is 4–6 times smaller than <span class="math inline">60/d</span>: the missing part of <span class="math inline">\Delta</span> is in the binding</li>
-</ul>
-<div class="todo">
-<p>Stacked-bar figure (<span class="math inline">\Delta_\mathrm{ST}</span> + binding, QMC against experiment) instead of the table. Note that <span class="math inline">\Delta_\mathrm{ST}</span> was a calibration target: decide how to present it.</p>
-</div>
-</section>
 <section id="systematic-checks" class="slide level2">
 <h2>Systematic checks</h2>
 <div class="columns align-top">
@@ -571,6 +521,26 @@ Thomas Luu
 </div></div>
 <div class="todo">
 <p>Add <span class="math inline">N_t</span> = 192, 288 (continuum); four cells? Redraw both figures.</p>
+</div>
+</section>
+<section id="where-the-shift-comes-from" class="slide level2">
+<h2>Where the shift comes from</h2>
+<div class="columns align-center">
+<div class="column" style="width:55%;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="assets/trion-tube/level_scheme.png" class="quarto-figure quarto-figure-center" style="width:88.0%"></p>
+</figure>
+</div>
+</div><div class="column" style="width:45%;">
+<ul>
+<li><span class="math inline">\Delta_\mathrm{ST}\, d^2 = 77(5)</span> and <span class="math inline">80(5)</span> meV nm²: <span class="math inline">\Delta_\mathrm{ST} \propto 1/d^2</span></li>
+<li>The binding is 4–6 times smaller than <span class="math inline">60/d</span>: the missing part of <span class="math inline">\Delta</span> is in the binding</li>
+<li>Matsunaga et al.&nbsp;(fits to the measured shifts): <span class="math inline">\Delta_\mathrm{ST} = 70/d^2</span> gives 105 / 90 meV, <span class="math inline">E_b = 60/d</span> gives 73 / 68 meV for (7,5) / (7,6)</li>
+</ul>
+</div></div>
+<div class="todo">
+<p><span class="math inline">\Delta_\mathrm{ST}</span> was a calibration target: decide how to present it.</p>
 </div>
 </section>
 <section id="conclusion-and-outlook" class="slide level2">
