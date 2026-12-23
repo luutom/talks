@@ -124,7 +124,10 @@ Absorption against dopant (F$_4$TCNQ) concentration: the bright exciton $E_{11}$
 + Exciton binding of several hundred meV ([Wang et al., Science 308, 838 (2005)](https://www.science.org/doi/10.1126/science.1110265))
 + Trion lines 100–200 meV below $E_{11}$, visible at room temperature
 + The chirality $(n,m)$ fixes the diameter and the gap: trends with $d$ can be tested
-+ The measured shift $\Delta$ of the trion line mixes two effects: how much of it is binding?
+
+:::{.callout-note appearance='simple' icon=false title='Question'}
+The measured shift $\Delta$ of the trion line mixes two effects: how much of it is binding?
+:::
 
 :::
 
