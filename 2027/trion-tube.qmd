@@ -178,7 +178,7 @@ The lattice calculation yields the three levels $E_{11}$, triplet and trion from
 + Ideal rolled graphene, three translational cells, periodic along the axis (one cell highlighted)
 + All carbon atoms simulated: 1308 sites for (7,5), 1524 for (7,6)
 
-## Pariser–Parr–Pople model
+## Tight-binding plus Pariser–Parr–Pople model
 
 :::{.columns}
 
@@ -249,29 +249,44 @@ The doping supplies the carrier. The trion energy is a property of one exciton b
 
 ## Interpolating operators
 
-:::{.columns}
+![](assets/trion-tube/operator_levels.png){width=92% fig-align='center'}
 
-:::{.column width='50%'}
++ Basis: the single-particle levels nearest the gap (HOMO−1 … LUMO+1, orbitals $\pm k$)
++ Hole, exciton and trion operators built from these orbitals; the trion is an electron–hole pair (spin $S_x = 0$ or 1) coupled to a hole into total spin 1/2
++ Projected onto definite quantum numbers: charge, spin, helical momentum and $C_2'$ parity
 
-:::{.todo}
-Figure: the single-particle levels nearest the gap, labelled by helical momentum; the trion operator as one
-electron and two holes in these levels.
+## Operator basis of the charged channel
+
+:::{.columns .align-center}
+
+:::{.column width='56%' style='font-size:0.85em;'}
+
+$$\begin{aligned}
+h_a &= \tilde c_a \\[1.3em]
+T^{S_x}(c,v;e) &= \Big[\big[c^\dagger_c \otimes \tilde c_v\big]^{S_x} \otimes \tilde c_e\Big]^{1/2} \\[1.3em]
+O &= \big(\underbrace{h_{\rm HOMO},\; h_{\rm LUMO}}_{\text{single particle}},\; \underbrace{T_1, \dots, T_n}_{\text{trion}}\big) \\[2.3em]
+C_{ab}(\tau) &= \langle O_a(\tau)\, O_b^\dagger(0)\rangle \\[1.3em]
+C(\tau) &= \begin{pmatrix} C_{hh} & C_{hT} \\ C_{Th} & C_{TT} \end{pmatrix}(\tau)
+\end{aligned}$$
+
+:::
+
+:::{.column width='44%' style='font-size:0.8em;'}
+
++ Channel: one electron removed, momentum of the hole; $a$ runs over the window orbitals
++ $\tilde c_a$: creates a hole in orbital $a$
++ $c$: conduction orbital (empty in the free ground state); $v$, $e$: valence orbitals (occupied) of the two holes
++ $[\,\cdot\otimes\cdot\,]^{S}$: spin coupling to $S$; $S_x = 0, 1$ is the spin of the electron–hole pair
++ Basis: the single-particle and the trion operators of the channel
++ Correlator matrix: blocks hole–hole, hole–trion and trion–trion
++ Generalized eigenvalue problem $C(\tau)\, v_n = \lambda_n\, C(\tau_0)\, v_n$: the lowest state is the hole, the next the trion
+
 :::
 
 :::
 
-:::{.column width='50%'}
-
-+ Built from the single-particle levels nearest the gap
-+ Trion operators: an electron–hole pair (singlet or triplet), coupled to an additional hole
-+ Projected onto definite quantum numbers
-  - charge, spin 1/2
-  - helical momentum along the tube
-  - $C_2'$ parity
-+ Single-hole operators with the same quantum numbers are added to the basis
-
-:::
-
+:::{.callout-note appearance='simple' icon=false title='Production runs'}
+Production runs use a 12-orbital window (HOMO−2 … LUMO+2): 23 operators in the channel of the hole for (7,5), keeping the overlap with the low-lying states on the longer tubes.
 :::
 
 ## Correlators and energies

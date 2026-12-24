@@ -35,7 +35,7 @@
       vertical-align: middle;
     }
   </style>
-  <link rel="stylesheet" href="trion-tube_files/libs/revealjs/dist/theme/quarto-048217e0994ed3f580a48be66c52e135.css">
+  <link rel="stylesheet" href="trion-tube_files/libs/revealjs/dist/theme/quarto-321be18887b56e0c6193444f0d3d0ea1.css">
   <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
   <script>document.addEventListener("DOMContentLoaded", function () {
  var mathElements = document.getElementsByClassName("math");
@@ -360,8 +360,8 @@ Thomas Luu
 <li>All carbon atoms simulated: 1308 sites for (7,5), 1524 for (7,6)</li>
 </ul>
 </section>
-<section id="pariserparrpople-model" class="slide level2">
-<h2>Pariser–Parr–Pople model</h2>
+<section id="tight-binding-plus-pariserparrpople-model" class="slide level2">
+<h2>Tight-binding plus Pariser–Parr–Pople model</h2>
 <div class="columns">
 <div class="column" style="width:55%;">
 <div class="quarto-figure quarto-figure-center">
@@ -446,24 +446,49 @@ Thomas Luu
 </section>
 <section id="interpolating-operators" class="slide level2">
 <h2>Interpolating operators</h2>
-<div class="columns">
-<div class="column" style="width:50%;">
-<div class="todo">
-<p>Figure: the single-particle levels nearest the gap, labelled by helical momentum; the trion operator as one electron and two holes in these levels.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="assets/trion-tube/operator_levels.png" class="quarto-figure quarto-figure-center" style="width:92.0%"></p>
+</figure>
 </div>
-</div><div class="column" style="width:50%;">
 <ul>
-<li>Built from the single-particle levels nearest the gap</li>
-<li>Trion operators: an electron–hole pair (singlet or triplet), coupled to an additional hole</li>
-<li>Projected onto definite quantum numbers
+<li>Basis: the single-particle levels nearest the gap (HOMO−1 … LUMO+1, orbitals <span class="math inline">\pm k</span>)</li>
+<li>Hole, exciton and trion operators built from these orbitals; the trion is an electron–hole pair (spin <span class="math inline">S_x = 0</span> or 1) coupled to a hole into total spin 1/2</li>
+<li>Projected onto definite quantum numbers: charge, spin, helical momentum and <span class="math inline">C_2'</span> parity</li>
+</ul>
+</section>
+<section id="operator-basis-of-the-charged-channel" class="slide level2">
+<h2>Operator basis of the charged channel</h2>
+<div class="columns align-center">
+<div class="column" style="font-size:0.85em;">
+<p><span class="math display">\begin{aligned}
+h_a &amp;= \tilde c_a \\[1.3em]
+T^{S_x}(c,v;e) &amp;= \Big[\big[c^\dagger_c \otimes \tilde c_v\big]^{S_x} \otimes \tilde c_e\Big]^{1/2} \\[1.3em]
+O &amp;= \big(\underbrace{h_{\rm HOMO},\; h_{\rm LUMO}}_{\text{single particle}},\; \underbrace{T_1, \dots, T_n}_{\text{trion}}\big) \\[2.3em]
+C_{ab}(\tau) &amp;= \langle O_a(\tau)\, O_b^\dagger(0)\rangle \\[1.3em]
+C(\tau) &amp;= \begin{pmatrix} C_{hh} &amp; C_{hT} \\ C_{Th} &amp; C_{TT} \end{pmatrix}(\tau)
+\end{aligned}</span></p>
+</div><div class="column" style="font-size:0.8em;">
 <ul>
-<li>charge, spin 1/2</li>
-<li>helical momentum along the tube</li>
-<li><span class="math inline">C_2'</span> parity</li>
-</ul></li>
-<li>Single-hole operators with the same quantum numbers are added to the basis</li>
+<li>Channel: one electron removed, momentum of the hole; <span class="math inline">a</span> runs over the window orbitals</li>
+<li><span class="math inline">\tilde c_a</span>: creates a hole in orbital <span class="math inline">a</span></li>
+<li><span class="math inline">c</span>: conduction orbital (empty in the free ground state); <span class="math inline">v</span>, <span class="math inline">e</span>: valence orbitals (occupied) of the two holes</li>
+<li><span class="math inline">[\,\cdot\otimes\cdot\,]^{S}</span>: spin coupling to <span class="math inline">S</span>; <span class="math inline">S_x = 0, 1</span> is the spin of the electron–hole pair</li>
+<li>Basis: the single-particle and the trion operators of the channel</li>
+<li>Correlator matrix: blocks hole–hole, hole–trion and trion–trion</li>
+<li>Generalized eigenvalue problem <span class="math inline">C(\tau)\, v_n = \lambda_n\, C(\tau_0)\, v_n</span>: the lowest state is the hole, the next the trion</li>
 </ul>
 </div></div>
+<div class="callout callout-note no-icon callout-titled callout-style-simple">
+<div class="callout-body">
+<div class="callout-title">
+<p><strong>Production runs</strong></p>
+</div>
+<div class="callout-content">
+<p>Production runs use a 12-orbital window (HOMO−2 … LUMO+2): 23 operators in the channel of the hole for (7,5), keeping the overlap with the low-lying states on the longer tubes.</p>
+</div>
+</div>
+</div>
 </section>
 <section id="correlators-and-energies" class="slide level2">
 <h2>Correlators and energies</h2>
