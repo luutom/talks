@@ -36,7 +36,7 @@ html-math-method: katex
 
 :::
 
-:::{.column width='50%'}
+:::{.column width='50%' style='font-size:0.85em;'}
 
 [Matsunaga, Matsuda & Kanemitsu, PRL 106, 037404 (2011)](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.106.037404)
 
@@ -48,6 +48,12 @@ html-math-method: katex
 |---|---|---|---|---|
 | (7,5) | 0.82 | 1.18 | 1.00 | ≈ 180 |
 | (7,6) | 0.88 | 1.09 | 0.93 | 155–160 |
+
+:::{.callout-note appearance='simple' icon=false title='Why bound trions are interesting'}
++ Strongly correlated carriers in 1D: many-particle bound states in nanotubes were not understood, biexcitons are not observed
++ Doping controls and switches the optical properties of nanotube devices; a trion is charged and couples to electric fields
++ Relevant for 1D many-body physics and nanoscale devices
+:::
 
 :::
 
