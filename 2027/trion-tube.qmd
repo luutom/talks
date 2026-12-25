@@ -19,6 +19,7 @@ html-math-method: katex
 # figures still to be made; delete each box when it is settled. Figures in assets/trion-tube/:
 # tubes3d.png, tube_cell.png   made by scripts/tube3d.py (geometry from NSL's ppp_tube.py)
 # trion_*.png                  copied from NSL-notes/images (notes figures, E/kappa; to be redrawn for the talk)
+# correlator_grid*.png, gevp_correlators*.png   made by scripts/correlator_grid.py (data in NSL-notes/scripts/trion/scan)
 # trion.png, hmc.png           from the 2026 IAS seminar
 ---
 
@@ -264,8 +265,8 @@ The doping supplies the carrier. The trion energy is a property of one exciton b
 $$\begin{aligned}
 h_a &= \tilde c_a \\[1.3em]
 T^{S_x}(c,v;e) &= \Big[\big[c^\dagger_c \otimes \tilde c_v\big]^{S_x} \otimes \tilde c_e\Big]^{1/2} \\[1.3em]
-O &= \big(\underbrace{h_{\rm HOMO},\; h_{\rm LUMO}}_{\text{single particle}},\; \underbrace{T_1, \dots, T_n}_{\text{trion}}\big) \\[2.3em]
-C_{ab}(\tau) &= \langle O_a(\tau)\, O_b^\dagger(0)\rangle \\[1.3em]
+O &= \big(\underbrace{h_{\rm HOMO}}_{\text{hole}},\; \underbrace{T_1, \dots, T_n}_{\text{trion}}\big) \\[2.3em]
+C_{ab}(\tau) &= \langle O_a^\dagger(\tau)\, O_b(0)\rangle \\[1.3em]
 C(\tau) &= \begin{pmatrix} C_{hh} & C_{hT} \\ C_{Th} & C_{TT} \end{pmatrix}(\tau)
 \end{aligned}$$
 
@@ -273,11 +274,11 @@ C(\tau) &= \begin{pmatrix} C_{hh} & C_{hT} \\ C_{Th} & C_{TT} \end{pmatrix}(\tau
 
 :::{.column width='44%' style='font-size:0.8em;'}
 
-+ Channel: one electron removed, momentum of the hole; $a$ runs over the window orbitals
++ Channel: one electron removed, momentum of the hole
 + $\tilde c_a$: creates a hole in orbital $a$
 + $c$: conduction orbital (empty in the free ground state); $v$, $e$: valence orbitals (occupied) of the two holes
 + $[\,\cdot\otimes\cdot\,]^{S}$: spin coupling to $S$; $S_x = 0, 1$ is the spin of the electron–hole pair
-+ Basis: the single-particle and the trion operators of the channel
++ Basis: the hole and the trion operators of the channel
 + Correlator matrix: blocks hole–hole, hole–trion and trion–trion
 + Generalized eigenvalue problem $C(\tau)\, v_n = \lambda_n\, C(\tau_0)\, v_n$: the lowest state is the hole, the next the trion
 
@@ -286,33 +287,35 @@ C(\tau) &= \begin{pmatrix} C_{hh} & C_{hT} \\ C_{Th} & C_{TT} \end{pmatrix}(\tau
 :::
 
 :::{.callout-note appearance='simple' icon=false title='Production runs'}
-Production runs use a 12-orbital window (HOMO−2 … LUMO+2): 23 operators in the channel of the hole for (7,5), keeping the overlap with the low-lying states on the longer tubes.
+Production runs use a 12-orbital window (HOMO−2 … LUMO+2): 22 operators in the channel of the hole for (7,5), keeping the overlap with the low-lying states on the longer tubes.
 :::
 
 ## Correlators and energies
 
 :::{.columns}
 
-:::{.column width='50%'}
+:::{.column width='52%'}
 
-![](assets/trion-tube/trion_tubes_corr.png){width=100% fig-align='center'}
-
-:::
-
-:::{.column width='50%'}
-
-![](assets/trion-tube/trion_tubes_eeff.png){width=100% fig-align='center'}
+![](assets/trion-tube/correlator_grid_preview.png){width=84% fig-align='center'}
 
 :::
 
+:::{.column width='48%'}
+
+![](assets/trion-tube/gevp_correlators_preview.png){width=78% fig-align='center'}
+
 :::
 
-+ Correlator matrix of all operators in one symmetry channel; generalized eigenvalue problem
-  - lowest state: the hole; next state: the trion level
-+ At late $\tau$ the backward-propagating single particle dominates: included in the fits
+:::
+
+:::{style='font-size:0.85em;'}
++ (7,5), $N_t = 96$: the hole operator and the three trion operators with the largest overlap with the trion
++ All create their state with one electron removed: same charge, spin and momentum, so they mix
++ GEVP of the full matrix: the trion lies 0.04 $\kappa$ below the energy obtained from $T_1$ alone
+:::
 
 :::{.todo}
-Redraw both panels for the talk (one tube per panel, fewer labels).
+Preview figures: off-diagonal correlators and GEVP without $h_{\rm LUMO}$ still to come (Jureca).
 :::
 
 # Results
@@ -341,7 +344,7 @@ Redraw both panels for the talk (one tube per panel, fewer labels).
 :::
 
 :::{.todo}
-Redraw against the diameter, in meV, with the experimental values; preliminary until $N_t$ = 192 and 288 are analysed.
+Redraw against the diameter, in meV, with the experimental values; preliminary until $N_t$ = 192 and 288 are analysed and the GEVP is redone without $h_{\rm LUMO}$ (these numbers still include it).
 :::
 
 ## Systematic checks
