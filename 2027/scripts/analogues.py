@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exciton <-> pion <-> positronium and trion <-> nucleon <-> Ps^- icons for trion-tube.qmd (style of the 2026 IAS seminar's nucleon.png).
+"""Exciton <-> meson <-> positronium and trion <-> nucleon <-> Ps^- icons for trion-tube.qmd (style of the 2026 IAS seminar's nucleon.png).
 
 Filled spheres are particles (electron, quark), open rings are antiparticles (hole, antiquark); arrows are spins.
 
@@ -75,7 +75,7 @@ def main():
     bag(ax, xl, yt, BAG_TUBE, [(*two[0], ELECTRON, True, False), (*two[1], HOLE, False, True)],
         "exciton", "electron + hole, spin 0 or 1")
     bag(ax, xr, yt, BAG_QCD, [(*two[0], QUARKS["b"], True, False), (*two[1], QUARKS["b"], False, True)],
-        "pion", "quark + antiquark, spin 0")
+        "meson", "quark + antiquark, spin 0 or 1")
     bag(ax, xl, yb, BAG_TUBE, [(*three[0], HOLE, True, True), (*three[1], ELECTRON, False, False),
                                (*three[2], HOLE, False, True)],
         "trion X$^+$", "electron + 2 holes, spin 1/2")
