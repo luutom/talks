@@ -1,15 +1,16 @@
-"""Preliminary level scheme of the trion measurement (slide 5): energies relative to the bright exciton E11, in meV.
-Values from the lattice results (N_t = 96, three cells; Systematic-checks slide); experiment from Matsunaga et al."""
+"""Level scheme of the trion measurement (slide "Where the shift comes from"): energies relative to the bright exciton
+E11, in meV. Lattice values: three cells, mean over N_t, GEVP without h_LUMO (NSL-notes, scan/prod_results.md, 2026-12-28;
+trion_tubes.py); experiment from Matsunaga et al."""
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 # tube: (Delta_ST, err, binding, err, Delta, err, measured Delta label, measured Delta (low, high), free threshold, err)
-# free threshold: hole + free electron-hole pair, 2 E_h - E11 above E11 (E_h = 0.2628(8), 0.2414(8) kappa;
-# E11 = 0.450(3), 0.418(2) kappa; kappa = 2700 meV; scan/prod_results.md)
+# free threshold: hole + free electron-hole pair, 2 E_h - E11 above E11 (E_h = 0.2614(5), 0.2409(5) kappa;
+# E11 = 0.4471(15), 0.4165(15) kappa; kappa = 2700 meV)
 tubes = {
-    "(7,5)": (115, 8, 12, 1, 127, 8, "measured ≈ 180", (180, 180), 204, 9),
-    "(7,6)": (103, 7, 17, 1, 119, 7, "measured 155–160", (155, 160), 175, 9),
+    "(7,5)": (104, 4, 23, 1, 127, 4, "measured ≈ 180", (180, 180), 204, 5),
+    "(7,6)": (95, 4, 21, 1, 116, 4, "measured 155–160", (155, 160), 176, 5),
 }
 BLUE, RED, GREY = "#1f4e8c", "#bb2244", "#52606d"
 
@@ -49,7 +50,7 @@ axes[0].set_ylabel("energy relative to $E_{11}$ (meV)", fontsize=12)
 axes[0].set_ylim(-220, 245)
 axes[1].tick_params(left=False)
 axes[1].spines["left"].set_visible(False)
-fig.text(0.5, 0.01, "lattice results, preliminary ($N_t = 96$, three cells); brackets: statistical error", ha="center",
+fig.text(0.5, 0.01, "lattice results: three cells, mean over $N_t$; brackets: statistical error", ha="center",
          fontsize=9, color=GREY)
 fig.tight_layout(rect=(0, 0.04, 1, 1))
 fig.savefig("../assets/trion-tube/level_scheme.png", dpi=200)

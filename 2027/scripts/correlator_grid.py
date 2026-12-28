@@ -12,12 +12,11 @@ operators with the largest overlap with the trion state (0.70, 0.44, 0.29):
 All four create their state forward in tau. h_LUMO does not (there is no electron to remove from the LUMO): its
 correlator is that of h_HOMO mirrored, C(beta - tau); it is left out of the grid and of the GEVP.
 Left: |C_ab(tau)| as measured, in steps of tau kappa = 1, points above 3 sigma, from data/<point>/trion_matrix.npz
-(NSL-notes/scripts/trion/scan/fetch_matrix.sh). Right: v_n^+ C(tau) v_n of the two lowest states of the GEVP without
-h_LUMO, partners k and -k averaged, with the forward + backward fits of trion_fit.py; effective energies over
+(NSL-notes/scripts/trion/scan/fetch_matrix.sh). Right: v_n^+ C(tau) v_n of the two lowest states of the GEVP
+(trion_proj.npz), partners k and -k averaged, with the forward + backward fits of trion_fit.py; effective energies over
 0.5/kappa, with T_1 alone for comparison.
-Without trion_matrix.npz: the diagonal panels are complete (trion_proj.npz), the off-diagonal ones hold only
-tau kappa = 0.5 and 1 (they follow from the GEVP vectors), the right side is the GEVP with h_LUMO; both figures are
-marked and written as *_preview.png.
+Without trion_matrix.npz the off-diagonal panels hold only tau kappa = 0.5 and 1 (they follow from the GEVP vectors), and
+the left figure is marked and written as correlator_grid_preview.png.
 """
 import argparse
 import os
@@ -103,13 +102,13 @@ def matrix(point):
     return tau, m, e, False
 
 
-def gevp(point, full):
+def gevp(point):
     """the two projected correlators with their fits (top) and effective energies (bottom)"""
-    D = tf.load(point, lumo=not full)
+    D = tf.load(point)
     tau, beta, dl = D["tau"], D["beta"], D["delta"]
-    hole = tf.fit_jk(D["P"][:, :, 0], tau, beta, (2, 22), ("f", "bs"))
+    hole = tf.fit_jk(D["P"][:, :, 0], tau, beta, tf.WIN, ("f", "bs"))
     Eh = (hole["E"], hole["Ej"])
-    trion = tf.fit_jk(D["P"][:, :, 1], tau, beta, (2, 22), ("f", "bs", "bp"), Eh)
+    trion = tf.fit_jk(D["P"][:, :, 1], tau, beta, tf.WIN, ("f", "bs", "bp"), Eh)
     d = np.load(os.path.join(SCAN, "data", point, "trion_proj.npz"))
     T1 = np.mean([d[f"{s}__diag"][:, :, d[f"{s}__labels"].tolist().index(o)] for s in D["channel"].split("+")
                   for o in (OPS[NH][0], PARTNER_T1) if o in d[f"{s}__labels"]], axis=0).astype(float)
@@ -136,14 +135,17 @@ def gevp(point, full):
             a0.errorbar(tau[::step], c[::step], e[::step], label=name, zorder=3, **kw)
             g = tf.model(r, tau, beta, None if r is hole else Eh[0]).sum(axis=1)
             a1.plot(q[q <= 12.05], (np.log(g[:-m] / g[m:]) / (m * dl))[q <= 12.05], color=INK, lw=1, zorder=1)
-    a0.set_yscale("log"); a0.set_xlim(0, beta); a0.set_ylim(0.4 * D["P"][:, :, :2].mean(axis=0).clip(1e-6).min(), 3); a0.legend(fontsize=10.5, loc="upper right")
+    a0.set_yscale("log"); a0.set_xlim(0, beta); a0.set_ylim(1e-6, 3); h, n = a0.get_legend_handles_labels()
+    order = sorted(range(len(n)), key=lambda i: "fits" in n[i])                        # the longest entry last, clear of the data
+    a0.legend([h[i] for i in order], [n[i] for i in order], fontsize=10.5, loc="lower left", labelspacing=0.3)
     a0.set_title("GEVP-projected correlators", loc="left", fontsize=13, color=INK); a0.set_xticks(range(0, 25, 4))
     a1.set_title("Effective energies E / κ", loc="left", fontsize=13, color=INK)
     a1.set_xlim(0, 12); a1.set_ylim(0, 1.2); a1.set_xlabel("τκ", color=INK); a1.legend(fontsize=10.5, loc="upper right", labelspacing=0.3, borderpad=0.1)
     for ax in (a0, a1):
         ax.tick_params(labelsize=11)
-    if not full:
-        fig.text(0.02, 0.022, "preview: GEVP still with $h_{\\rm LUMO}$", ha="left", va="center", fontsize=9, color=RED)
+    one = tf.fit_jk(T1, tau, beta, tf.WIN, ("f", "bs", "bp"), Eh)              # the same fit for T_1 alone
+    print(f"T_1 alone: E = {one['E']:.4f}({tf.jk_err(one['Ej']):.4f}), above the GEVP by {one['E'] - trion['E']:.4f}"
+          f"({tf.jk_err(one['Ej'] - trion['Ej']):.4f}) kappa, chi2/dof {one['chi2dof']:.2f}")
     print(f"{point}: E_h = {hole['E']:.4f}({tf.jk_err(hole['Ej']):.4f}), E_T = {trion['E']:.4f}({tf.jk_err(trion['Ej']):.4f}) kappa,"
           f" chi2/dof {hole['chi2dof']:.2f}, {trion['chi2dof']:.2f}")
     return fig
@@ -157,7 +159,7 @@ def main():
     tau, m, e, full = matrix(a.point)
     f = grid(tau, m, e, [n for _, n in OPS], r"Correlator matrix  $|C_{ab}(\tau)|$", max(1, round(1 / tau[1])),
              None if full else "preview: off-diagonals only at τκ = 0.5 and 1")
-    for fig, name in ((f, "correlator_grid" + ("" if full else "_preview")), (gevp(a.point, full), "gevp_correlators" + ("" if full else "_preview"))):
+    for fig, name in ((f, "correlator_grid" + ("" if full else "_preview")), (gevp(a.point), "gevp_correlators")):
         out = os.path.join(a.out, name + ".png")
         fig.savefig(out, dpi=200, facecolor="white")
         print("wrote", os.path.normpath(out))

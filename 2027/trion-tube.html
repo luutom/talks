@@ -496,13 +496,13 @@ C(\tau) &amp;= \begin{pmatrix} C_{hh} &amp; C_{hT} \\ C_{Th} &amp; C_{TT} \end{p
 <div class="column" style="width:52%;">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="assets/trion-tube/correlator_grid_preview.png" class="quarto-figure quarto-figure-center" style="width:84.0%"></p>
+<p><img data-src="assets/trion-tube/correlator_grid.png" class="quarto-figure quarto-figure-center" style="width:94.0%"></p>
 </figure>
 </div>
 </div><div class="column" style="width:48%;">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="assets/trion-tube/gevp_correlators_preview.png" class="quarto-figure quarto-figure-center" style="width:78.0%"></p>
+<p><img data-src="assets/trion-tube/gevp_correlators.png" class="quarto-figure quarto-figure-center" style="width:86.0%"></p>
 </figure>
 </div>
 </div></div>
@@ -510,11 +510,8 @@ C(\tau) &amp;= \begin{pmatrix} C_{hh} &amp; C_{hT} \\ C_{Th} &amp; C_{TT} \end{p
 <ul>
 <li>(7,5), <span class="math inline">N_t = 96</span>: the hole operator and the three trion operators with the largest overlap with the trion</li>
 <li>All create their state with one electron removed: same charge, spin and momentum, so they mix</li>
-<li>GEVP of the full matrix: the trion lies 0.04 <span class="math inline">\kappa</span> below the energy obtained from <span class="math inline">T_1</span> alone</li>
+<li>GEVP of the full matrix: the trion lies 0.03 <span class="math inline">\kappa</span> below the energy obtained from <span class="math inline">T_1</span> alone</li>
 </ul>
-</div>
-<div class="todo">
-<p>Preview figures: off-diagonal correlators and GEVP without <span class="math inline">h_{\rm LUMO}</span> still to come (Jureca).</p>
 </div>
 </section></section>
 <section>
@@ -535,18 +532,18 @@ C(\tau) &amp;= \begin{pmatrix} C_{hh} &amp; C_{hT} \\ C_{Th} &amp; C_{TT} \end{p
 <ul>
 <li>Trion level below the hole plus the lowest triplet
 <ul>
-<li>(7,5): 12(1) meV</li>
-<li>(7,6): 17(1) meV</li>
+<li>(7,5): 23(1) meV</li>
+<li>(7,6): 21(1) meV</li>
 </ul></li>
 <li>Shift <span class="math inline">\Delta = E_{11} - \omega_T</span>
 <ul>
-<li>(7,5): 127(8) meV (measured ≈ 180)</li>
-<li>(7,6): 119(7) meV (measured 155–160)</li>
+<li>(7,5): 127(4) meV (measured ≈ 180)</li>
+<li>(7,6): 116(4) meV (measured 155–160)</li>
 </ul></li>
 </ul>
 </div></div>
 <div class="todo">
-<p>Redraw against the diameter, in meV, with the experimental values; preliminary until <span class="math inline">N_t</span> = 192 and 288 are analysed and the GEVP is redone without <span class="math inline">h_{\rm LUMO}</span> (these numbers still include it).</p>
+<p>Redraw against the diameter, in meV, with the experimental values. Still to come: (7,6) at <span class="math inline">N_t</span> = 288.</p>
 </div>
 </section>
 <section id="systematic-checks" class="slide level2">
@@ -556,19 +553,19 @@ C(\tau) &amp;= \begin{pmatrix} C_{hh} &amp; C_{hT} \\ C_{Th} &amp; C_{TT} \end{p
 <p><strong>Time step</strong></p>
 <p><img data-src="assets/trion-tube/trion_nt_compare.png" style="width:100.0%"></p>
 <ul>
-<li>(7,5), <span class="math inline">N_t = 144</span> against 96: every level lower by <span class="math inline">(1</span>–<span class="math inline">4)\cdot10^{-3}\,\kappa</span>, each within <span class="math inline">2\sigma</span></li>
-<li>Binding 15(2) and 12(1) meV; <span class="math inline">\Delta</span> 120(8) and 127(8) meV</li>
+<li>(7,5), <span class="math inline">N_t = 96</span> to 288: no dependence on the time step in any level</li>
+<li>Binding between 22(1) and 23(1) meV; (7,6): 22(1), 21(1) and 19(1) meV at <span class="math inline">N_t</span> = 96, 144 and 192</li>
 </ul>
 </div><div class="column" style="width:45%;">
 <p><strong>Tube length</strong></p>
 <p><img data-src="assets/trion-tube/trion_cells.png" style="width:90.0%"></p>
 <ul>
-<li>Binding: (7,5) 12 meV at 8.9 and 13.3 nm; (7,6) 23(2) meV at 9.6 nm, 17(1) at 14.4 nm</li>
+<li>Binding: (7,5) 25(2) meV at 8.9 nm, 22(1) at 13.3 nm; (7,6) 24(1) meV at 9.6 nm, 22(1) at 14.4 nm</li>
 <li>Periodic images lower bound states, the trion most; <span class="math inline">\Delta</span> unchanged</li>
 </ul>
 </div></div>
 <div class="todo">
-<p>Add <span class="math inline">N_t</span> = 192, 288 (continuum); four cells? Redraw both figures.</p>
+<p>Still to come: (7,6) at <span class="math inline">N_t</span> = 288, and four cells of both tubes. Redraw both figures.</p>
 </div>
 </section>
 <section id="where-the-shift-comes-from" class="slide level2">
@@ -582,8 +579,8 @@ C(\tau) &amp;= \begin{pmatrix} C_{hh} &amp; C_{hT} \\ C_{Th} &amp; C_{TT} \end{p
 </div>
 </div><div class="column" style="width:45%;">
 <ul>
-<li><span class="math inline">\Delta_\mathrm{ST}\, d^2 = 77(5)</span> and <span class="math inline">80(5)</span> meV nm²: <span class="math inline">\Delta_\mathrm{ST} \propto 1/d^2</span></li>
-<li>The binding is 4–6 times smaller than <span class="math inline">60/d</span>: the missing part of <span class="math inline">\Delta</span> is in the binding</li>
+<li><span class="math inline">\Delta_\mathrm{ST}\, d^2 = 69(3)</span> and <span class="math inline">74(3)</span> meV nm²: <span class="math inline">\Delta_\mathrm{ST} \propto 1/d^2</span></li>
+<li>The binding is 3 times smaller than <span class="math inline">60/d</span>: the missing part of <span class="math inline">\Delta</span> is in the binding</li>
 <li>Matsunaga et al.&nbsp;(fits to the measured shifts): <span class="math inline">\Delta_\mathrm{ST} = 70/d^2</span> gives 105 / 90 meV, <span class="math inline">E_b = 60/d</span> gives 73 / 68 meV for (7,5) / (7,6)</li>
 </ul>
 </div></div>
@@ -595,8 +592,8 @@ C(\tau) &amp;= \begin{pmatrix} C_{hh} &amp; C_{hT} \\ C_{Th} &amp; C_{TT} \end{p
 <h2>Conclusion and outlook</h2>
 <ul>
 <li>To our knowledge, the first atomistic lattice calculation of trions in carbon nanotubes</li>
-<li>X<span class="math inline">^+</span> is bound in (7,5) and (7,6), 12–17 meV below the hole plus triplet threshold</li>
-<li>The calculated shift is 120–130 meV against 155–180 meV measured; the difference lies in the trion binding</li>
+<li>X<span class="math inline">^+</span> is bound in (7,5) and (7,6), 21–23 meV below the hole plus triplet threshold</li>
+<li>The calculated shift is 116–127 meV against 155–180 meV measured; the difference lies in the trion binding</li>
 <li>Outlook
 <ul>
 <li>continuum limit and tube length</li>
@@ -605,7 +602,7 @@ C(\tau) &amp;= \begin{pmatrix} C_{hh} &amp; C_{hT} \\ C_{Th} &amp; C_{TT} \end{p
 </ul></li>
 </ul>
 <div class="todo">
-<p>Final wording once the <span class="math inline">N_t</span> extrapolation is in.</p>
+<p>Final wording once (7,6) at <span class="math inline">N_t</span> = 288 and four cells are in.</p>
 </div>
 
 </section></section>
