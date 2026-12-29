@@ -19,7 +19,8 @@ html-math-method: katex
 # figures still to be made; delete each box when it is settled. Figures in assets/trion-tube/:
 # tubes3d.png, tube_cell.png   made by scripts/tube3d.py (geometry from NSL's ppp_tube.py)
 # trion_*.png                  copied from NSL-notes/images (notes figures, E/kappa; to be redrawn for the talk)
-# correlator_grid.png, gevp_correlators.png   made by scripts/correlator_grid.py (data in NSL-notes/scripts/trion/scan)
+# correlator_2x2.png, gevp_correlators.png   made by scripts/correlator_grid.py (data in NSL-notes/scripts/trion/scan);
+# correlator_grid.png          the 4 x 4 version with |C_ab| shown until 2026-12-29 (--modulus)
 # trion.png, hmc.png           from the 2026 IAS seminar
 ---
 
@@ -296,7 +297,7 @@ Production runs use a 12-orbital window (HOMO−2 … LUMO+2): 22 operators in t
 
 :::{.column width='52%'}
 
-![](assets/trion-tube/correlator_grid.png){width=94% fig-align='center'}
+![](assets/trion-tube/correlator_2x2.png){width=94% fig-align='center'}
 
 :::
 
@@ -309,8 +310,9 @@ Production runs use a 12-orbital window (HOMO−2 … LUMO+2): 22 operators in t
 :::
 
 :::{style='font-size:0.85em;'}
-+ (7,5), $N_t = 96$: the hole operator and the three trion operators with the largest overlap with the trion
-+ All create their state with one electron removed: same charge, spin and momentum, so they mix
++ (7,5), $N_t = 96$: the hole operator and $T_1$, the trion operator with the largest overlap with the trion
++ Both create their state with one electron removed: same charge, spin and momentum, so they mix
++ The full analysis uses all 22 operators of the channel and averages over symmetry-related correlators ($C_{ab}$ and $C_{ba}^*$, momenta $k$ and $-k$)
 + GEVP of the full matrix: the trion lies 0.03 $\kappa$ below the energy obtained from $T_1$ alone
 :::
 
