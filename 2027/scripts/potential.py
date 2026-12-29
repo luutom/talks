@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Ohno potential of the production model (U = 6.74 eV, eps = 4.5) for trion-tube.qmd, slide "Pariser-Parr-Pople model".
+"""Ohno potential of the production model (U = 6.57 eV, eps = 4.62 at kappa = 2.63 eV) for trion-tube.qmd, slide "Pariser-Parr-Pople model".
 
 V(r) = U / sqrt(1 + (eps U r / e^2)^2) (NSL::PPP::offDiagonal, 'ohno'), shown in units of kappa against the distance,
 with the unscreened e^2/r, the screened asymptote e^2/(eps r) and the Hubbard limit (U on site, nothing off site).
@@ -18,7 +18,8 @@ import matplotlib.pyplot as plt
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "assets", "trion-tube", "trion_potential_prod.png")
 
-KAPPA, U_EV, EPS, ACC = 2.7, 6.74, 4.5, 1.42       # eV, eV, -, Angstrom
+KAPPA, ACC = 2.63, 1.42                             # eV, Angstrom
+U_EV, EPS = 6.74 * KAPPA / 2.7, 4.5 * 2.7 / KAPPA    # the runs fix U / kappa and U eps (6.74 eV and 4.5 at kappa = 2.7 eV)
 E2 = 14.399645                                      # e^2/(4 pi eps0), eV Angstrom
 BLUE, RED, GREY, INK, GOLD = "#1f6fd1", "#bb2244", "#52606d", "#1f2933", "#e8a317"
 

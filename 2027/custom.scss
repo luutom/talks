@@ -59,6 +59,7 @@ $presentation-font-size-root: 30px;
 }
 .reveal .slides section.level2 > .columns { width: 100%; }
 .reveal .slides section.level2 img { height: auto; }
+.reveal .slides section.level2 img.full { max-width: 100%; margin: 0; }   /* the whole width; reveal stops at 95% */
 
 .reveal .columns { display: flex; align-items: center; gap: 1em; }
 

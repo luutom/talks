@@ -1,16 +1,16 @@
 """Level scheme of the trion measurement (slide "Where the shift comes from"): energies relative to the bright exciton
-E11, in meV. Lattice values: three cells, mean over N_t, GEVP without h_LUMO (NSL-notes, scan/prod_results.md, 2026-12-28;
-trion_tubes.py); experiment from Matsunaga et al."""
+E11, in meV. Lattice values: three cells, mean over N_t, GEVP without h_LUMO (NSL-notes, scan/prod_results.md, 2026-12-29;
+trion_tubes.py), kappa = 2.63 eV as in the whole talk (values printed by results_wide.py); experiment from Matsunaga et al."""
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 # tube: (Delta_ST, err, binding, err, Delta, err, measured Delta label, measured Delta (low, high), free threshold, err)
-# free threshold: hole + free electron-hole pair, 2 E_h - E11 above E11 (E_h = 0.2614(5), 0.2409(5) kappa;
-# E11 = 0.4471(15), 0.4165(15) kappa; kappa = 2700 meV)
+# free threshold: hole + free electron-hole pair, 2 E_h - E11 above E11 (E_h = 0.2614(5), 0.2408(4) kappa;
+# E11 = 0.4471(15), 0.4171(13) kappa; kappa = 2630 meV)
 tubes = {
-    "(7,5)": (104, 4, 23, 1, 127, 4, "measured ≈ 180", (180, 180), 204, 5),
-    "(7,6)": (95, 4, 21, 1, 116, 4, "measured 155–160", (155, 160), 176, 5),
+    "(7,5)": (101, 4, 22, 1, 123, 3, "measured ≈ 180", (180, 180), 199, 5),
+    "(7,6)": (94, 3, 21, 1, 114, 3, "measured 155–160", (155, 160), 170, 4),
 }
 BLUE, RED, GREY = "#1f4e8c", "#bb2244", "#52606d"
 
