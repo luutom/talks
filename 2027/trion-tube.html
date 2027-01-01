@@ -604,7 +604,7 @@ C(\tau) &amp;= \begin{pmatrix} C_{hh} &amp; C_{hT} \\ C_{Th} &amp; C_{TT} \end{p
 </div><div class="column" style="width:45%;">
 <ul>
 <li><span class="math inline">\Delta_\mathrm{ST}\, d^2 = 68(2)</span> and <span class="math inline">73(3)</span> meV nm²: <span class="math inline">\Delta_\mathrm{ST} \propto 1/d^2</span></li>
-<li>The binding is 3 times smaller than <span class="math inline">60/d</span>: the missing part of <span class="math inline">\Delta</span> is in the binding</li>
+<li>The binding is 3 times smaller than <span class="math inline">60/d</span>: with <span class="math inline">\Delta_\mathrm{ST} = 70/d^2</span>, the missing part of <span class="math inline">\Delta</span> is in the binding</li>
 <li>Matsunaga et al.&nbsp;(fits to the measured shifts): <span class="math inline">\Delta_\mathrm{ST} = 70/d^2</span> gives 105 / 90 meV, <span class="math inline">E_b = 60/d</span> gives 73 / 68 meV for (7,5) / (7,6)</li>
 </ul>
 </div></div>
@@ -612,12 +612,94 @@ C(\tau) &amp;= \begin{pmatrix} C_{hh} &amp; C_{hT} \\ C_{Th} &amp; C_{TT} \end{p
 <p><span class="math inline">\Delta_\mathrm{ST}</span> was a calibration target: decide how to present it.</p>
 </div>
 </section>
+<section id="can-another-interaction-explain-the-shift" class="slide level2">
+<h2>Can another interaction explain the shift?</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="assets/trion-tube/vr_fit.png" class="full quarto-figure quarto-figure-center" style="width:100.0%"></p>
+</figure>
+</div>
+<div class="columns align-top" style="font-size:0.9em;">
+<div class="column" style="width:50%;">
+<ul>
+<li>Exciton binding of (7,5) with the Ohno interaction: 199(5) meV; two-photon measurement: 390 meV (<a href="https://doi.org/10.1021/nl0518122">Dukovic et al., Nano Lett. 5, 2314 (2005)</a>)</li>
+<li>The function <span class="math inline">V(r)</span> is fitted to <span class="math inline">E_{11}</span> and the exciton binding of both tubes, with about 23 000 trial potentials</li>
+</ul>
+</div><div class="column" style="width:50%;">
+<ul>
+<li>Energies of a trial potential: mean field, times a correction learned from 12 QMC ensembles with 9 potentials (Gaussian process)</li>
+<li>Test: energies predicted for a new potential before its simulation; QMC agrees within 1.5 standard errors</li>
+</ul>
+</div></div>
+</section>
+<section id="the-excitons-determine-the-trion-binding" class="slide level2">
+<h2>The excitons determine the trion binding</h2>
+<div class="columns" style="font-size:0.95em;">
+<div class="column" style="width:64%;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="assets/trion-tube/vr_plane.png" class="full quarto-figure quarto-figure-center" style="width:100.0%"></p>
+</figure>
+</div>
+<p><span class="credit">Long (7,5) tube, length dependence from mean field (tested with QMC up to 17.8 nm); Ohno: three cells</span></p>
+</div><div class="column" style="width:36%;">
+<ul>
+<li>Trion binding for the potentials that reproduce the excitons
+<ul>
+<li>26(6) meV in both tubes</li>
+<li>at most 41(6) meV</li>
+</ul></li>
+<li><span class="math inline">\Delta_\mathrm{ST}</span> is not determined by <span class="math inline">E_{11}</span> and the exciton binding</li>
+<li>The measured <span class="math inline">\Delta</span> requires
+<ul>
+<li><span class="math inline">\Delta_\mathrm{ST} = 147(9)</span> meV in (7,5)</li>
+<li><span class="math inline">\Delta_\mathrm{ST} = 136(8)</span> meV in (7,6)</li>
+</ul></li>
+</ul>
+<div class="callout callout-note no-icon callout-titled callout-style-simple">
+<div class="callout-body">
+<div class="callout-title">
+<p><strong>Key point</strong></p>
+</div>
+<div class="callout-content">
+<p>In this model the measured shift requires a larger singlet–triplet splitting than published, not a stronger trion binding.</p>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="one-interaction-for-the-excitons-and-the-trion-line" class="slide level2">
+<h2>One interaction for the excitons and the trion line</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="assets/trion-tube/vr_levels.png" class="full quarto-figure quarto-figure-center" style="width:100.0%"></p>
+</figure>
+</div>
+<div class="columns align-top" style="font-size:0.85em;">
+<div class="column" style="width:50%;">
+<ul>
+<li>One <span class="math inline">V(r)</span>, fitted to <span class="math inline">E_{11}</span>, the exciton binding and <span class="math inline">\Delta</span> of both tubes, reproduces all of them (<span class="math inline">\kappa = 2.73(3)</span> eV)</li>
+<li>The trion level follows the triplet: its binding is 20(2) meV</li>
+</ul>
+</div><div class="column" style="width:50%;">
+<ul>
+<li>Not fitted: <span class="math inline">\Delta_\mathrm{ST} = 157(6)</span> and <span class="math inline">144(6)</span> meV, above the published values</li>
+<li>A direct measurement of <span class="math inline">\Delta_\mathrm{ST}</span> would test the model; a smaller value points to missing physics, e.g.&nbsp;dynamical screening</li>
+</ul>
+</div></div>
+<div class="todo">
+<p>Values after 12 QMC runs. Update when the run for the largest trion binding (V05) is finished.</p>
+</div>
+</section>
 <section id="conclusion-and-outlook" class="slide level2">
 <h2>Conclusion and outlook</h2>
 <ul>
 <li>To our knowledge, the first atomistic lattice calculation of trions in carbon nanotubes</li>
 <li>X<span class="math inline">^+</span> is bound in (7,5) and (7,6), 21–22 meV below the hole plus triplet threshold</li>
-<li>The calculated shift is 114–123 meV against 155–180 meV measured; the difference lies in the trion binding</li>
+<li>With the Ohno interaction the calculated shift is 114–123 meV against 155–180 meV measured</li>
+<li>One fitted <span class="math inline">V(r)</span> reproduces <span class="math inline">E_{11}</span>, the exciton binding and the trion line of both tubes</li>
+<li>No potential that reproduces the excitons binds the trion by more than 41(6) meV</li>
+<li>The measured shift therefore requires <span class="math inline">\Delta_\mathrm{ST} = 147(9)</span> meV in (7,5) and 136(8) meV in (7,6), more than published</li>
 <li>Outlook
 <ul>
 <li>continuum limit and tube length</li>

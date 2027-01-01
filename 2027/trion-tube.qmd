@@ -22,6 +22,8 @@ html-math-method: katex
 # trion_tubes_wide.png, trion_nt_wide.png, trion_cells_talk.png   made by scripts/results_wide.py (the notes' trion_tubes,
 #                              trion_nt_compare and trion_cells in the format of the slides)
 # kappa = 2.63 eV in the whole talk since 2026-12-29 (notes: 2.7 eV); results_wide.py prints the values in meV
+# vr_fit.png, vr_plane.png, vr_levels.png   slides 22 to 24 (V(r), since 2027-01-01), made by scripts/fitted_potential.py (fit: NSL-notes,
+#                              scripts/trion/learned_potential; kappa is fitted there, 2.73(3) eV for the fitted V(r))
 # correlator_2x2.png, gevp_correlators.png   made by scripts/correlator_grid.py (data in NSL-notes/scripts/trion/scan);
 # correlator_grid.png          the 4 x 4 version with |C_ab| shown until 2026-12-29 (--modulus)
 # trion.png, hmc.png           from the 2026 IAS seminar
@@ -401,7 +403,7 @@ Still to come: four cells of both tubes. Redraw the figure.
 :::{.column width='45%'}
 
 + $\Delta_\mathrm{ST}\, d^2 = 68(2)$ and $73(3)$ meV nm²: $\Delta_\mathrm{ST} \propto 1/d^2$
-+ The binding is 3 times smaller than $60/d$: the missing part of $\Delta$ is in the binding
++ The binding is 3 times smaller than $60/d$: with $\Delta_\mathrm{ST} = 70/d^2$, the missing part of $\Delta$ is in the binding
 + Matsunaga et al. (fits to the measured shifts): $\Delta_\mathrm{ST} = 70/d^2$ gives 105 / 90 meV, $E_b = 60/d$ gives 73 / 68 meV for (7,5) / (7,6)
 
 :::
@@ -412,11 +414,92 @@ Still to come: four cells of both tubes. Redraw the figure.
 $\Delta_\mathrm{ST}$ was a calibration target: decide how to present it.
 :::
 
+## Can another interaction explain the shift?
+
+![](assets/trion-tube/vr_fit.png){.full width=100% fig-align='center'}
+
+:::{.columns .align-top style='font-size:0.9em;'}
+
+:::{.column width='50%'}
+
++ Exciton binding of (7,5) with the Ohno interaction: 199(5) meV; two-photon measurement: 390 meV ([Dukovic et al., Nano Lett. 5, 2314 (2005)](https://doi.org/10.1021/nl0518122))
++ The function $V(r)$ is fitted to $E_{11}$ and the exciton binding of both tubes, with about 23 000 trial potentials
+
+:::
+
+:::{.column width='50%'}
+
++ Energies of a trial potential: mean field, times a correction learned from 12 QMC ensembles with 9 potentials (Gaussian process)
++ Test: energies predicted for a new potential before its simulation; QMC agrees within 1.5 standard errors
+
+:::
+
+:::
+
+## The excitons determine the trion binding
+
+:::{.columns style='font-size:0.95em;'}
+
+:::{.column width='64%'}
+
+![](assets/trion-tube/vr_plane.png){.full width=100% fig-align='center'}
+
+[Long (7,5) tube, length dependence from mean field (tested with QMC up to 17.8 nm); Ohno: three cells]{.credit}
+
+:::
+
+:::{.column width='36%'}
+
++ Trion binding for the potentials that reproduce the excitons
+  - 26(6) meV in both tubes
+  - at most 41(6) meV
++ $\Delta_\mathrm{ST}$ is not determined by $E_{11}$ and the exciton binding
++ The measured $\Delta$ requires
+  - $\Delta_\mathrm{ST} = 147(9)$ meV in (7,5)
+  - $\Delta_\mathrm{ST} = 136(8)$ meV in (7,6)
+
+:::{.callout-note appearance='simple' icon=false title='Key point'}
+In this model the measured shift requires a larger singlet–triplet splitting than published, not a stronger trion binding.
+:::
+
+:::
+
+:::
+
+## One interaction for the excitons and the trion line
+
+![](assets/trion-tube/vr_levels.png){.full width=100% fig-align='center'}
+
+:::{.columns .align-top style='font-size:0.85em;'}
+
+:::{.column width='50%'}
+
++ One $V(r)$, fitted to $E_{11}$, the exciton binding and $\Delta$ of both tubes, reproduces all of them ($\kappa = 2.73(3)$ eV)
++ The trion level follows the triplet: its binding is 20(2) meV
+
+:::
+
+:::{.column width='50%'}
+
++ Not fitted: $\Delta_\mathrm{ST} = 157(6)$ and $144(6)$ meV, above the published values
++ A direct measurement of $\Delta_\mathrm{ST}$ would test the model; a smaller value points to missing physics, e.g. dynamical screening
+
+:::
+
+:::
+
+:::{.todo}
+Values after 12 QMC runs. Update when the run for the largest trion binding (V05) is finished.
+:::
+
 ## Conclusion and outlook
 
 + To our knowledge, the first atomistic lattice calculation of trions in carbon nanotubes
 + X$^+$ is bound in (7,5) and (7,6), 21–22 meV below the hole plus triplet threshold
-+ The calculated shift is 114–123 meV against 155–180 meV measured; the difference lies in the trion binding
++ With the Ohno interaction the calculated shift is 114–123 meV against 155–180 meV measured
++ One fitted $V(r)$ reproduces $E_{11}$, the exciton binding and the trion line of both tubes
++ No potential that reproduces the excitons binds the trion by more than 41(6) meV
++ The measured shift therefore requires $\Delta_\mathrm{ST} = 147(9)$ meV in (7,5) and 136(8) meV in (7,6), more than published
 + Outlook
   - continuum limit and tube length
   - more chiralities, e.g. (6,5), for the diameter dependence

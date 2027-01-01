@@ -2,7 +2,7 @@
 """Figures of the slides "The trion is bound in both tubes" (18), "Systematic checks: time step" (19) and "tube length" (20).
 
     python3 results_wide.py [--out ../assets/trion-tube]      -> trion_tubes_wide.png, trion_nt_wide.png, trion_cells_talk.png (10 s)
-                                                                 and, on stdout, the values in meV quoted on slides 18 to 22
+                                                                 and, on stdout, the values in meV quoted on slides 18 to 21 and 25
     python3 results_wide.py --kappa 2.7                       -> the same with the kappa of the notes
 
 Same data, fits and content as trion_tubes.png, trion_nt_compare.png and trion_cells.png (trion_tubes.py, trion_nt.py,
