@@ -422,7 +422,7 @@ $\Delta_\mathrm{ST}$ was a calibration target: decide how to present it.
 
 :::{.column width='50%'}
 
-+ Exciton binding of (7,5) with the Ohno interaction: 199(5) meV; two-photon measurement: 390 meV ([Dukovic et al., Nano Lett. 5, 2314 (2005)](https://doi.org/10.1021/nl0518122))
++ $E_{11}$ fixes only the difference between the free electron–hole pair and the exciton binding: with the Ohno interaction $E_{11}$ is correct, but the exciton binding of (7,5) is 199(5) instead of 390&nbsp;meV (two-photon measurement: [Dukovic et al., Nano Lett. 5, 2314 (2005)](https://doi.org/10.1021/nl0518122))
 + The function $V(r)$ is fitted to $E_{11}$ and the exciton binding of both tubes, with about 23 000 trial potentials
 
 :::
