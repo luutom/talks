@@ -7,6 +7,7 @@
 
 Same data, fits and content as trion_tubes.png, trion_nt_compare.png and trion_cells.png (trion_tubes.py, trion_nt.py,
 trion_cells.py in NSL-notes/scripts/trion/scan); only the format differs: one inch is 100 px on the slide, 10 pt are 14 px.
+trion_cells_talk.png shows the left panel of trion_cells.png only.
 The runs fix U / kappa = 2.496, U eps and beta kappa = 24. Energies in units of kappa therefore do not depend on kappa when
 U scales with it and eps with its inverse. The talk uses kappa = 2.63 eV (U = 6.57 eV, eps = 4.62), which puts E11 of both
 tubes on the measured values; the notes use 2.7 eV (6.74 eV, 4.5). In the figures only the experimental values and the
@@ -22,6 +23,7 @@ from matplotlib.transforms import ScaledTranslation
 
 SCAN = os.path.expanduser("~/Research/GitHub/NSL-notes/scripts/trion/scan")
 sys.path.insert(0, SCAN)
+import trion_cells as tc  # noqa: E402
 import trion_fit as tf  # noqa: E402
 import trion_nt as tn  # noqa: E402
 import trion_tubes as tt  # noqa: E402
@@ -121,22 +123,27 @@ def fig_nt(Q, out, height=3.72):
     plt.close(fig)
 
 
-def fig_cells(Q, out):
-    """2 cells minus 3 cells at N_t = 96, both tubes"""
-    keys = ["binding", "Delta", "dST", "E_h", "E_T", "omega_T", "T", "E11_fb"]
+def fig_cells(Q, out, kappa=KAPPA):
+    """trion binding against the tube length: QMC with 2, 3 and 4 cells (N_t = 96; 3 cells: mean over all N_t) and the length dependence of mean field through 3 cells"""
     fig, ax = plt.subplots(figsize=(6.8, 4.7))
-    fig.subplots_adjust(left=.335, right=.985, top=.915, bottom=.115)
-    y = np.arange(len(keys))[::-1]
-    for (t, v), L, c, s in zip(tt.TUBES.items(), (4.448, 4.801), (tf.BLUE, tf.GREEN), (.13, -.13)):
-        a, b = Q[v["c2"]], Q[v["c3"][0]]
-        ax.errorbar([1e3 * (a[k][0] - b[k][0]) for k in keys], y + s, xerr=[1e3 * np.hypot(a[k][1], b[k][1]) for k in keys], fmt="o", ms=6.5,
-                    color=c, elinewidth=1.8, mew=0, zorder=3, label=f"{t}: {2 * L:.1f} nm − {3 * L:.1f} nm")
-    ax.axvline(0, color=tf.AXIS, lw=1.2, zorder=1)
-    ax.set_yticks(y, [NAMES[k] for k in keys], fontsize=11)
-    ax.tick_params(axis="x", labelsize=10)
-    ax.set_xlabel("E(2 cells) − E(3 cells)  [10⁻³ κ]", fontsize=11, labelpad=2)
-    ax.grid(axis="y", visible=False)
-    ax.legend(fontsize=11, loc="lower center", bbox_to_anchor=(.36, 1.0), ncol=2, columnspacing=1.6, handletextpad=.4, borderpad=0)
+    fig.subplots_adjust(left=.095, right=.985, top=.985, bottom=.115)
+    for (t, (p, cell, c)), up in zip(tc.TUBES.items(), (1, -1)):
+        n = np.array(sorted(tc.MEAN_FIELD[t]))
+        n = n[n * cell < 34]
+        m = 1e3 * np.array([tc.predicted(t, k) for k in n])
+        ax.plot(n * cell, m[:, 0], color=c, lw=1.8, ls=(0, (4, 2)), zorder=2)
+        ax.fill_between(n * cell, m[:, 0] - m[:, 1], m[:, 0] + m[:, 1], color=c, alpha=.18, lw=0, zorder=1)
+        b = 1e3 * np.array([tc.THREE[t] if k == 3 else Q[p.format(k)]["binding"] for k in (2, 3, 4)])
+        ax.errorbar(cell * np.arange(2, 5), b[:, 0], b[:, 1], fmt="o", ms=9, color=c, mec="white", mew=1.2, elinewidth=2.2, zorder=4, label=f"{t}: QMC with 2, 3 and 4 cells")
+        v = kappa * np.array(tc.predicted(t, 8)) * 1e3
+        ax.text(33.6, m[-1, 0] + up * .38, f"{t}, long tube: {v[0]:.1f}({10 * v[1]:.0f}) meV", ha="right", va="bottom" if up > 0 else "top", fontsize=11.5, color=tf.INK)
+    ax.plot([], [], color=tf.INK2, lw=1.8, ls=(0, (4, 2)), label="length dependence of mean field, fixed at 3 cells")
+    ax.set(xlim=(7.5, 34.2), ylim=(0, 13.4))
+    ax.set_xlabel("tube length (nm)", fontsize=12, labelpad=2)
+    ax.set_ylabel("trion binding  [10⁻³ κ]", fontsize=12, labelpad=2)
+    ax.tick_params(labelsize=11, length=3)
+    ax.set_axisbelow(True)
+    ax.legend(fontsize=11.5, loc="upper right", borderpad=0, labelspacing=.5, handletextpad=.6)
     fig.savefig(os.path.join(out, "trion_cells_talk.png"), dpi=220, facecolor="white")
     plt.close(fig)
 
@@ -149,7 +156,9 @@ def values(Q, kappa):
         show = [f"{k} {a:.1f}({b:.1f})" for k, (a, b) in c.items()]
         free = 2 * c["E_h"][0] - c["E11_fb"][0], np.hypot(2 * c["E_h"][1], c["E11_fb"][1])
         print(f"{t}: {', '.join(show)}; free threshold {free[0]:.1f}({free[1]:.1f}); dST d^2 {c['dST'][0] * v['d'] ** 2:.1f}({c['dST'][1] * v['d'] ** 2:.1f}); binding by N_t "
-              + ", ".join(f"{f * Q[p]['binding'][0]:.1f}({f * Q[p]['binding'][1]:.1f})" for p in v["c3"]) + f"; 2 cells {f * Q[v['c2']]['binding'][0]:.1f}({f * Q[v['c2']]['binding'][1]:.1f})")
+              + ", ".join(f"{f * Q[p]['binding'][0]:.1f}({f * Q[p]['binding'][1]:.1f})" for p in v["c3"]) + "; " + ", ".join(
+                  f"{n} cells {f * b[0]:.1f}({f * b[1]:.1f})" for n, b in ((n, Q[tc.TUBES[t][0].format(n)]["binding"]) for n in (2, 4)))
+              + "; expected from 3 cells: " + ", ".join(f"{n} cells {f * b[0]:.1f}({f * b[1]:.1f})" for n, b in ((n, tc.predicted(t, n)) for n in (4, 8))))
 
 
 def main():
@@ -158,11 +167,12 @@ def main():
     ap.add_argument("--kappa", type=float, default=KAPPA, help="hopping in eV")
     a = ap.parse_args()
     out = a.out
-    pts = [p for v in tt.TUBES.values() for p in [v["c2"]] + v["c3"]]
+    pts = [p for v in tt.TUBES.values() for p in [v["c2"]] + v["c3"]] + [v[0].format(4) for v in tc.TUBES.values()]
+    tc.THREE.update({t: tc.three(t) for t in tc.TUBES})
     Q = tn.collect_all(pts + [p for p in POINTS if p not in pts])[1]
     fig_tubes(Q, out, a.kappa)
     fig_nt(Q, out)
-    fig_cells(Q, out)
+    fig_cells(Q, out, a.kappa)
     values(Q, a.kappa)
 
 

@@ -5,13 +5,13 @@ trion binding" (23) and "One interaction for the excitons and the trion line" (2
     python3 fitted_potential.py [--out ../assets/trion-tube]   -> vr_fit.png, vr_plane.png, vr_levels.png (10 s)
                                                                   and, on stdout, the values in meV quoted on the slides
 
-Data and fit: NSL-notes/scripts/trion/learned_potential/step3.py, last round (2027-01-01: 12 QMC ensembles, 9 potentials), files in
+Data and fit: NSL-notes/scripts/trion/learned_potential/step3.py, last round (2027-01-02: 13 QMC ensembles, 10 potentials), files in
 ~/Research/trion/learned_potential/step3; text: NSL-notes/plans/trion_learned_potential.md. After a further QMC run: a new round there, then
 run this script again. kappa is a parameter of that fit, so each potential has its own; V(r) is shown as V / kappa like on slide 10.
 Ohno potential: the three-cell values of slide 21 (kappa = 2.63 eV), computed as in results_wide.py.
 
 Colours: blue the Ohno potential, green the potentials that reproduce the excitons, dark green the fitted V(r) (V03 in the notes),
-orange the experiment; in vr_levels.png the colours of slide 21.
+orange the experiment; in vr_levels.png the colours of slide 21. The two tests in vr_fit.png are the runs V03 and V05 of the notes.
 """
 import argparse
 import json
@@ -27,6 +27,7 @@ import step3 as s3  # noqa: E402
 
 tf, tn, tt, plt = rw.tf, rw.tn, rw.tt, rw.plt
 DARK, NAME, TUBES = "#00664f", "V03", ("(7,5)", "(7,6)")
+TESTS = ((1, "V03", DARK, "QMC, first test"), (2, "V05", "white", "second test"))             # round of the prediction, run, filling of the symbol
 D = [tf.TUBES[t]["d"] for t in ("7-5", "7-6")]                       # diameters in nm
 SPLIT = {"Matsunaga et al.": (70, 60), "Santos et al.": (48, 85)}    # Delta = a / d^2 + b / d (meV), slide 5
 PUBLISHED = (32, 70)                                                 # published Delta_ST d^2 (meV nm^2): phosphorescence, brightened triplets (slide 18)
@@ -57,7 +58,7 @@ def brackets(v, e):
 
 
 def fig_fit(f, out):
-    """left: V(r) / kappa; right: energies predicted for the fitted V(r) before its simulation, and the QMC result"""
+    """left: V(r) / kappa; right: energies of two potentials, the fitted V(r) and another one, predicted before the simulation, and the QMC results"""
     fig = plt.figure(figsize=(rw.WIDTH, 3.65))
     ax, bx = fig.add_axes([.062, .135, .535, .785]), fig.add_axes([.735, .135, .26, .785])
     q = lambda V, p: np.array([s3.quantile(x, f.w, p) for x in V.T])                                  # noqa: E731
@@ -82,27 +83,29 @@ def fig_fit(f, out):
     ax.legend(*(np.array(h, dtype=object)[[2, 0, 1]] for h in ax.get_legend_handles_labels()), fontsize=10.5, loc="upper right", borderpad=0, handlelength=1.8)
     ax.set_title("interaction between two electrons at the distance r", loc="left", fontsize=11, pad=4)
 
-    P, M = json.load(open(s3.predictions(1)))[NAME]["two_cells"], s3.measured(NAME)
     rows = [("E11", r"$E_{11}$"), ("exciton binding", "exciton binding"), ("Δ_ST", r"$\Delta_{\rm ST}$"), ("trion binding", "trion binding"), ("Δ", r"$\Delta$")]
-    for y, (k, _) in zip(range(len(rows))[::-1], rows):
-        (v, e), (p, pe) = M[k], P[k]
-        bx.barh(y, 200 * pe / p, .5, -100 * pe / p, color=tf.GREEN, alpha=.30, lw=0, zorder=2, label="prediction" if k == "E11" else None)
-        bx.errorbar(100 * (v / p - 1), y, xerr=100 * e / p, fmt="s", ms=7, color=DARK, mec="white", mew=.8, elinewidth=2, zorder=4, label="QMC" if k == "E11" else None)
+    for (n, run, fill, label), dy in zip(TESTS, (.19, -.19)):
+        P, M = json.load(open(s3.predictions(n)))[run]["two_cells"], s3.measured(run)
+        for y, (k, _) in zip(range(len(rows))[::-1], rows):
+            (v, e), (p, pe) = M[k], P[k]
+            first = k == "E11"
+            bx.barh(y + dy, 200 * pe / p, .32, -100 * pe / p, color=tf.GREEN, alpha=.30, lw=0, zorder=2, label="prediction" if first and n == 1 else None)
+            bx.errorbar(100 * (v / p - 1), y + dy, xerr=100 * e / p, fmt="s", ms=6.5, color=DARK, mfc=fill, mec="white" if fill == DARK else DARK, mew=.8 if fill == DARK else 1.6,
+                        elinewidth=2, zorder=4, label=label if first else None)
+        print(f"test {n}, {run} (QMC - prediction) / error: " + ", ".join(f"{k} {(M[k][0] - P[k][0]) / np.hypot(M[k][1], P[k][1]):+.1f}" for k, _ in rows))
     bx.axvline(0, color=tf.AXIS, lw=1.2, zorder=1)
     bx.set_yticks(range(len(rows))[::-1], [n for _, n in rows], fontsize=11)
-    bx.set(xlim=(-25, 25), ylim=(-1.15, len(rows) - .45))
-    bx.set_xticks([-20, -10, 0, 10, 20])
+    bx.set(xlim=(-32, 27), ylim=(-1.45, len(rows) - .5))
+    bx.set_xticks([-20, 0, 20])
     bx.set_xlabel("deviation from the prediction (%)", fontsize=11, labelpad=1)
     bx.grid(axis="y", visible=False)
-    bx.legend(fontsize=10.5, loc="lower center", ncol=2, borderpad=0, columnspacing=1.6, handletextpad=.5)
-    bx.set_title("test: (7,5), two cells", loc="left", fontsize=11, pad=4)
+    bx.legend(fontsize=10.5, loc="lower center", ncol=2, borderpad=0, borderaxespad=.2, columnspacing=.7, handlelength=1.3, handletextpad=.4, labelspacing=.35)
+    bx.set_title("two tests: (7,5), two cells", loc="left", fontsize=11, pad=4)
     for a in (ax, bx):
         a.tick_params(labelsize=10, length=3)
         a.set_axisbelow(True)
     fig.savefig(os.path.join(out, "vr_fit.png"), dpi=220, facecolor="white")
     plt.close(fig)
-    z = {k: (M[k][0] - P[k][0]) / np.hypot(M[k][1], P[k][1]) for k, _ in rows}
-    print("test (QMC - prediction) / error: " + ", ".join(f"{k} {v:+.1f}" for k, v in z.items()))
 
 
 def fig_plane(f, g, i, O, out, tube=0):

@@ -374,20 +374,15 @@ Redraw the figure.
 
 :::{.column width='35%'}
 
-+ Binding of (7,5)
-  - 25(2) meV at 8.9 nm
-  - 22(1) meV at 13.3 nm
-+ Binding of (7,6)
-  - 24(1) meV at 9.6 nm
-  - 22(1) meV at 14.4 nm
-+ Periodic images lower bound states, the trion most; $\Delta$ unchanged
++ Periodic images lower bound states, the trion most: the binding decreases with the length
++ Four cells, against the mean-field expectation
+  - (7,5): 18.7(1.0), expected 18.7(4)&nbsp;meV
+  - (7,6): 18.4(8), expected 17.2(4)&nbsp;meV
++ Long tubes: 16.0(4) and 14.5(4)&nbsp;meV
++ $\Delta$ is unchanged from two to three cells; with four cells it requires more than the 12 orbitals used here
 
 :::
 
-:::
-
-:::{.todo}
-Still to come: four cells of both tubes. Redraw the figure.
 :::
 
 ## Where the shift comes from
@@ -403,7 +398,7 @@ Still to come: four cells of both tubes. Redraw the figure.
 :::{.column width='45%'}
 
 + $\Delta_\mathrm{ST}\, d^2 = 68(2)$ and $73(3)$ meV nm²: $\Delta_\mathrm{ST} \propto 1/d^2$
-+ The binding is 3 times smaller than $60/d$: with $\Delta_\mathrm{ST} = 70/d^2$, the missing part of $\Delta$ is in the binding
++ In long tubes the binding is 4 to 5 times smaller than $60/d$: with $\Delta_\mathrm{ST} = 70/d^2$, the missing part of $\Delta$ is in the binding
 + Matsunaga et al. (fits to the measured shifts): $\Delta_\mathrm{ST} = 70/d^2$ gives 105 / 90 meV, $E_b = 60/d$ gives 73 / 68 meV for (7,5) / (7,6)
 
 :::
@@ -429,8 +424,8 @@ $\Delta_\mathrm{ST}$ was a calibration target: decide how to present it.
 
 :::{.column width='50%'}
 
-+ Energies of a trial potential: mean field, times a correction learned from 12 QMC ensembles with 9 potentials (Gaussian process)
-+ Test: energies predicted for a new potential before its simulation; QMC agrees within 1.5 standard errors
++ Energies of a trial potential: mean field, times a correction learned from 13 QMC ensembles with 10 potentials (Gaussian process)
++ Two tests with energies predicted before the simulation: the first agrees within 1.5 standard errors; the second misses the exciton binding by 2.4 and was then included in the training
 
 :::
 
@@ -444,19 +439,19 @@ $\Delta_\mathrm{ST}$ was a calibration target: decide how to present it.
 
 ![](assets/trion-tube/vr_plane.png){.full width=100% fig-align='center'}
 
-[Long (7,5) tube, length dependence from mean field (tested with QMC up to 17.8 nm); Ohno: three cells]{.credit}
+[Long (7,5) tube, length dependence from mean field (tested with QMC up to 19.2 nm); Ohno: three cells]{.credit}
 
 :::
 
 :::{.column width='36%'}
 
 + Trion binding for the potentials that reproduce the excitons
-  - 26(6) meV in both tubes
-  - at most 41(6) meV
+  - 25(6) meV in both tubes
+  - at most 37(7) meV
 + $\Delta_\mathrm{ST}$ is not determined by $E_{11}$ and the exciton binding
 + The measured $\Delta$ requires
   - $\Delta_\mathrm{ST} = 147(9)$ meV in (7,5)
-  - $\Delta_\mathrm{ST} = 136(8)$ meV in (7,6)
+  - $\Delta_\mathrm{ST} = 138(8)$ meV in (7,6)
 
 :::{.callout-note appearance='simple' icon=false title='Key point'}
 In this model the measured shift requires a larger singlet–triplet splitting than published, not a stronger trion binding.
@@ -488,23 +483,15 @@ In this model the measured shift requires a larger singlet–triplet splitting t
 
 :::
 
-:::{.todo}
-Values after 12 QMC runs. Update when the run for the largest trion binding (V05) is finished.
-:::
-
 ## Conclusion and outlook
 
 + To our knowledge, the first atomistic lattice calculation of trions in carbon nanotubes
-+ X$^+$ is bound in (7,5) and (7,6), 21–22 meV below the hole plus triplet threshold
++ X$^+$ is bound in (7,5) and (7,6): in long tubes 16.0(4) and 14.5(4) meV below the hole plus triplet threshold
 + With the Ohno interaction the calculated shift is 114–123 meV against 155–180 meV measured
 + One fitted $V(r)$ reproduces $E_{11}$, the exciton binding and the trion line of both tubes
-+ No potential that reproduces the excitons binds the trion by more than 41(6) meV
-+ The measured shift therefore requires $\Delta_\mathrm{ST} = 147(9)$ meV in (7,5) and 136(8) meV in (7,6), more than published
++ No potential that reproduces the excitons binds the trion by more than 37(7) meV
++ The measured shift therefore requires $\Delta_\mathrm{ST} = 147(9)$ meV in (7,5) and 138(8) meV in (7,6), more than published
 + Outlook
   - continuum limit and tube length
   - more chiralities, e.g. (6,5), for the diameter dependence
   - X$^-$, environment and screening
-
-:::{.todo}
-Final wording once four cells are in.
-:::
